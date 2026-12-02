@@ -1,0 +1,27 @@
+# rawf-evidence v1
+tc: TC-01
+label: 
+cmd: bash .ai/2026-12-02/worker-rpc-http-standard/assets/tests/run.sh tc01
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/stack-standards-to-skills
+git_head: 616746a0dcb6a642d77428953a29c01e35a4317e dirty
+started: 2026-12-02T12:19:37+09:00
+--- output ---
+[OK] frontmatter name 为 stack-worker
+[OK] description 非空
+[OK] metadata.version 为 2.0.0
+[OK] references/rpc.md 存在且非空
+[OK] SKILL.md 有指向 references/rpc.md 的相对链接
+[OK] references/http.md 存在且非空
+[OK] SKILL.md 有指向 references/http.md 的相对链接
+[OK] CHANGELOG 的 2.0.0 条目排在 1.0.0 之前
+[OK] skills/stack-next 相对 v1.7.0 没有差异
+[OK] skills/stack-fastapi 相对 v1.7.0 没有差异
+[OK] skills/stack-scrapy 相对 v1.7.0 没有差异
+[OK] skills/README.md 相对 v1.7.0 没有差异
+[OK] 其余三个栈规范下没有未跟踪的新文件
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-02T12:19:37+09:00
+bytes: 621

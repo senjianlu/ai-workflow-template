@@ -1,0 +1,38 @@
+# rawf-evidence v1
+tc: TC-03
+label: 
+cmd: bash .ai/2026-12-02/worker-rpc-http-standard/assets/tests/run.sh tc03
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/stack-standards-to-skills
+git_head: 616746a0dcb6a642d77428953a29c01e35a4317e dirty
+started: 2026-12-02T12:19:37+09:00
+--- output ---
+    | 解析到 10 行带错误码的记录
+[OK] (1) 状态码表:每个错误码只对应一个状态码,通用错误码齐全
+[OK] (2) 兜底错误码只有 INTERNAL_ERROR(实际出现:`INTERNAL_ERROR` )
+[OK] (2) rpc.md 的通用码 INVALID_INPUT 在 http.md 的表里同名存在
+[OK] (2) rpc.md 确实定义了通用码 INVALID_INPUT
+[OK] (2) rpc.md 的通用码 UNAVAILABLE 在 http.md 的表里同名存在
+[OK] (2) rpc.md 确实定义了通用码 UNAVAILABLE
+[OK] (2) review-focus 提到 /admin/
+[OK] (2) /admin/ 在 http.md 里有出处
+[OK] (2) review-focus 提到 ctx.access
+[OK] (2) ctx.access 在 http.md 里有出处
+[OK] (2) review-focus 提到 Retry-After
+[OK] (2) Retry-After 在 http.md 里有出处
+[OK] (2) review-focus 提到 Allow
+[OK] (2) Allow 在 http.md 里有出处
+[OK] (2) review-focus 提到「幂等键」
+[OK] (2) 「幂等键」在 rpc.md 里有出处
+[OK] (2) review-focus 提到「默认分支」
+[OK] (2) 「默认分支」在 rpc.md 里有出处
+[OK] (3) 夹具比原文多一行
+    | 错误码 UNAVAILABLE 对应了多个状态码:503、500
+    | 解析到 11 行带错误码的记录
+[OK] (3) 检查函数对夹具以非 0 退出(实际 1)
+[OK] (3) 输出指出 UNAVAILABLE 对应了多个状态码
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-02T12:19:38+09:00
+bytes: 1256

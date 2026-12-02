@@ -44,8 +44,9 @@ docs/architecture/README.md。 -->
 
 原则:
 
-- 应用一律平铺,不建 `src/`;packages/ 共享库可用 src-layout(打包
-  最佳实践),本模板各参考库当前平铺
+- 应用内部结构以所遵循的栈规范为准(如 Worker 栈按官方脚手架用 `src/`);
+  栈规范没有规定时平铺,不建 `src/`。packages/ 共享库可用 src-layout
+  (打包最佳实践)
 - 新顶级目录先记 docs/decisions/ 再开
 
 ## 通用硬规则(对任何 AI 工具生效)

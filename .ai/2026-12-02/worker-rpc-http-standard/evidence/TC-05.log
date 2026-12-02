@@ -1,0 +1,28 @@
+# rawf-evidence v1
+tc: TC-05
+label: 
+cmd: bash .ai/2026-12-02/worker-rpc-http-standard/assets/tests/run.sh tc05
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/stack-standards-to-skills
+git_head: 616746a0dcb6a642d77428953a29c01e35a4317e dirty
+started: 2026-12-02T12:19:40+09:00
+--- output ---
+[OK] TEMPLATE-VERSION 为 1.7.1
+[OK] CHANGELOG 有 [1.7.1] 且排在 [1.7.0] 之前
+[OK] 1.7.1 条目含「升级指引」
+[OK] AGENTS.md 不含「应用一律平铺」
+[OK] AGENTS.md 含「以所遵循的栈规范为准」
+[OK] AGENTS.md「目录约定」之外的各节与 v1.7.0 逐字节相同
+[OK] README.md 不含相对链接 ](skills/README.md)
+[OK] README.md 含模板仓的绝对链接
+[OK] t0013 含 stack-worker
+[OK] t0013 含 2.0.0
+    相对 v1.7.0 有改动的已跟踪文件:.ai-workflow/TEMPLATE-VERSION AGENTS.md CHANGELOG.md README.md docs/decisions/t0013-workers-standard-stack.md skills/stack-worker/CHANGELOG.md skills/stack-worker/SKILL.md skills/stack-worker/review-focus.md 
+[OK] 有改动的已跟踪文件恰为方案列出的 8 个
+    新增的未跟踪文件(本任务目录除外):skills/stack-worker/references/http.md skills/stack-worker/references/rpc.md 
+[OK] 新增的未跟踪文件恰为 references/ 下两个
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-02T12:19:40+09:00
+bytes: 965

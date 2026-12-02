@@ -163,7 +163,8 @@ npx skills experimental_install -a claude-code codex   # 新克隆后按 skills-
 - 顶层 `skills/` 不会被任何工具默认加载(Claude Code 只发现 `.claude/skills/`,
   Codex 只发现 `.agents/skills/`);从模板新建的项目按「开新项目」第 3 步删掉它。
 
-目录构成、版本规则与本仓的修改流程见 [skills/README.md](skills/README.md)。
+目录构成、版本规则与本仓的修改流程见模板仓的
+[skills/README.md](https://github.com/senjianlu/ai-workflow-template/blob/master/skills/README.md)。
 
 ## 版本与升级
 

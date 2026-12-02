@@ -1,0 +1,52 @@
+# rawf-evidence v1
+tc: TC-02
+label: 
+cmd: bash .ai/2026-12-02/worker-rpc-http-standard/assets/tests/run.sh tc02
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/stack-standards-to-skills
+git_head: 616746a0dcb6a642d77428953a29c01e35a4317e dirty
+started: 2026-12-02T12:19:37+09:00
+--- output ---
+[OK] ① rpc.md 含 extends WorkerEntrypoint<Env>
+[OK] ① rpc.md 含 <Name>Rpc
+[OK] ① rpc.md 含 <Name>AdminRpc
+[OK] ① rpc.md 含 "entrypoint"
+[OK] ① SKILL.md 入口一行含 <Name>Rpc
+[OK] ① SKILL.md 入口一行含 queue
+[OK] ① SKILL.md 入口一行不含「只承载」
+[OK] ② rpc.md 含「入参是单个对象」
+[OK] ③ rpc.md 含 RpcResult<T, C extends string = never>
+[OK] ③ rpc.md 含 { ok: true; data: T }
+[OK] ③ rpc.md 含 INVALID_INPUT
+[OK] ③ rpc.md 含 UNAVAILABLE
+[OK] ④ http.md 含 { "error": { "code"
+[OK] ④ http.md 含「不采用 RFC 9457」
+[OK] ⑤ SKILL.md 含 src/index.ts
+[OK] ⑤ SKILL.md 含 src/rpc.ts
+[OK] ⑤ SKILL.md 不含「平铺于根」
+[OK] ⑥ rpc.md 含多配置类型生成命令
+[OK] 鉴权:http.md 含 /admin/
+[OK] 鉴权:http.md 含 ctx.access
+[OK] 鉴权:http.md 含 ctx.access.aud
+[OK] 鉴权:http.md 含 getIdentity()
+[OK] 鉴权:http.md 含 CF-Access-Client-Id
+[OK] 鉴权:http.md 含 Service Auth
+[OK] 鉴权:http.md 含 access.dev
+[OK] 鉴权:http.md 含 timingSafeEqual
+[OK] 鉴权:http.md 含 WWW-Authenticate: Bearer
+[OK] 鉴权:http.md 含 不得退化为不鉴权
+[OK] 协议归属:http.md 含「自有接口」
+[OK] 协议归属:http.md 含「遵循上游协议」
+[OK] 幂等一节写明第三方回调不适用
+[OK] 耗时操作:http.md 含 202
+[OK] 耗时操作:http.md 含「已受理」
+[OK] 版本:http.md 含「不是让调用方选择旧行为的机制」
+[OK] 路由:http.md 含「框架应用沿用框架自己的路由机制」
+[OK] 修正:SKILL.md 含「不写 `nodejs_compat` 标志」
+[OK] 修正:SKILL.md 不含「默认不开」
+[OK] 修正:SKILL.md 写明经 exports 访问 Worker
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-02T12:19:37+09:00
+bytes: 1693
