@@ -2,7 +2,7 @@
 name: stack-worker
 description: Cloudflare Worker 应用的栈规范:标准栈、目录与入口形态、工程约定、Service Binding RPC 约定、HTTP 接口约定(含鉴权与健康检查)、对外契约文档。新建 Worker 应用,或为 Worker 应用出方案、写代码、写测试,以及任何应用要提供或调用 Worker 之间的 RPC、要在 Workers 上提供 HTTP 接口时使用。
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # stack-worker:Cloudflare Worker 栈规范

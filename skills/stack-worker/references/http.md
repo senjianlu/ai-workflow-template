@@ -44,6 +44,11 @@
 
 ## 响应体
 
+本节与下一节「状态码与通用错误码」只约束**自有的 JSON 接口**。同一个 Worker 上的其他
+响应不套用这里的 JSON 响应体与错误体,各按自己的内容类型返回:自托管的 HTML 参考文档、
+`/llms.txt` 这类纯文本、静态资源,以及框架应用渲染的页面。它们出错时返回与内容类型
+相称的响应即可(如 HTML 错误页)。
+
 - **成功**:直接返回资源本身(JSON 对象),不包 `ok`、`data` 之类的信封;成败由状态码表达。
 - **失败**:
 
@@ -53,7 +58,7 @@
 
   `error` 对象与 RPC 结果里的 `error` 同形(只是字段命名风格不同)。额外信息作为 `error`
   的附加字段,字段名带单位。
-- 内容类型 `application/json; charset=utf-8`。
+- JSON 响应的内容类型为 `application/json; charset=utf-8`。
 - `message` 是给开发者看的英文短句,不含内部细节与敏感信息;调用方只按 `code` 分支。
 
 不采用 RFC 9457(`application/problem+json`):它是这方面唯一的标准,但 Cloudflare 自己的

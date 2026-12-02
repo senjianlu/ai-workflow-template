@@ -3,6 +3,14 @@
 版本规则见模板仓 `skills/README.md`:MAJOR = 已合规的存量仓变成不合规;MINOR = 只约束
 新代码的新增条款;PATCH = 措辞。
 
+## 2.0.1 - 2026-12-02
+
+- `references/http.md`「响应体」:写明该节与「状态码与通用错误码」只约束自有的 JSON
+  接口;自托管的 HTML 参考文档、纯文本、静态资源与框架应用渲染的页面按各自的内容类型
+  返回,不套用 JSON 响应体与错误体。规则本身没有变化,只是把适用边界写清——此前的写法
+  会与本篇列出的自托管文档用途、以及 SKILL.md 对 HTML 文档的要求读起来冲突(2.0.0 实现
+  评审的建议)。
+
 ## 2.0.0 - 2026-12-02
 
 依据:2026-12-02 对 cscheap-telegram、cscheap-catalog、cscheap-press、cscheap-link 与
