@@ -1,0 +1,49 @@
+# rawf-evidence v1
+tc: TC-04
+label: 
+cmd: bash .ai/2026-12-02/stack-standards-to-skills/assets/tests/run.sh tc04
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/stack-standards-to-skills
+git_head: a861b28bbef1d9a6f5cfab7c7232741a653d94a7 dirty
+started: 2026-12-02T11:09:54+09:00
+--- output ---
+[OK] (1) --list 退出码 0(实际 0)
+[OK] (1) --list 输出含 stack-worker
+[OK] (1) --list 输出含 stack-next
+[OK] (1) --list 输出含 stack-fastapi
+[OK] (1) --list 输出含 stack-scrapy
+[OK] (2) 安装退出码 0(实际 0)
+[OK] (2) .agents/skills/ 下只有 stack-worker
+[OK] (2) 安装内容与源目录 diff -r 无差异
+[OK] (2) .claude/skills/stack-worker 是符号链接
+[OK] (2) 链接指向 ../../.agents/skills/stack-worker
+[OK] (2) skills-lock.json 只有 stack-worker 一个键(实际:stack-worker)
+[OK] (2) 锁文件带 computedHash
+[OK] (2) .agents/skills 与 .claude/skills 下没有 rawf-*
+[OK] (3) 安装退出码 0(实际 0)
+[OK] (3) 两个 skill 并存
+[OK] (3) 锁文件两个键(实际:stack-scrapy,stack-worker)
+[OK] (3) stack-worker 的哈希未变
+[OK] (3) stack-worker 的内容未变
+[OK] (3) stack-scrapy 的内容与源目录一致
+    锁文件:
+    | {
+    |   "version": 2,
+    |   "skills": {
+    |     "stack-scrapy": {
+    |       "source": "../../../home/rabbir/Projects/ai-workflow-template/.claude/worktrees/stack-standards-to-skills",
+    |       "sourceType": "local",
+    |       "computedHash": "aafc41e2fb9127f0e616fd34e8ef408b3fe10382f0c1180421c70283360ee6f1"
+    |     },
+    |     "stack-worker": {
+    |       "source": "../../../home/rabbir/Projects/ai-workflow-template/.claude/worktrees/stack-standards-to-skills",
+    |       "sourceType": "local",
+    |       "computedHash": "92db59a2cceb5413418bd6ecacb153567d3427b9c76ddf0059286ff7d4c0d6be"
+    |     }
+    |   }
+    | }
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-02T11:10:01+09:00
+bytes: 1547

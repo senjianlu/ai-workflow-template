@@ -292,14 +292,12 @@ plan 测试表中意图明确的机械性错误(笔误、排序、转义、算�
 
 ## 技术栈评审关注点
 
-<!-- TEMPLATE: 按需删减。 -->
-- TypeScript:类型逃逸(as any / @ts-ignore)、未处理的 Promise、状态管理一致性
-- Python/FastAPI:阻塞调用混入 async 路径、Pydantic 校验缺失、异常吞噬
-- Scrapy:阻塞调用混入 reactor/事件循环、selector 取值无防御(裸下标/
-  无 default 导致页面结构变化即崩)、pipeline/middleware 异常吞噬致
-  item 静默丢失、去重/限速/重试配置被关闭或绕过
-- Cloudflare Workers:未处理的 Promise(未 await / return / `ctx.waitUntil`);
-  模块级可变状态跨请求共享;无界请求 / 响应体整体缓冲(应流式);
-  `WorkerEntrypoint` 把辅助方法暴露成 RPC;密钥进日志或以普通字符串比较
-  (应先哈希再 `timingSafeEqual`);`passThroughOnException` 代替显式错误处理;
-  Cron / 后台任务超出 CPU 与时长预算而未分页推进
+关注点不写在本文件里。评审时按下列两个位置读取,存在才读;两处都不存在则跳过本项:
+
+| 位置 | 归属 | 内容 |
+|---|---|---|
+| `.agents/skills/*/review-focus.md` | 已安装的栈规范 skill 各带一份 | 该栈通用的代码级反模式 |
+| `docs/review-focus.md` | 项目自有,可无 | 本项目特有的关注点;所用的栈规范不在 `.agents/skills/` 下的项目,该栈的关注点也写在这里 |
+
+关注点只提示往哪里看;问题是否成立、严重度如何,仍按本文件其余各节判定。本文件因此
+不含项目自改内容,模板升级时可整体替换(docs/decisions/t0017)。

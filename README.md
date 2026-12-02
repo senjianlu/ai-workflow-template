@@ -33,19 +33,20 @@ implementation-round-NN.md、review-round-NN-<pass|fail>.md、summary.md,
 3. 清理模板带来的项目自有文件(创建后即与模板脱钩,模板升级不再触碰):
    `CHANGELOG.md` 重置为项目自己的版本历史;`logo.svg` 替换或删除,并同步
    处理本文件顶部对它的引用;删除 `.ai/` 下模板带来的任务目录(模板历史在
-   模板仓可查)。`docs/decisions/` 里的 `t` 系列(模板决策)保留,项目决策用
+   模板仓可查);删除顶层 `skills/`(栈规范的源目录,只在模板仓维护,用到的栈
+   按第 6 步安装)。`docs/decisions/` 里的 `t` 系列(模板决策)保留,项目决策用
    纯数字、自 0001 起编
 4. 启用提交约束(每克隆一次):`git config core.hooksPath .githooks
    && git config commit.template .gitmessage`
-5. 全局搜索 `TEMPLATE:`,按各处注释裁剪(AGENTS.md 技术栈与 Skill
-   基线、.ai-workflow/review-standards.md 评审关注点、docs/ 骨架)
-6. 安装栈 skills:项目内建的入库 `.agents/skills/` + skills-lock.json,
-   每机自装的记入 AGENTS.md「Skill 基线」清单
-7. 按需增删栈约定:可为你的栈新建 .claude/skills/rawf-stack-*
-   (SKILL.md 写初始化、编码与测试约定);.github/workflows/ 为空目录,
-   按需添加 CI。栈调整时同步 .ai-workflow/review-standards.md 的
-   技术栈关注点
-8. 生成应用骨架(若建了 stack skill,按其"初始化"一节执行),架构
+5. 全局搜索 `TEMPLATE:`,按各处注释裁剪或填写(AGENTS.md 技术栈与 Skill
+   基线、docs/ 骨架)
+6. 安装栈规范:按「栈规范 skills」一节安装本项目用到的栈(入库
+   `.agents/skills/` + skills-lock.json),并在 AGENTS.md「技术栈」写指针;
+   其它项目内建 skill 同样入库,每机自装的记入 AGENTS.md「Skill 基线」清单
+7. 模板没有的栈:可在项目里自建栈 skill(不用 `rawf-` 前缀;SKILL.md 写
+   初始化、编码与测试约定),该栈的评审关注点写进 `docs/review-focus.md`。
+   .github/workflows/ 为空目录,按需添加 CI
+8. 生成应用骨架(栈规范有"初始化"一节的,按其执行),架构
    落入 docs/architecture/;其中 README.md 只做汇总和导航,细节下沉
    到同目录其他文件
 9. 开 Claude Code 会话,/rawf-plan 开始第一个任务
@@ -59,10 +60,9 @@ implementation-round-NN.md、review-round-NN-<pass|fail>.md、summary.md,
    docs/decisions/;老项目已有 docs/ 的,模板骨架并入而非覆盖。
 2. **换工作流层(可整体替换)**:拷入 .ai-workflow/、.claude/、
    .githooks/、.gitmessage,CLAUDE.md 换为模板版,AGENTS.md 按模板
-   结构重写。重写时**剔除与当前项目无关的技术栈**,且三处联动删除:
-   AGENTS.md 技术栈表、.ai-workflow/review-standards.md 对应的技术栈
-   评审关注点、.claude/skills/rawf-stack-* 对应的栈 skill——残留的
-   无关栈会误导评审与开发。退役旧的代理治理文档(如
+   结构重写。模板正文不含技术栈:AGENTS.md「技术栈」按本项目实际填写,
+   用到的栈规范按「栈规范 skills」安装,项目特有的评审关注点写进
+   `docs/review-focus.md`;模板仓顶层的 `skills/` 不要拷进来。退役旧的代理治理文档(如
    docs/agent-governance/)与旧 AGENTS.md 中的角色/流程章节;历史
    阶段产物(如 docs/phases/)原样保留。
 3. **版本认领(基线对齐前不得写版本)**:既有(无版本记录的)项目
@@ -128,6 +128,42 @@ implementation-round-NN.md、review-round-NN-<pass|fail>.md、summary.md,
 - 严重度定义唯一权威在 .ai-workflow/review-standards.md;评审输出契约在
   .ai-workflow/schemas/review.schema.json 与 prompts/review.md 的字段语义
   说明(二者与 review.sh 解析/渲染逻辑绑定演化)
+- 技术栈评审关注点不写在 review-standards.md 里:评审者从
+  `.agents/skills/*/review-focus.md`(已安装的栈规范 skill 自带)与
+  `docs/review-focus.md`(项目自有,可无)读取,存在才读;plan 评审把已安装的
+  栈规范一并视为既有约定(docs/decisions/t0017)
+
+## 栈规范 skills
+
+模板正文不含任何技术栈内容。各技术栈"怎么写"的规范放在本仓顶层 `skills/`,每个
+子目录是一个 Agent Skills 格式的 skill,由用到它的项目按名安装(取舍见
+docs/decisions/t0017):
+
+| skill | 适用 |
+|---|---|
+| `stack-worker` | Cloudflare Worker 应用 |
+| `stack-next` | Next.js 前端应用 |
+| `stack-fastapi` | Python / FastAPI 后端应用 |
+| `stack-scrapy` | Scrapy 爬虫应用 |
+
+在**用它的项目**根目录执行(skills CLI 1.9.1 实测):
+
+```bash
+npx skills add senjianlu/ai-workflow-template --skill stack-worker --agent claude-code codex -y
+npx skills update -p -y                                # 跟进本仓 master 上的更新
+npx skills experimental_install -a claude-code codex   # 新克隆后按 skills-lock.json 还原
+```
+
+- 务必带 `--skill`:不带时会把本仓的 `rawf-*` 流程 skill 也一并列出来。
+- 安装结果是 `.agents/skills/<名>/`、符号链接 `.claude/skills/<名>` 与
+  `skills-lock.json`,三样都入库;随后在 AGENTS.md「技术栈」写一行指针。
+- 栈规范与模板**各自有版本**:每个 skill 的版本记在它的 `SKILL.md` 与目录内
+  `CHANGELOG.md`,推到 master 即生效、不打 tag;`TEMPLATE-VERSION` 与下文的升级
+  流程都不涉及它们。
+- 顶层 `skills/` 不会被任何工具默认加载(Claude Code 只发现 `.claude/skills/`,
+  Codex 只发现 `.agents/skills/`);从模板新建的项目按「开新项目」第 3 步删掉它。
+
+目录构成、版本规则与本仓的修改流程见 [skills/README.md](skills/README.md)。
 
 ## 版本与升级
 
@@ -137,7 +173,7 @@ implementation-round-NN.md、review-round-NN-<pass|fail>.md、summary.md,
 | 位 | 触发条件 |
 |---|---|
 | MAJOR | 闸门协议不兼容变更:hook 行为、评审 schema/产物命名、流程步骤 |
-| MINOR | 向后兼容的新增能力:新标准栈、新 skill、新评审关注点 |
+| MINOR | 向后兼容的新增能力:新的流程 skill、脚本与评审的新增能力 |
 | PATCH | 向后兼容的缺陷修复(含脚本/hook 的 bug fix 与文案修正) |
 
 **维护者裁量**:上表是默认分级。闸门协议有不兼容变更,但 consumer 收尾在途
@@ -165,7 +201,7 @@ git checkout --detach "v$NEW"   # 锚定 NEW 快照,diff/CHANGELOG/拷贝同源
 git diff "v$OLD..v$NEW" -- .ai-workflow .claude/hooks \
   '.claude/skills/rawf-*' .claude/settings.json .githooks .gitmessage \
   'docs/decisions/t*' docs/decisions/README.md \
-  CLAUDE.md AGENTS.md README.md .agents/skills skills-lock.json
+  CLAUDE.md AGENTS.md README.md
 ```
 
 随后三步:新版 CHANGELOG 的升级指引在该克隆中读取 → **可整体替换类**

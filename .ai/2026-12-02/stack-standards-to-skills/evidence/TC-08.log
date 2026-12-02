@@ -1,0 +1,33 @@
+# rawf-evidence v1
+tc: TC-08
+label: 
+cmd: bash .ai/2026-12-02/stack-standards-to-skills/assets/tests/run.sh tc08
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/stack-standards-to-skills
+git_head: a861b28bbef1d9a6f5cfab7c7232741a653d94a7 dirty
+started: 2026-12-02T11:10:48+09:00
+--- output ---
+[OK] TEMPLATE-VERSION 为 1.7.0
+[OK] CHANGELOG 有 [1.7.0] 条目
+[OK] 1.7.0 条目排在 1.6.0 之前
+[OK] 1.7.0 条目含「升级指引」
+[OK] 归类行:「项目自有」含 .agents/skills/
+[OK] 归类行:「项目自有」含 skills-lock.json
+[OK] 归类行:「需人工合并」不含 .agents/skills/
+[OK] 归类行:「需人工合并」不含 skills-lock.json
+[OK] README 不含 rawf-stack-
+[OK] README 有「栈规范 skills」一节
+[OK] 该节含按名安装命令
+[OK] 「开新项目」第 3 步提到删除 skills/
+[OK] 升级 diff 命令存在
+[OK] 升级 diff 命令不含 skills-lock.json
+[OK] 升级 diff 命令不含 .agents/skills
+[OK] t0017 决策文件存在
+[OK] t0007 含 t0017
+[OK] t0013 含 t0017
+[OK] docs/README.md 含 review-focus.md
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-02T11:10:48+09:00
+bytes: 781

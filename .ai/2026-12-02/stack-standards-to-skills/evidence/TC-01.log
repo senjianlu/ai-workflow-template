@@ -1,0 +1,36 @@
+# rawf-evidence v1
+tc: TC-01
+label: 
+cmd: bash .ai/2026-12-02/stack-standards-to-skills/assets/tests/run.sh tc01
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/stack-standards-to-skills
+git_head: a861b28bbef1d9a6f5cfab7c7232741a653d94a7 dirty
+started: 2026-12-02T11:09:53+09:00
+--- output ---
+[OK] 基线锚点 12 处全部对上(v1.6.0)
+[OK] 不在白名单里的单元全部能在各自的去向文件中找到(缺失数 0)
+[OK] 白名单 14 条全部对应基线单元且确有改写(无失效、无多余)
+[OK] 自含检查成立:后端表 pytest、ruff 两行的 6 个单元格都在 stack-scrapy 里
+计数:检查单元 400,原样找到 386,白名单放行 14,缺失 0,白名单条目 14(失效 0,多余 0)
+白名单明细:
+  - 「版本号:前端以各项目锁文件(pnpm-lock.yaml)实际解析结果为准,后端」→ 导语拆分:原句同时讲前端与后端,前端半句进 stack-next、后端半句进 stack-fastapi,本行跨了两半
+  - 「一套标准栈(数据层、配置与工具链尽量复用后端标准,降低维护心智负担)。」→ 跨栈指代改为自含:原文指向「后端」标准,skill 单独安装时读不到;改为注明与 stack-fastapi 一致,被指代的 pytest、ruff 两行已复制进本 skill
+  - 「Python(同后端)」→ 跨栈指代改为自含:原文指向「后端」标准,skill 单独安装时读不到;改为注明与 stack-fastapi 一致,被指代的 pytest、ruff 两行已复制进本 skill
+  - 「SQLAlchemy(asyncio)+ psycopg[binary],Postgres(同后端)」→ 跨栈指代改为自含:原文指向「后端」标准,skill 单独安装时读不到;改为注明与 stack-fastapi 一致,被指代的 pytest、ruff 两行已复制进本 skill
+  - 「redis-py(Valkey 兼容,同后端)」→ 跨栈指代改为自含:原文指向「后端」标准,skill 单独安装时读不到;改为注明与 stack-fastapi 一致,被指代的 pytest、ruff 两行已复制进本 skill
+  - 「pydantic-settings 管环境配置(同后端)」→ 跨栈指代改为自含:原文指向「后端」标准,skill 单独安装时读不到;改为注明与 stack-fastapi 一致,被指代的 pytest、ruff 两行已复制进本 skill
+  - 「httpx(同后端)」→ 跨栈指代改为自含:原文指向「后端」标准,skill 单独安装时读不到;改为注明与 stack-fastapi 一致,被指代的 pytest、ruff 两行已复制进本 skill
+  - 「(同后端约定)」→ 跨栈指代改为自含:原文指向「后端」标准,skill 单独安装时读不到;改为注明与 stack-fastapi 一致,被指代的 pytest、ruff 两行已复制进本 skill
+  - 「开发与测试工具同后端(pytest 8.x + ruff)」→ 跨栈指代改为自含:改为指向本 skill 内新增的「开发与测试工具」表(内容复制自后端表)
+  - 「它是依赖版本约束的唯一权威;ruff / pytest 配置同后端约定。」→ 跨栈指代改为自含:原文「同后端约定」改为指向本 skill 内的「开发与测试工具」表
+  - 「本节只定**形态与基座**:目录、入口形态、工具链、对外契约文档的形态;数据写入、」→ 指代修正:「本节」指的是 AGENTS.md 的小节,迁入后改为「本规范」
+  - 「约定(取舍见 docs/decisions/t0013)。版本以 pnpm-lock.yaml 为准,表格只在大版本」→ 指代修正:docs/decisions/t0013 是模板仓的决策文件,skill 单独安装时不带,改为写明出处(plan 评审 A-02);行内其余文字原样保留
+  - 「应用内(扁平态与 apps/ 态规则一致,按应用类型取列):」→ 表格由三列拆为每个 skill 一列,「按应用类型取列」不再适用,删去这半句
+  - 「横切单文件模块平铺于根(`index.ts` 入口、`app.ts` 组合根、`config.ts`、`http.ts`);每个外部协议一个目录;领域逻辑超过三个文件成目录(口径见「技术栈 > Cloudflare Worker」工程约定)」→ 指代修正:「口径见『技术栈 > Cloudflare Worker』工程约定」指向已不存在的 AGENTS.md 小节,改为「口径见上文『工程约定』」;单元格其余文字原样保留
+失败断言数:0
+[OK] tc01_migration.py 退出码为 0
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-02T11:09:54+09:00
+bytes: 3838

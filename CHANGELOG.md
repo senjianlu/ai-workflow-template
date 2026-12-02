@@ -8,16 +8,79 @@
 受管路径归类(每个版本条目的升级指引按此标注文件所属类别):
 
 - 可整体替换:.ai-workflow/、.claude/hooks/、.claude/skills/rawf-*、.claude/settings.json、.githooks/、.gitmessage、docs/decisions/t*.md
-- 需人工合并:AGENTS.md、CLAUDE.md、README.md、docs/decisions/README.md、.agents/skills/、skills-lock.json
-- 项目自有,创建后即脱钩:CHANGELOG.md、logo.svg、.ai/ 下的任务目录、docs/decisions/ 纯数字系列(NNNN-*.md)
+- 需人工合并:AGENTS.md、CLAUDE.md、README.md、docs/decisions/README.md
+- 项目自有,创建后即脱钩:CHANGELOG.md、logo.svg、.ai/ 下的任务目录、docs/decisions/ 纯数字系列(NNNN-*.md)、.agents/skills/、skills-lock.json
+- 不属受管路径:顶层 skills/(栈规范的源目录,各 skill 独立版本,由项目用 skills CLI 按名安装,见 README「栈规范 skills」)
 
 (需人工合并的原因:AGENTS.md、CLAUDE.md、README.md consumer 已按项目裁剪;
-docs/decisions/README.md 里 consumer 维护着自己的决策索引;后两者为项目内建
-skill 目录及其内容哈希锁,consumer 可能持有自有条目,须经锁机制合并。
+docs/decisions/README.md 里 consumer 维护着自己的决策索引。
 项目自有类随 Use this template 带入,新建项目按 README「开新项目」第 3 步
-重置或清理,此后模板升级不触碰。settings.local.json 属本机个人授权,不受管。)
+重置或清理,此后模板升级不触碰;其中 .agents/skills/ 与 skills-lock.json 是项目
+内建 skill 目录及其内容哈希锁,模板从未分发其中内容,由项目用 skills CLI 自己
+管理(1.7.0 起归入此类,此前列在"需人工合并")。settings.local.json 属本机个人
+授权,不受管。)
 
 每个版本条目必须含「升级指引」小节,逐文件标注归类与迁移动作。
+
+## [1.7.0] - 2026-12-02
+
+**升级提示**:本版把技术栈内容全部移出模板正文。升级时**先**把自己写在
+`.ai-workflow/review-standards.md`「技术栈评审关注点」里的内容挪到
+`docs/review-focus.md`,**再**整体替换 `.ai-workflow/`——顺序反了,这些内容会被
+覆盖掉。闸门协议(hook 行为、评审 schema、产物命名、流程步骤)没有变化。
+
+### Changed
+
+- 技术栈规范移出模板正文,改放顶层 `skills/`,每个栈一个 Agent Skills 格式的 skill
+  (`stack-worker`、`stack-next`、`stack-fastapi`、`stack-scrapy`),内容与 1.6.0
+  等价。各 skill 独立版本(自 1.0.0 起),不随模板发版,由项目用 skills CLI 按名
+  安装(README「栈规范 skills」、docs/decisions/t0017)。
+- AGENTS.md:「技术栈」一节改为项目自有的占位小节;「目录约定」删去"应用内"表与
+  两条栈专属原则(移入对应的栈规范);「Skill 基线」注明栈规范 skill 的来源。
+- 技术栈评审关注点不再写在 review-standards.md 里:评审者从
+  `.agents/skills/*/review-focus.md`(栈规范 skill 自带)与 `docs/review-focus.md`
+  (项目自有,可无)读取,存在才读;实现评审指令随之调整。plan 评审指令的"既有
+  约定"加上已安装的栈规范 skill。两个评审脚本未改。
+- README:「开新项目」「存量项目迁移」按新做法改写;新增「栈规范 skills」一节;
+  「版本与升级」的 MINOR 触发条件不再含"新标准栈",升级 diff 命令去掉
+  `.agents/skills`、`skills-lock.json`。
+- 受管路径归类:`.agents/skills/`、`skills-lock.json` 由"需人工合并"改为"项目
+  自有";顶层 `skills/` 不属受管路径。
+
+### Removed
+
+- `.claude/skills/rawf-stack-scrapy`(内容并入 `skills/stack-scrapy`)。
+
+### 升级指引
+
+- 可整体替换:`.ai-workflow/`(本版改了 review-standards.md、prompts/review.md、
+  prompts/plan-review.md 与 TEMPLATE-VERSION)。**替换前**把 review-standards.md
+  「技术栈评审关注点」里的内容**全部**挪到 `docs/review-focus.md`。其中栈通用的
+  条目,只有在对应的栈规范 skill 已经装好、且其 `review-focus.md` 确实覆盖了该条
+  之后,才从 `docs/review-focus.md` 里删去;不装栈规范 skill 的项目一条都不删。
+  此后 review-standards.md 不再有项目自改小节。按 `# TEMPLATE:` 注释在 review.sh
+  里加过的项目定制(`hash_excludes`、`nonproduct_globs` / `product_globs`),替换后
+  照旧需要重新处理。
+- 可整体替换:`docs/decisions/t0017-stack-standards-as-skills.md`(新增)、
+  `docs/decisions/t0007-scrapy-standard-stack.md` 与
+  `docs/decisions/t0013-workers-standard-stack.md`(顶部加注)。
+- `.claude/skills/`:仓里若还留着 `rawf-stack-scrapy`,删除(模板不再分发,整目录
+  拷入不会替你删)。项目自建的栈 skill 不受影响,它的评审关注点写进
+  `docs/review-focus.md`。
+- 需人工合并:
+  - `AGENTS.md`——模板删掉了全部栈内容。保留自己现有的「技术栈」即可;想改用栈
+    规范 skill 的,按 README「栈规范 skills」安装后把该节缩成指针(skill 名、"出
+    方案与写代码前先读其 SKILL.md"、偏离记在哪条决策)。「Skill 基线」"项目内建"
+    一条多了一句栈规范 skill 的来源说明。
+  - `README.md`——「开新项目」第 3、5 ~ 8 步与「存量项目迁移」第 2 步改写;
+    「机制速览」末尾新增技术栈评审关注点一条;新增「栈规范 skills」一节;「版本与
+    升级」分级表 MINOR 一行与升级 diff 命令有改动。
+- 不在受管路径内:`docs/README.md`「组织」表新增 `review-focus.md` 一行,存量项目
+  可自行补上。
+- 新建项目:删除随模板带来的顶层 `skills/`(README「开新项目」第 3 步)。
+- 不需要迁移:既有任务产物。不改用栈规范 skill 的项目,除挪关注点外没有别的动作。
+- hooks、settings.json、`.gitignore`、两个评审脚本、evidence 脚本、评审输出
+  schema、评审文件格式、三份产物模板、CLAUDE.md、四个 rawf 流程 skill 未变。
 
 ## [1.6.0] - 2026-11-24
 

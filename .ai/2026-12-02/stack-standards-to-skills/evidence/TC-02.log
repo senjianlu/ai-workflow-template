@@ -1,0 +1,44 @@
+# rawf-evidence v1
+tc: TC-02
+label: 
+cmd: bash .ai/2026-12-02/stack-standards-to-skills/assets/tests/run.sh tc02
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/stack-standards-to-skills
+git_head: a861b28bbef1d9a6f5cfab7c7232741a653d94a7 dirty
+started: 2026-12-02T11:09:54+09:00
+--- output ---
+[OK] AGENTS.md 没有标题「### 前端」
+[OK] AGENTS.md 没有标题「### 后端」
+[OK] AGENTS.md 没有标题「### 爬虫」
+[OK] AGENTS.md 没有标题「### Cloudflare Worker」
+[OK] AGENTS.md 没有标题「### 部署」
+[OK] AGENTS.md 全文不含 Next.js
+[OK] AGENTS.md 全文不含 FastAPI
+[OK] AGENTS.md 全文不含 Scrapy
+[OK] AGENTS.md 全文不含 wrangler
+[OK] AGENTS.md 全文不含 shadcn
+[OK] AGENTS.md 的「## 技术栈」恰好一次(实际 1)
+[OK] AGENTS.md 的「## 目录约定」恰好一次(实际 1)
+[OK] AGENTS.md 的「## 通用硬规则」恰好一次(实际 1)
+[OK] AGENTS.md 的「## Git 提交规范」恰好一次(实际 1)
+[OK] AGENTS.md 的「## Skill 基线」恰好一次(实际 1)
+[OK] 「仓库根」表的 apps/<name>/ 一行仍在
+[OK] rawf-stack-scrapy 目录不存在
+[OK] 流程 skill rawf-plan 仍在
+[OK] 流程 skill rawf-implement 仍在
+[OK] 流程 skill rawf-review 仍在
+[OK] 流程 skill rawf-report 仍在
+[OK] 「技术栈评审关注点」小节存在
+[OK] 小节含 .agents/skills/*/review-focus.md
+[OK] 小节含 docs/review-focus.md
+[OK] 小节不含 Scrapy
+[OK] 小节不含 FastAPI
+[OK] 小节不含 TypeScript
+[OK] 小节不含 Cloudflare Workers
+[OK] 小节标题之前的内容与基线逐字节相同
+    (逐字节比较的范围:基线前 293 行)
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-02T11:09:54+09:00
+bytes: 1338

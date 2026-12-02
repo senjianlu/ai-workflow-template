@@ -15,6 +15,7 @@
 |---|---|
 | `architecture/` | 架构目录:`README.md` 做汇总和导航,细节按主题下沉到同目录文件 |
 | `decisions/` | 决策记录,一事一文:模板决策 `tNNNN-<slug>.md`,项目决策 `NNNN-<slug>.md`(见该目录 README) |
+| `review-focus.md`(可选) | 本项目特有的评审关注点,评审者会读(见 `.ai-workflow/review-standards.md`「技术栈评审关注点」);没有就不建 |
 
 ## 回写纪律
 
