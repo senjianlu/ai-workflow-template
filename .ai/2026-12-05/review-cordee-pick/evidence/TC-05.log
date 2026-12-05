@@ -1,0 +1,26 @@
+# rawf-evidence v1
+tc: TC-05
+label: 
+cmd: bash .ai/2026-12-05/review-cordee-pick/assets/tests/run.sh tc05
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 5387a25be36f41718b5395904ce76e148bef000c dirty
+started: 2026-12-05T18:15:12+09:00
+--- output ---
+[OK] review.sh 不含 cordee(不区分大小写)
+[OK] review.sh 不含 CODEX_API_KEY
+[OK] review.sh 不含 CODEX_ACCESS_TOKEN
+[OK] review.sh 没有给 CODEX_HOME 赋值的语句
+[OK] review.sh 没有取消设置 CODEX_HOME 的语句
+[OK] 对照:review.sh 里确有读取 CODEX_HOME 的回显
+[OK] plan-review.sh 不含 cordee(不区分大小写)
+[OK] plan-review.sh 不含 CODEX_API_KEY
+[OK] plan-review.sh 不含 CODEX_ACCESS_TOKEN
+[OK] plan-review.sh 没有给 CODEX_HOME 赋值的语句
+[OK] plan-review.sh 没有取消设置 CODEX_HOME 的语句
+[OK] 对照:plan-review.sh 里确有读取 CODEX_HOME 的回显
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-05T18:15:12+09:00
+bytes: 632

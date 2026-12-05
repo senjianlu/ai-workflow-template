@@ -1,0 +1,19 @@
+# rawf-evidence v1
+tc: TC-06
+label: 
+cmd: bash .ai/2026-12-05/review-cordee-pick/assets/tests/run.sh tc06
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 5387a25be36f41718b5395904ce76e148bef000c dirty
+started: 2026-12-05T18:15:12+09:00
+--- output ---
+[OK] 本机经 apt 安装的 cordee 版本为 0.1.0
+[OK] 已安装的 SKILL.md 存在
+[OK] 入库副本存在
+[OK] 入库副本与已安装的文件逐字节相同
+[OK] 副本 frontmatter 的 name 为 cordee-codex
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-05T18:15:12+09:00
+bytes: 232

@@ -1,0 +1,30 @@
+# rawf-evidence v1
+tc: TC-04
+label: 
+cmd: bash .ai/2026-12-05/review-cordee-pick/assets/tests/run.sh tc04
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 5387a25be36f41718b5395904ce76e148bef000c dirty
+started: 2026-12-05T18:15:08+09:00
+--- output ---
+[OK] (plan) 目录不存在、codex 以非零退出(exit 3)
+[OK] (plan) 该目录确实不存在
+[OK] (plan) stderr 有含该目录的回显行
+[OK] (plan) stderr 含「codex exec 执行失败」
+[OK] (plan) 没有评审文件
+[OK] (plan) 去掉该变量、恢复桩后重跑(exit 0)
+[OK] (plan) 重跑发布的是第 01 轮
+[OK] (plan) 评审文件只有这一份
+[OK] (impl) 目录不存在、codex 以非零退出(exit 3)
+[OK] (impl) 该目录确实不存在
+[OK] (impl) stderr 有含该目录的回显行
+[OK] (impl) stderr 含「codex exec 执行失败」
+[OK] (impl) 没有评审文件
+[OK] (impl) 去掉该变量、恢复桩后重跑(exit 0)
+[OK] (impl) 重跑发布的是第 01 轮
+[OK] (impl) 评审文件只有这一份
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-05T18:15:12+09:00
+bytes: 748

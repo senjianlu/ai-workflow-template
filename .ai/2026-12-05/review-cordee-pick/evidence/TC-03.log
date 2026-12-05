@@ -1,0 +1,34 @@
+# rawf-evidence v1
+tc: TC-03
+label: 
+cmd: bash .ai/2026-12-05/review-cordee-pick/assets/tests/run.sh tc03
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 5387a25be36f41718b5395904ce76e148bef000c dirty
+started: 2026-12-05T18:15:03+09:00
+--- output ---
+[OK] (①plan) plan-review.sh(exit 0)
+[OK] (①plan) codex 看到 CODEX_HOME 未设置
+[OK] (①plan) stderr 没有回显行
+[OK] (①plan) 启动参数与固定序列逐项相同
+[OK] (①plan) 评审正常发布
+[OK] (②plan) plan-review.sh(exit 0)
+[OK] (②plan) codex 看到的 CODEX_HOME 是空串(脚本没有改它)
+[OK] (②plan) stderr 没有回显行
+[OK] (②plan) 启动参数与固定序列逐项相同
+[OK] (②plan) 评审正常发布
+[OK] (①impl) review.sh(exit 0)
+[OK] (①impl) codex 看到 CODEX_HOME 未设置
+[OK] (①impl) stderr 没有回显行
+[OK] (①impl) 启动参数与固定序列逐项相同
+[OK] (①impl) 评审正常发布
+[OK] (②impl) review.sh(exit 0)
+[OK] (②impl) codex 看到的 CODEX_HOME 是空串(脚本没有改它)
+[OK] (②impl) stderr 没有回显行
+[OK] (②impl) 启动参数与固定序列逐项相同
+[OK] (②impl) 评审正常发布
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-05T18:15:08+09:00
+bytes: 910

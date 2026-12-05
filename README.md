@@ -14,6 +14,8 @@ Claude Code 负责开发、OpenAI Codex 负责交叉评审的 AI 工作流模板
 - OpenAI Codex CLI(评审者,需已 `codex login`,版本需支持
   `codex exec --output-schema`)
 - jq(hooks 与评审结论解析/渲染用,`brew install jq`)
+- cordee(可选,管理本机的多个 Codex 账号):装了,主会话就在每次发起评审前按
+  入库的 `cordee-codex` skill 选一个账号;不装没有任何影响
 
 ## 工作流
 
@@ -118,6 +120,12 @@ implementation-round-NN.md、review-round-NN-<pass|fail>.md、summary.md,
   `impl_review_model` / `impl_review_effort`(实现评审),脚本据此给
   `codex exec` 加 `-m` 与 `-c model_reasoning_effort`;字段只在用户明确点名时
   写入,只对该任务有效(docs/decisions/t0016)
+- 评审账号由主会话选、经环境变量传给脚本:本机装有 cordee 时,每次发起评审前
+  按 `.claude/skills/cordee-codex` 选一个 Codex 账号,把选出的 `CODEX_HOME` 加在
+  启动评审脚本的命令上;没装、没有可用账号或选号失败就直接运行脚本(默认登录)。
+  两个评审脚本不含 cordee 逻辑:codex 原样继承脚本的环境,环境里有 `CODEX_HOME`
+  时脚本在 stderr 回显本轮使用的账号目录。评审因额度用尽或限流而失败时,重选后
+  再跑一次(docs/decisions/t0018)
 - 建议由开发 AI 处置:评审文件的「测试缺口」「建议」两节不计入 pass/fail、
   不触发修复轮,是否采纳由开发 AI 决定并留理由;收尾时经
   `review.sh __minors` 汇总全部轮次的 minor 与建议呈给用户
@@ -200,7 +208,8 @@ git clone https://github.com/senjianlu/ai-workflow-template /tmp/awt
 cd /tmp/awt
 git checkout --detach "v$NEW"   # 锚定 NEW 快照,diff/CHANGELOG/拷贝同源
 git diff "v$OLD..v$NEW" -- .ai-workflow .claude/hooks \
-  '.claude/skills/rawf-*' .claude/settings.json .githooks .gitmessage \
+  '.claude/skills/rawf-*' .claude/skills/cordee-codex \
+  .claude/settings.json .githooks .gitmessage \
   'docs/decisions/t*' docs/decisions/README.md \
   CLAUDE.md AGENTS.md README.md
 ```

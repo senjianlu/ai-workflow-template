@@ -1,0 +1,33 @@
+# rawf-evidence v1
+tc: TC-09
+label: 
+cmd: bash .ai/2026-12-05/review-cordee-pick/assets/tests/run.sh tc09
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 5387a25be36f41718b5395904ce76e148bef000c dirty
+started: 2026-12-05T18:15:34+09:00
+--- output ---
+[OK] CHANGELOG 的 [1.8.0] 在 [1.7.1] 之前
+[OK] [1.8.0] 条目含「升级指引」
+[OK] [1.8.0] 条目写明副本对应 cordee 0.1.0
+[OK] CHANGELOG 头部「可整体替换」一行含 .claude/skills/cordee-codex
+[OK] TEMPLATE-VERSION 为 1.8.0
+[OK] README「依赖」提到 cordee
+[OK] README「机制速览」提到 cordee
+[OK] README 升级 diff 命令含 .claude/skills/cordee-codex
+[OK] rawf-review 含「cordee-codex」
+[OK] rawf-review 含「CODEX_HOME」
+[OK] rawf-review 含「额度用尽或限流」
+[OK] rawf-review 含「不是这类报错」
+[OK] rawf-review 含「再次失败」
+[OK] rawf-plan 含「cordee-codex」
+[OK] rawf-plan 含「CODEX_HOME」
+[OK] rawf-plan 含「额度用尽或限流」
+[OK] rawf-plan 含「不是这类报错」
+[OK] rawf-plan 含「再次失败」
+[OK] t0018 存在
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-05T18:15:35+09:00
+bytes: 834

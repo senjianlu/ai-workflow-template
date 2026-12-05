@@ -1,0 +1,18 @@
+# rawf-evidence v1
+tc: TC-07
+label: 
+cmd: bash .ai/2026-12-05/review-cordee-pick/assets/tests/run.sh tc07
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 5387a25be36f41718b5395904ce76e148bef000c dirty
+started: 2026-12-05T18:15:12+09:00
+--- output ---
+[OK] 本机 PATH 里有 cordee
+[OK] 真实 pick 以 0 退出,输出是一个已存在目录的绝对路径
+[INFO] 走「选中账号」一支:codex 以所选账号的 CODEX_HOME 运行
+[OK] 真实 codex 一句话指令(exit 0)
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-05T18:15:26+09:00
+bytes: 245

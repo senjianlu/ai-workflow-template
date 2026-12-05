@@ -1,0 +1,26 @@
+# rawf-evidence v1
+tc: TC-08
+label: 
+cmd: bash .ai/2026-12-05/review-cordee-pick/assets/tests/run.sh tc08
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 5387a25be36f41718b5395904ce76e148bef000c dirty
+started: 2026-12-05T18:15:26+09:00
+--- output ---
+[OK] 1.6.0 任务套件 tc01(exit 0)
+[OK] 1.6.0 tc01 没有失败断言
+[OK] 1.6.0 任务套件 tc02(exit 0)
+[OK] 1.6.0 tc02 没有失败断言
+[OK] 1.6.0 任务套件 tc03(exit 0)
+[OK] 1.6.0 tc03 没有失败断言
+[OK] 1.6.0 任务套件 tc04(exit 0)
+[OK] 1.6.0 tc04 没有失败断言
+[OK] 1.6.0 任务套件 tc05(exit 0)
+[OK] 1.6.0 tc05 没有失败断言
+[OK] bash -n review.sh(exit 0)
+[OK] bash -n plan-review.sh(exit 0)
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-05T18:15:34+09:00
+bytes: 445

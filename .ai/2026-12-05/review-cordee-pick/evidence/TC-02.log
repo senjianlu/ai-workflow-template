@@ -1,0 +1,27 @@
+# rawf-evidence v1
+tc: TC-02
+label: 
+cmd: bash .ai/2026-12-05/review-cordee-pick/assets/tests/run.sh tc02
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 5387a25be36f41718b5395904ce76e148bef000c dirty
+started: 2026-12-05T18:15:00+09:00
+--- output ---
+[OK] (plan) plan-review.sh(exit 0)
+[OK] (plan) codex 看到的 CODEX_HOME 是所指定的目录
+[OK] (plan) codex 没有 CODEX_API_KEY
+[OK] (plan) codex 没有 CODEX_ACCESS_TOKEN
+[OK] (plan) stderr 有回显行,含该目录
+[OK] (plan) 评审正常发布
+[OK] (impl) review.sh(exit 0)
+[OK] (impl) codex 看到的 CODEX_HOME 是所指定的目录
+[OK] (impl) codex 没有 CODEX_API_KEY
+[OK] (impl) codex 没有 CODEX_ACCESS_TOKEN
+[OK] (impl) stderr 有回显行,含该目录
+[OK] (impl) 评审正常发布
+[OK] 对照:测试进程自己的环境里这两个变量仍在
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-05T18:15:03+09:00
+bytes: 587

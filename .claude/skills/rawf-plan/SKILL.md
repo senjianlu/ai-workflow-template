@@ -40,8 +40,27 @@ description: rawf 工作流第 1 步:为新开发任务产出实现方案 plan.m
    在确认闸之前】
    以**后台方式**运行 `bash .ai-workflow/scripts/plan-review.sh`(Claude Code
    中用 `run_in_background`,`timeout` 不低于 4000000 ms),启动后
-   **直接结束回合**、不轮询等待,完成通知唤回后再分流。退出码 3 = 执行异常:stderr 含
-   "已终止"(看门狗)→ 重跑一次;其它把 stderr 报用户后停下。按结果分流:
+   **直接结束回合**、不轮询等待,完成通知唤回后再分流。
+   **发起前选 Codex 账号**(仅当本机有 cordee,即 `command -v cordee` 找得到):
+   按 `cordee-codex` skill 选号,把选出的环境加在**启动评审脚本的这条命令**上——
+   skill 里写在 `codex` 前面的环境(`env … CODEX_HOME=<路径>`),这里写在
+   `bash .ai-workflow/scripts/plan-review.sh` 前面,整条命令照旧以后台方式运行;
+   脚本启动的 codex 继承它。选号的命令、退出码与失败处理以该 skill 为准,这里
+   不重复。没有 cordee、没有可用账号或选号失败 → 直接运行脚本(默认登录),不为此
+   停下、不提示安装。每次启动脚本都重新选号;环境只加在这一条命令上,不
+   `export`、不设置会话环境里的 `CODEX_HOME`。脚本的 stderr 会回显本轮使用的
+   账号目录;没有这一行,说明用的是默认目录(回显只说明用了哪个目录,选号的
+   结果看发起命令自己的输出)。
+   退出码 3 = 执行异常,按 stderr 处置:
+   - 含"已终止"(看门狗)→ 重跑一次。
+   - 含"codex exec 执行失败",且本轮经 cordee 选了号 → 看任务目录里本轮的
+     事件流文件(`.plan-review-raw-<NN>.events.jsonl`)记下的报错:
+     是额度用尽或限流 → 按 `cordee-codex` skill"被限流后"的规则重选,再跑
+     **一次**;不是这类报错 → 不重跑,归入"其它";重跑后再次失败 → 把 stderr
+     报用户后停下。
+   - 其它 → 把 stderr 报用户后停下。
+
+   按结果分流:
    - fail(问题清单里有 plan-blocker 或 major,即设计错误)→ **就地修订
      plan.md**(尽量一次改完),重跑评审;脚本强制轮次上限(**默认 3 轮**),
      达上限(exit 3 提示"N 轮上限")仍不通过 → 停止,把分歧交用户敲定,

@@ -7,7 +7,7 @@
 
 受管路径归类(每个版本条目的升级指引按此标注文件所属类别):
 
-- 可整体替换:.ai-workflow/、.claude/hooks/、.claude/skills/rawf-*、.claude/settings.json、.githooks/、.gitmessage、docs/decisions/t*.md
+- 可整体替换:.ai-workflow/、.claude/hooks/、.claude/skills/rawf-*、.claude/skills/cordee-codex、.claude/settings.json、.githooks/、.gitmessage、docs/decisions/t*.md
 - 需人工合并:AGENTS.md、CLAUDE.md、README.md、docs/decisions/README.md
 - 项目自有,创建后即脱钩:CHANGELOG.md、logo.svg、.ai/ 下的任务目录、docs/decisions/ 纯数字系列(NNNN-*.md)、.agents/skills/、skills-lock.json
 - 不属受管路径:顶层 skills/(栈规范的源目录,各 skill 独立版本,由项目用 skills CLI 按名安装,见 README「栈规范 skills」)
@@ -21,6 +21,37 @@ docs/decisions/README.md 里 consumer 维护着自己的决策索引。
 授权,不受管。)
 
 每个版本条目必须含「升级指引」小节,逐文件标注归类与迁移动作。
+
+## [1.8.0] - 2026-12-05
+
+### Added
+
+- 评审可以用 cordee 选出的 Codex 账号。cordee 是管理本机多个 Codex 账号的命令行
+  工具(可选依赖)。本机装了它,主会话就在每次发起 plan 评审或实现评审之前按
+  `cordee-codex` skill 选一个账号,把选出的 `CODEX_HOME` 加在启动评审脚本的命令上;
+  没装、没有可用账号或选号失败时直接运行脚本,用默认登录。评审因额度用尽或限流而
+  失败时,重选后再跑一次(docs/decisions/t0018)。
+- `.claude/skills/cordee-codex/SKILL.md`:cordee 0.1.0 随包分发的说明
+  (`/usr/share/cordee/skills/cordee-codex/SKILL.md`)的逐字节副本。选号的命令、
+  退出码与失败处理都以它为准;cordee 发新版后由模板维护者替换这份副本。
+- 两个评审脚本在环境里有 `CODEX_HOME` 时,启动 codex 前向 stderr 回显本轮使用的
+  账号目录。脚本不含 cordee 逻辑,启动 codex 的命令行与环境同 1.7.x(codex 原样继承
+  脚本的环境,这一点没有变)。
+
+### 升级指引
+
+- 可整体替换:`.ai-workflow/`(本版改了 scripts/review.sh、scripts/plan-review.sh
+  与 TEMPLATE-VERSION);`.claude/skills/rawf-plan`、`.claude/skills/rawf-review`;
+  `.claude/skills/cordee-codex`(新增,自本版起列入"可整体替换");
+  `docs/decisions/t0018-review-cordee-account-pick.md`(新增)。consumer 若按
+  `# TEMPLATE:` 注释在 review.sh 里加过项目定制(`hash_excludes`、`nonproduct_globs` /
+  `product_globs`),替换后须重新处理。
+- 需人工合并:
+  - `README.md`——「依赖」加一行可选的 cordee;「机制速览」在评审模型一条之后新增
+    评审账号一条;「版本与升级」的 diff 命令加 `.claude/skills/cordee-codex`。
+- 不需要迁移:没装 cordee 的机器行为不变;装了的机器从下一次评审起由主会话选号。
+- hooks、settings.json、`.gitignore`、评审指令、评审输出 schema、评审文件格式、
+  review-standards.md、CLAUDE.md、AGENTS.md、rawf-implement 与 rawf-report 未变。
 
 ## [1.7.1] - 2026-12-02
 

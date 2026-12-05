@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# codex 桩的薄包装:记下本进程看到的三个环境变量,再把调用原样转交 1.6.0 任务已入库的桩
+# (.ai/2026-11-24/review-model-override/assets/tests/stub-codex-bin/codex:记录启动参数、
+# 支持 STUB_EXIT,再转交 1.5.0 任务的桩写出预置的评审 JSON)。
+# 第 n 次调用留下 $STUB_DIR/env-<n>.txt,三行:CODEX_HOME、CODEX_API_KEY、
+# CODEX_ACCESS_TOKEN;已设置写 "<名>=<值>"(值可为空),未设置写 "<名>:unset"。
+d="${STUB_DIR:?STUB_DIR 未设置}"
+mkdir -p "$d"
+n=1
+[ -f "$d/calls" ] && n=$(($(wc -l < "$d/calls") + 1))
+for v in CODEX_HOME CODEX_API_KEY CODEX_ACCESS_TOKEN; do
+  if [ -n "${!v+x}" ]; then printf '%s=%s\n' "$v" "${!v}"; else printf '%s:unset\n' "$v"; fi
+done > "$d/env-$n.txt"
+exec "$(dirname "$0")/../../../../../2026-11-24/review-model-override/assets/tests/stub-codex-bin/codex" "$@"
