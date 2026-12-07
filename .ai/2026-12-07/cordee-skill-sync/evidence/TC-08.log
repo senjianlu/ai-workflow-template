@@ -1,0 +1,108 @@
+# rawf-evidence v1
+tc: TC-08
+label: 
+cmd: bash .ai/2026-12-07/cordee-skill-sync/assets/tests/run.sh tc08
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/cordee-skill-sync
+git_head: 224b866f36668e377a00567cf81150b13dd59f35 dirty
+started: 2026-12-07T17:36:14+09:00
+--- output ---
+    | [tc01] [OK] (plan) plan-review.sh(exit 0)
+    | [tc01] [OK] (plan) codex 桩被调用一次
+    | [tc01] [OK] (plan) codex 看到调用方的 CODEX_HOME
+    | [tc01] [OK] (plan) codex 看到调用方的 CODEX_API_KEY(脚本没有清除)
+    | [tc01] [OK] (plan) codex 看到调用方的 CODEX_ACCESS_TOKEN(脚本没有清除)
+    | [tc01] [OK] (plan) 启动参数与固定序列逐项相同
+    | [tc01] [OK] (plan) stderr 恰有一行回显
+    | [tc01] [OK] (plan) 回显行含该目录
+    | [tc01] [OK] (plan) 评审正常发布
+    | [tc01] [OK] (impl) review.sh(exit 0)
+    | [tc01] [OK] (impl) codex 桩被调用一次
+    | [tc01] [OK] (impl) codex 看到调用方的 CODEX_HOME
+    | [tc01] [OK] (impl) codex 看到调用方的 CODEX_API_KEY(脚本没有清除)
+    | [tc01] [OK] (impl) codex 看到调用方的 CODEX_ACCESS_TOKEN(脚本没有清除)
+    | [tc01] [OK] (impl) 启动参数与固定序列逐项相同
+    | [tc01] [OK] (impl) stderr 恰有一行回显
+    | [tc01] [OK] (impl) 回显行含该目录
+    | [tc01] [OK] (impl) 评审正常发布
+    | [tc01] 失败断言数:0
+[OK] 1.8.0 套件 tc01 以 0 退出
+[OK] 1.8.0 套件 tc01 没有失败断言
+    | [tc02] [OK] (plan) plan-review.sh(exit 0)
+    | [tc02] [OK] (plan) codex 看到的 CODEX_HOME 是所指定的目录
+    | [tc02] [OK] (plan) codex 没有 CODEX_API_KEY
+    | [tc02] [OK] (plan) codex 没有 CODEX_ACCESS_TOKEN
+    | [tc02] [OK] (plan) stderr 有回显行,含该目录
+    | [tc02] [OK] (plan) 评审正常发布
+    | [tc02] [OK] (impl) review.sh(exit 0)
+    | [tc02] [OK] (impl) codex 看到的 CODEX_HOME 是所指定的目录
+    | [tc02] [OK] (impl) codex 没有 CODEX_API_KEY
+    | [tc02] [OK] (impl) codex 没有 CODEX_ACCESS_TOKEN
+    | [tc02] [OK] (impl) stderr 有回显行,含该目录
+    | [tc02] [OK] (impl) 评审正常发布
+    | [tc02] [OK] 对照:测试进程自己的环境里这两个变量仍在
+    | [tc02] 失败断言数:0
+[OK] 1.8.0 套件 tc02 以 0 退出
+[OK] 1.8.0 套件 tc02 没有失败断言
+    | [tc03] [OK] (①plan) plan-review.sh(exit 0)
+    | [tc03] [OK] (①plan) codex 看到 CODEX_HOME 未设置
+    | [tc03] [OK] (①plan) stderr 没有回显行
+    | [tc03] [OK] (①plan) 启动参数与固定序列逐项相同
+    | [tc03] [OK] (①plan) 评审正常发布
+    | [tc03] [OK] (②plan) plan-review.sh(exit 0)
+    | [tc03] [OK] (②plan) codex 看到的 CODEX_HOME 是空串(脚本没有改它)
+    | [tc03] [OK] (②plan) stderr 没有回显行
+    | [tc03] [OK] (②plan) 启动参数与固定序列逐项相同
+    | [tc03] [OK] (②plan) 评审正常发布
+    | [tc03] [OK] (①impl) review.sh(exit 0)
+    | [tc03] [OK] (①impl) codex 看到 CODEX_HOME 未设置
+    | [tc03] [OK] (①impl) stderr 没有回显行
+    | [tc03] [OK] (①impl) 启动参数与固定序列逐项相同
+    | [tc03] [OK] (①impl) 评审正常发布
+    | [tc03] [OK] (②impl) review.sh(exit 0)
+    | [tc03] [OK] (②impl) codex 看到的 CODEX_HOME 是空串(脚本没有改它)
+    | [tc03] [OK] (②impl) stderr 没有回显行
+    | [tc03] [OK] (②impl) 启动参数与固定序列逐项相同
+    | [tc03] [OK] (②impl) 评审正常发布
+    | [tc03] 失败断言数:0
+[OK] 1.8.0 套件 tc03 以 0 退出
+[OK] 1.8.0 套件 tc03 没有失败断言
+    | [tc04] [OK] (plan) 目录不存在、codex 以非零退出(exit 3)
+    | [tc04] [OK] (plan) 该目录确实不存在
+    | [tc04] [OK] (plan) stderr 有含该目录的回显行
+    | [tc04] [OK] (plan) stderr 含「codex exec 执行失败」
+    | [tc04] [OK] (plan) 没有评审文件
+    | [tc04] [OK] (plan) 去掉该变量、恢复桩后重跑(exit 0)
+    | [tc04] [OK] (plan) 重跑发布的是第 01 轮
+    | [tc04] [OK] (plan) 评审文件只有这一份
+    | [tc04] [OK] (impl) 目录不存在、codex 以非零退出(exit 3)
+    | [tc04] [OK] (impl) 该目录确实不存在
+    | [tc04] [OK] (impl) stderr 有含该目录的回显行
+    | [tc04] [OK] (impl) stderr 含「codex exec 执行失败」
+    | [tc04] [OK] (impl) 没有评审文件
+    | [tc04] [OK] (impl) 去掉该变量、恢复桩后重跑(exit 0)
+    | [tc04] [OK] (impl) 重跑发布的是第 01 轮
+    | [tc04] [OK] (impl) 评审文件只有这一份
+    | [tc04] 失败断言数:0
+[OK] 1.8.0 套件 tc04 以 0 退出
+[OK] 1.8.0 套件 tc04 没有失败断言
+    | [tc08] [OK] 1.6.0 任务套件 tc01(exit 0)
+    | [tc08] [OK] 1.6.0 tc01 没有失败断言
+    | [tc08] [OK] 1.6.0 任务套件 tc02(exit 0)
+    | [tc08] [OK] 1.6.0 tc02 没有失败断言
+    | [tc08] [OK] 1.6.0 任务套件 tc03(exit 0)
+    | [tc08] [OK] 1.6.0 tc03 没有失败断言
+    | [tc08] [OK] 1.6.0 任务套件 tc04(exit 0)
+    | [tc08] [OK] 1.6.0 tc04 没有失败断言
+    | [tc08] [OK] 1.6.0 任务套件 tc05(exit 0)
+    | [tc08] [OK] 1.6.0 tc05 没有失败断言
+    | [tc08] [OK] bash -n review.sh(exit 0)
+    | [tc08] [OK] bash -n plan-review.sh(exit 0)
+    | [tc08] 失败断言数:0
+[OK] 1.8.0 套件 tc08 以 0 退出
+[OK] 1.8.0 套件 tc08 没有失败断言
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-07T17:36:36+09:00
+bytes: 5047

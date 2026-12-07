@@ -1,0 +1,27 @@
+# rawf-evidence v1
+tc: TC-05
+label: 
+cmd: bash .ai/2026-12-07/cordee-skill-sync/assets/tests/run.sh tc05
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/cordee-skill-sync
+git_head: 224b866f36668e377a00567cf81150b13dd59f35 dirty
+started: 2026-12-07T17:36:10+09:00
+--- output ---
+    | 运行器 exit 0;stderr:
+    | cordee: warning: CODEX_API_KEY and CODEX_ACCESS_TOKEN set in this environment; clear them before running codex with the picked home, or codex uses the API key identity instead and may log the home out under forced_login_method = "chatgpt"
+    | 探针看到:
+    | CODEX_HOME=/home/rabbir/.local/share/cordee/codex/rabbir
+    | CODEX_API_KEY:unset
+    | CODEX_ACCESS_TOKEN:unset
+[OK] ③ 片段以 0 退出
+走的是:① 选中
+[OK] CODEX_HOME 为绝对路径
+[OK] CODEX_HOME 指向已存在的目录
+[OK] CODEX_HOME 是 cordee codex list --json 中某个账号的 home
+[OK] 探针看不到 CODEX_API_KEY
+[OK] 探针看不到 CODEX_ACCESS_TOKEN
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-07T17:36:14+09:00
+bytes: 700

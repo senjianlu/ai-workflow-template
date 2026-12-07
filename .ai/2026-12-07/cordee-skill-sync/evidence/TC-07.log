@@ -1,0 +1,43 @@
+# rawf-evidence v1
+tc: TC-07
+label: 
+cmd: bash .ai/2026-12-07/cordee-skill-sync/assets/tests/run.sh tc07
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/cordee-skill-sync
+git_head: 224b866f36668e377a00567cf81150b13dd59f35 dirty
+started: 2026-12-07T17:36:14+09:00
+--- output ---
+[OK] CHANGELOG 的 [1.8.1] 在 [1.8.0] 之前
+[OK] [1.8.1] 条目含「### 升级指引」
+[OK] [1.8.1] 条目写明 cordee 0.2.0
+[OK] CHANGELOG 头部「可整体替换」一行仍含 .claude/skills/cordee-codex
+[OK] TEMPLATE-VERSION 为 1.8.1
+    | 相对 224b866 改动与新增的文件:
+    | .ai/2026-12-07/cordee-skill-sync/assets/.gitkeep
+    | .ai/2026-12-07/cordee-skill-sync/assets/tests/run.sh
+    | .ai/2026-12-07/cordee-skill-sync/evidence/.gitkeep
+    | .ai/2026-12-07/cordee-skill-sync/evidence/TC-01.log
+    | .ai/2026-12-07/cordee-skill-sync/evidence/TC-02.log
+    | .ai/2026-12-07/cordee-skill-sync/evidence/TC-03.log
+    | .ai/2026-12-07/cordee-skill-sync/evidence/TC-04.log
+    | .ai/2026-12-07/cordee-skill-sync/evidence/TC-05.log
+    | .ai/2026-12-07/cordee-skill-sync/evidence/TC-06.log
+    | .ai/2026-12-07/cordee-skill-sync/evidence/TC-07.log
+    | .ai/2026-12-07/cordee-skill-sync/plan.md
+    | .ai/2026-12-07/cordee-skill-sync/plan-review-round-01-pass.md
+    | .ai-workflow/TEMPLATE-VERSION
+    | CHANGELOG.md
+    | .claude/skills/cordee-codex/SKILL.md
+    | .claude/skills/rawf-plan/SKILL.md
+    | .claude/skills/rawf-review/SKILL.md
+[OK] 范围内的 .claude/skills/cordee-codex/SKILL.md 已改动
+[OK] 范围内的 .claude/skills/rawf-review/SKILL.md 已改动
+[OK] 范围内的 .claude/skills/rawf-plan/SKILL.md 已改动
+[OK] 范围内的 CHANGELOG.md 已改动
+[OK] 范围内的 .ai-workflow/TEMPLATE-VERSION 已改动
+[OK] 没有范围外的改动
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-07T17:36:14+09:00
+bytes: 1502

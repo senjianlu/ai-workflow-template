@@ -1,0 +1,24 @@
+# rawf-evidence v1
+tc: TC-06
+label: 
+cmd: bash .ai/2026-12-07/cordee-skill-sync/assets/tests/run.sh tc06
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/cordee-skill-sync
+git_head: 224b866f36668e377a00567cf81150b13dd59f35 dirty
+started: 2026-12-07T17:36:14+09:00
+--- output ---
+    | ① 运行器 exit 0;stderr:
+    | cordee: pick failed (exit code 4), running the script with the caller's environment
+[OK] ① 运行器以 0 退出
+[OK] ① stderr 恰为一行回退提示(退出码 4)
+[OK] ① 探针看到调用方原有的三个变量
+[OK] ② 临时 PATH 里找不到 cordee
+    | ② 运行器 exit 0;stderr:
+[OK] ② 运行器以 0 退出
+[OK] ② stderr 为空
+[OK] ② 探针看到调用方原有的三个变量
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-07T17:36:14+09:00
+bytes: 462

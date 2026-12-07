@@ -25,12 +25,16 @@ cordee 管理本机的多个 Codex 账号(每个账号一个独立的 CODEX_HOME
    - 退出码 4(没有可用账号)或其它失败 → 用调用方原有的环境运行 codex(即默认登录),并在 stderr 说明一句。
 3. **选出的环境只作用于这一次 codex 子进程**:写成 `env -u CODEX_API_KEY -u CODEX_ACCESS_TOKEN CODEX_HOME=<路径> codex …`,
    不 `export`、不改动调用方 shell 的环境。因此同一个 shell 里先选号成功、后选号失败时,后一次用的是调用方最初的
-   环境,而不是上一次选出的账号。
+   环境,而不是上一次选出的账号。环境也可以加在一条会启动 codex 的脚本命令上,由脚本启动的 codex 继承(见「脚本
+   写法」③)。
 4. **被限流后**:codex 报告额度用尽时,再调用一次,这一次选号带 `--max-age 0`(每个候选先重读额度,已耗尽的被排除,
    刚被选过的那个在 60 秒冷却里排到后面)。这一次选号失败同样回到调用方原有的环境。
 5. **查询**:要知道有哪些账号、各自额度如何,用 `cordee codex list --json`(只读本地记录,不联网),输出
    `{"schema_version": 1, "accounts": [账号对象, ...]}`;账号对象的 `home` 就是该账号的 CODEX_HOME,要用指定的账号
    时直接取它。`pick --json` 的账号对象与之相同。
+6. **所有账号都已耗尽时**:选号以退出码 4 失败、原因为 `all_exhausted`(`pick --json` 输出的 `error.details.reason`;
+   文本形式的提示说所有候选账号的额度都已耗尽)时,可以运行 `cordee codex reset list --json` 查看哪些账号有重置卡
+   (`accounts[].reset_credits.available`),并告诉用户可以自己运行 `cordee codex reset use <名称>` 用掉一张。
 
 `pick` 的其它退出码:5(数据库由更新版本的 cordee 写过)、7(PATH 中没有 codex)等,一律按"其它失败"处理。
 
@@ -38,6 +42,7 @@ cordee 管理本机的多个 Codex 账号(每个账号一个独立的 CODEX_HOME
 
 - 不读取、不复制、不显示任何 `auth.json`。
 - 不替用户执行 `cordee codex add`、`login`、`remove`:登录要用户在浏览器里完成,删除不可恢复。
+- 不替用户执行 `cordee codex reset use`:使用重置卡不可撤销,用不用、何时用由用户决定。
 - 不把账号标识(用户 ID、workspace ID、邮箱)写进输出;账号以用户起的名称指代。
 
 ## 脚本写法
@@ -62,9 +67,9 @@ cordee_codex() {
   else
     code=$?
     if [ "$code" -eq 4 ]; then
-      echo "cordee: 没有可用的 Codex 账号,以调用方原有的环境运行 codex" >&2
+      echo "cordee: no usable Codex account, running codex with the caller's environment" >&2
     else
-      echo "cordee: 选号失败(退出码 $code),以调用方原有的环境运行 codex" >&2
+      echo "cordee: pick failed (exit code $code), running codex with the caller's environment" >&2
     fi
     codex "$@"
   fi
@@ -80,7 +85,7 @@ cordee_codex() {
 cordee_home=
 if command -v cordee >/dev/null 2>&1; then
   cordee_home=$(cordee codex pick --path </dev/null) ||
-    { echo "cordee: 选号失败(退出码 $?),以调用方原有的环境运行 codex" >&2; cordee_home=; }
+    { echo "cordee: pick failed (exit code $?), running codex with the caller's environment" >&2; cordee_home=; }
 fi
 if [ -n "$cordee_home" ]; then
   setsid env -u CODEX_API_KEY -u CODEX_ACCESS_TOKEN CODEX_HOME="$cordee_home" codex exec "${args[@]}" </dev/null >"$out" &
@@ -98,7 +103,7 @@ codex_pid=$!
 cordee_home=
 if command -v cordee >/dev/null 2>&1; then
   cordee_home=$(cordee codex pick --path </dev/null) ||
-    { echo "cordee: 选号失败(退出码 $?),以调用方原有的环境运行 codex" >&2; cordee_home=; }
+    { echo "cordee: pick failed (exit code $?), running codex with the caller's environment" >&2; cordee_home=; }
 fi
 if [ -n "$cordee_home" ]; then
   env -u CODEX_API_KEY -u CODEX_ACCESS_TOKEN CODEX_HOME="$cordee_home" codex exec "…"
@@ -106,3 +111,26 @@ else
   codex exec "…"
 fi
 ```
+
+### ③ 包装脚本:要运行的脚本自己会启动 codex,且不应为 cordee 改动
+
+例如一个内部运行 `codex exec` 的评审脚本。选号步骤与 ② 相同,环境加在运行脚本的那条命令上,脚本启动的 codex 继承它;
+脚本本身不含 cordee 逻辑:
+
+```bash
+# 原来:bash "$script"(脚本里自己运行 codex)
+cordee_home=
+if command -v cordee >/dev/null 2>&1; then
+  cordee_home=$(cordee codex pick --path </dev/null) ||
+    { echo "cordee: pick failed (exit code $?), running the script with the caller's environment" >&2; cordee_home=; }
+fi
+if [ -n "$cordee_home" ]; then
+  env -u CODEX_API_KEY -u CODEX_ACCESS_TOKEN CODEX_HOME="$cordee_home" bash "$script"
+else
+  bash "$script"
+fi
+```
+
+前提是脚本自己不改写 `CODEX_HOME`、不设置 `CODEX_API_KEY` 与 `CODEX_ACCESS_TOKEN`。没有 cordee 时不提示;选号失败
+(含退出码 4)时在 stderr 说明一句,用调用方原有的环境运行脚本。脚本只报告 codex 失败,"被限流后"(规则 4)由调用方
+根据脚本的输出与退出码判断:判断出是额度用尽时,以 `cordee codex pick --path --max-age 0` 重新选号,再运行一次脚本。

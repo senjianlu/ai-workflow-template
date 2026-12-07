@@ -13,12 +13,13 @@ description: rawf 工作流第 4 步:通过 review.sh 调用 Codex 评审当前�
    exit 3),评审完成的后台任务通知会唤回你,届时再读结果分流;Stop hook
    识别到评审进行中会放行。
    **发起前选 Codex 账号**(仅当本机有 cordee,即 `command -v cordee` 找得到):
-   按 `cordee-codex` skill 选号,把选出的环境加在**启动评审脚本的这条命令**上——
-   skill 里写在 `codex` 前面的环境(`env … CODEX_HOME=<路径>`),这里写在
-   `bash .ai-workflow/scripts/review.sh` 前面,整条命令照旧以后台方式运行;脚本
-   启动的 codex 继承它。选号的命令、退出码与失败处理以该 skill 为准,这里不重复。
+   照 `cordee-codex` skill「脚本写法」③(包装脚本)选号并启动,③ 里的
+   `bash "$script"` 就是 `bash .ai-workflow/scripts/review.sh`;选出的环境加在
+   **启动评审脚本的这条命令**上,这条命令照旧以后台方式运行,脚本启动的 codex
+   继承它。选号的命令、退出码与失败处理以该 skill 为准,这里不重复。
    - 没有 cordee、没有可用账号或选号失败 → 直接运行脚本(默认登录),不为此
-     停下、不提示安装。
+     停下、不提示安装。选号因所有账号都已耗尽而失败时,按该 skill 把哪些账号
+     有重置卡告诉用户,用不用由用户决定;照旧直接运行脚本,不等用户回复。
    - 每次启动脚本都重新选号;环境只加在这一条命令上,不 `export`、不设置会话
      环境里的 `CODEX_HOME`。
    - 脚本的 stderr 会回显本轮使用的账号目录;没有这一行,说明用的是默认目录。

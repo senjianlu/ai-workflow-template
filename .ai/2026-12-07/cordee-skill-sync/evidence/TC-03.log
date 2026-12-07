@@ -1,0 +1,50 @@
+# rawf-evidence v1
+tc: TC-03
+label: 
+cmd: bash .ai/2026-12-07/cordee-skill-sync/assets/tests/run.sh tc03
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/cordee-skill-sync
+git_head: 224b866f36668e377a00567cf81150b13dd59f35 dirty
+started: 2026-12-07T17:36:10+09:00
+--- output ---
+[OK] rawf-review 取到含「发起前选 Codex 账号」的步骤
+[OK] rawf-review 该步骤含「cordee-codex」
+[OK] rawf-review 该步骤含「③」
+[OK] rawf-review 该步骤含「包装脚本」
+[OK] rawf-review 该步骤含「bash .ai-workflow/scripts/review.sh」
+[OK] rawf-review 该步骤含「重置卡」
+[OK] rawf-review 该步骤含「被限流后」
+[OK] rawf-review 该步骤含「额度用尽或限流」
+[OK] rawf-review 该步骤含「不是这类报错」
+[OK] rawf-review 该步骤含「再次失败」
+[OK] rawf-review 该步骤含「所有账号都已耗尽」
+[OK] rawf-review 该步骤含「由用户决定」
+[OK] rawf-review 该步骤含「不等用户回复」
+[OK] rawf-review 该步骤不再含旧转述「skill 里写在 `codex` 前面的环境」
+[OK] rawf-review 全文不再含旧转述(逐行查)
+[OK] 对照:改动前的 rawf-review(1.8.0)含旧转述,本断言能识别它
+[OK] rawf-review 全文不含 cordee 的具体命令「cordee codex」
+[OK] rawf-review 全文不含「--max-age」
+[OK] rawf-plan 取到含「发起前选 Codex 账号」的步骤
+[OK] rawf-plan 该步骤含「cordee-codex」
+[OK] rawf-plan 该步骤含「③」
+[OK] rawf-plan 该步骤含「包装脚本」
+[OK] rawf-plan 该步骤含「bash .ai-workflow/scripts/plan-review.sh」
+[OK] rawf-plan 该步骤含「重置卡」
+[OK] rawf-plan 该步骤含「被限流后」
+[OK] rawf-plan 该步骤含「额度用尽或限流」
+[OK] rawf-plan 该步骤含「不是这类报错」
+[OK] rawf-plan 该步骤含「再次失败」
+[OK] rawf-plan 该步骤含「所有账号都已耗尽」
+[OK] rawf-plan 该步骤含「由用户决定」
+[OK] rawf-plan 该步骤含「不等用户回复」
+[OK] rawf-plan 该步骤不再含旧转述「skill 里写在 `codex` 前面的环境」
+[OK] rawf-plan 全文不再含旧转述(逐行查)
+[OK] 对照:改动前的 rawf-plan(1.8.0)含旧转述,本断言能识别它
+[OK] rawf-plan 全文不含 cordee 的具体命令「cordee codex」
+[OK] rawf-plan 全文不含「--max-age」
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-07T17:36:10+09:00
+bytes: 2041

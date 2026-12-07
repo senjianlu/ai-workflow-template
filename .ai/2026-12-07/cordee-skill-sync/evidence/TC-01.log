@@ -1,0 +1,23 @@
+# rawf-evidence v1
+tc: TC-01
+label: 
+cmd: bash .ai/2026-12-07/cordee-skill-sync/assets/tests/run.sh tc01
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/cordee-skill-sync
+git_head: 224b866f36668e377a00567cf81150b13dd59f35 dirty
+started: 2026-12-07T17:36:09+09:00
+--- output ---
+[OK] 本机经 apt 安装的 cordee 版本为 0.2.0
+[OK] 已安装的 SKILL.md 存在
+[OK] 入库副本与已安装的文件逐字节相同
+[OK] 读到 cordee 仓库 v0.2.0 tag 的 skills/cordee-codex/SKILL.md
+[OK] 入库副本与 v0.2.0 tag 的同名文件逐字节相同
+[OK] 副本 frontmatter 的 name 为 cordee-codex
+[OK] pick --help 含 --path
+[OK] pick --help 含 --max-age
+[OK] reset list --help 以 0 退出
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-07T17:36:10+09:00
+bytes: 436

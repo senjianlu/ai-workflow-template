@@ -1,0 +1,31 @@
+# rawf-evidence v1
+tc: TC-04
+label: 
+cmd: bash .ai/2026-12-07/cordee-skill-sync/assets/tests/run.sh tc04
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/cordee-skill-sync
+git_head: 224b866f36668e377a00567cf81150b13dd59f35 dirty
+started: 2026-12-07T17:36:10+09:00
+--- output ---
+[OK] 两个评审脚本相对 1.8.0(224b866)没有改动
+[OK] .ai-workflow/scripts/ 下没有新增的未跟踪文件
+    | [OK] review.sh 不含 cordee(不区分大小写)
+    | [OK] review.sh 不含 CODEX_API_KEY
+    | [OK] review.sh 不含 CODEX_ACCESS_TOKEN
+    | [OK] review.sh 没有给 CODEX_HOME 赋值的语句
+    | [OK] review.sh 没有取消设置 CODEX_HOME 的语句
+    | [OK] 对照:review.sh 里确有读取 CODEX_HOME 的回显
+    | [OK] plan-review.sh 不含 cordee(不区分大小写)
+    | [OK] plan-review.sh 不含 CODEX_API_KEY
+    | [OK] plan-review.sh 不含 CODEX_ACCESS_TOKEN
+    | [OK] plan-review.sh 没有给 CODEX_HOME 赋值的语句
+    | [OK] plan-review.sh 没有取消设置 CODEX_HOME 的语句
+    | [OK] 对照:plan-review.sh 里确有读取 CODEX_HOME 的回显
+    | 失败断言数:0
+[OK] 1.8.0 套件 tc05 以 0 退出
+[OK] 1.8.0 套件 tc05 没有失败断言
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-07T17:36:10+09:00
+bytes: 924

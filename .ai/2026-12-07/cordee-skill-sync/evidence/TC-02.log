@@ -1,0 +1,20 @@
+# rawf-evidence v1
+tc: TC-02
+label: 
+cmd: bash .ai/2026-12-07/cordee-skill-sync/assets/tests/run.sh tc02
+cwd: /home/rabbir/Projects/ai-workflow-template/.claude/worktrees/cordee-skill-sync
+git_head: 224b866f36668e377a00567cf81150b13dd59f35 dirty
+started: 2026-12-07T17:36:10+09:00
+--- output ---
+[OK] 副本含「### ③ 包装脚本」小节
+[OK] 副本含规则 4「被限流后」
+[OK] 副本规则 6 含 all_exhausted
+[OK] 副本规则 6 含 cordee codex reset list
+[OK] 副本「禁止」含不替用户执行 cordee codex reset use
+[OK] ③ 的代码块可取出且以 bash "$script" 运行脚本
+失败断言数:0
+
+--- end ---
+exit: 0
+finished: 2026-12-07T17:36:10+09:00
+bytes: 325

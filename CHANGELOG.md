@@ -22,6 +22,37 @@ docs/decisions/README.md 里 consumer 维护着自己的决策索引。
 
 每个版本条目必须含「升级指引」小节,逐文件标注归类与迁移动作。
 
+## [1.8.1] - 2026-12-07
+
+### Changed
+
+- `.claude/skills/cordee-codex/SKILL.md` 换成 cordee 0.2.0 随包分发的说明
+  (`/usr/share/cordee/skills/cordee-codex/SKILL.md`,与 cordee 仓库 `v0.2.0` tag 的
+  同名文件相同)的逐字节副本;1.8.0 带的是 0.1.0 的。新版的变化:
+  - 新增「脚本写法」③ 包装脚本:要运行的脚本自己会启动 codex 时,把选出的环境加在
+    运行脚本的那条命令上——本模板的两个评审脚本就是这种情况;规则 3 末尾指向它。
+  - 新增规则 6:所有账号都已耗尽时,可以查看哪些账号有重置卡并告诉用户;「禁止」新增
+    一条:不替用户执行 `cordee codex reset use`。
+  - 片段里选号失败时的提示改为英文。
+  - 选号命令、退出码与"被限流后"的规则没有变。
+- `rawf-review` 第 1 步、`rawf-plan` 第 6 步的「发起前选 Codex 账号」:改为照该 skill
+  的 ③ 选号并启动评审脚本,删去 1.8.0 自己写的那段转述(效果相同:选出的环境加在启动
+  评审脚本的命令上);回退一条补一句——选号因所有账号都已耗尽而失败时,把哪些账号有
+  重置卡告诉用户,用不用由用户决定,照旧直接运行脚本,不等回复。
+
+### 升级指引
+
+- 可整体替换:`.ai-workflow/`(本版只改了 TEMPLATE-VERSION);`.claude/skills/rawf-plan`、
+  `.claude/skills/rawf-review`、`.claude/skills/cordee-codex`。
+- 需人工合并:无。
+- 本机:装了 cordee 的机器建议经 APT 源升级到 0.2.0。仍是 0.1.0 时选号、回退与限流
+  重选照常,只是没有查看重置卡的 `cordee codex reset list`,那一步失败只少一条提示,
+  不影响评审。
+- 不需要迁移。
+- 评审脚本、hooks、settings.json、`.gitignore`、评审指令、评审输出 schema、评审文件
+  格式、review-standards.md、CLAUDE.md、AGENTS.md、README.md、rawf-implement 与
+  rawf-report 未变。
+
 ## [1.8.0] - 2026-12-05
 
 ### Added
