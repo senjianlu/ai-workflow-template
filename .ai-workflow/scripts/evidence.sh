@@ -47,10 +47,8 @@ if [ -n "$label" ]; then
 fi
 command -v setsid >/dev/null || { echo "需要 util-linux(setsid)" >&2; exit 3; }
 
-# 项目根:RAWF_PROJECT_DIR 优先,旧名 CLAUDE_PROJECT_DIR 作回退,都没有就取当前目录
-# 所在 git 仓库的根。
-proj="${RAWF_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}}"
-[ -n "$proj" ] && [ -d "$proj" ] || { echo "无法定位项目根(RAWF_PROJECT_DIR 或 git 仓库)" >&2; exit 3; }
+. "$(dirname -- "${BASH_SOURCE[0]}")/rawf-lib.sh" || exit 3
+proj=$(rawf_project_root) || exit 3
 task_rel=$(cat "$proj/.ai/.current-task" 2>/dev/null) || { echo "无进行中任务(.ai/.current-task 不存在)" >&2; exit 3; }
 task_dir="$proj/$task_rel"
 [ -d "$task_dir" ] || { echo "任务目录不存在:$task_rel" >&2; exit 3; }

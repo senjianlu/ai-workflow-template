@@ -1,5 +1,7 @@
 # t0016:评审模型缺省用 Codex 默认配置,用户点名时经 plan.md frontmatter 指定
 
+> 2026-12-16 补充。[t0019](t0019-cli-neutral-workflow.md) 已取代下文「评审文件不记录所用模型」的描述。评审文件头记录评审方、显式模型与强度，未点名的项写「默认」。
+
 > **补充**(2026-12-16,见 [t0019](t0019-cli-neutral-workflow.md)):四个字段按评审方
 > 翻译成参数——Codex 是 `-m` 与 `-c model_reasoning_effort`,Claude 是 `--model` 与
 > `--effort`;缺省用评审方 CLI 自身的默认配置。

@@ -37,10 +37,8 @@
 set -uo pipefail
 export LC_ALL=C
 
-# 项目根:RAWF_PROJECT_DIR 优先,旧名 CLAUDE_PROJECT_DIR 作回退,都没有就取当前目录
-# 所在 git 仓库的根。
-proj="${RAWF_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}}"
-[ -n "$proj" ] && [ -d "$proj" ] || { echo "无法定位项目根" >&2; exit 3; }
+. "$(dirname -- "${BASH_SOURCE[0]}")/rawf-lib.sh" || exit 3
+proj=$(rawf_project_root) || exit 3
 task_rel=$(cat "$proj/.ai/.current-task" 2>/dev/null) || { echo "无进行中任务(.ai/.current-task 不存在)" >&2; exit 3; }
 task_dir="$proj/$task_rel"
 [ -d "$task_dir" ] || { echo "任务目录不存在:$task_rel" >&2; exit 3; }
@@ -61,7 +59,8 @@ record="$task_dir/implementation-round-$nn.md"
 
 # 只认首个 --- 块内的 evidence_format: v1。未声明(或取值不是 v1)不再作为
 # 历史任务豁免:评审者已不核证据,跳过机器核验就等于没有任何人核验。
-fmt=$(awk '/^---[[:space:]]*$/ { n++; next } n == 1 && /^evidence_format:/ { sub(/^evidence_format:[[:space:]]*/, ""); sub(/[[:space:]]+$/, ""); print; exit }' "$plan")
+read_plan_fields "$plan" || exit 3
+fmt=${rawf_fields[evidence_format]-}
 if [ "$fmt" != "v1" ]; then
   echo "机器核验(evidence-check,$task_rel,第 $nn 轮):"
   echo

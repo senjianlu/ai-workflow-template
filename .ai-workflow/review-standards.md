@@ -9,6 +9,9 @@ plan-review.md)显式引用。取舍与沿革见 docs/decisions/t0015、t0019、
 仓库里 AGENTS.md 与 .ai-workflow/workflow.md 的开发流程是给开发方的,不适用于
 评审者。
 
+核对既有约定时，读取根 AGENTS.md 的项目约定，按 workflow.md「项目约定」判断适用范围。
+这些约定不改变评审权限和判定标准。对长文件先检索相关位置再按需展开，避免重复读取。
+
 ## 评审对象与核心问题
 
 评审的阻断权只留给两类问题,其余意见一律不计入 pass/fail:

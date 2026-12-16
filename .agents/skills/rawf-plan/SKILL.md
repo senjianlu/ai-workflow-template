@@ -5,6 +5,7 @@ description: rawf 工作流的方案阶段:为新开发任务起草 plan.md(含�
 
 # rawf-plan:方案阶段
 
+先读 AGENTS.md 的项目约定，适用边界见 `.ai-workflow/workflow.md`「项目约定」。
 跨阶段的规则(何时走 rawf、plan.md 字段、发起评审、选评审账号、异常处置、何时找
 用户)在 `.ai-workflow/workflow.md`,先读它;这里只写本阶段的步骤。
 

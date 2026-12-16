@@ -30,7 +30,7 @@
 # 运行环境要求 Linux:util-linux(flock、setsid)与 procps(pgrep)。
 set -euo pipefail
 # shellcheck source=reviewer-lib.sh
-. "$(dirname "${BASH_SOURCE[0]}")/reviewer-lib.sh"
+. "$(dirname -- "${BASH_SOURCE[0]}")/reviewer-lib.sh" || exit 3
 
 # --- 渲染与原子发布(封装为函数,兼作可控测试点)-------------------------
 # validate_review_json <raw_json>:最低输入校验。评审者不再自报 verdict,结论完全
@@ -127,24 +127,9 @@ publish_round() {
   echo "plan-review-round-$n-$v.md"
 }
 
-# resolve_max_rounds <plan.md>:解析轮次上限。只认首个 --- 块(frontmatter)
-# 内行首的 plan_review_max_rounds: 字段;字段未出现 → 缺省 3;字段出现但值
-# 非正整数(含空值)→ 报错返回 3(该字段仅在用户明确要求放宽时写入,不应
-# 出现拼写外的形态)。awk 以 "F=" 前缀标记"字段命中",与"未出现"区分——
-# 二者在裸值形态下同为空串,无法直接分辨。
+# 缺省 3 轮。用户明确授权放宽时才写字段，空值和非正整数都拒绝。
 resolve_max_rounds() {
-  local hit val
-  hit=$(awk '/^---[[:space:]]*$/ { n++; next }
-             n == 1 && /^plan_review_max_rounds:/ {
-               sub(/^plan_review_max_rounds:/, "")
-               gsub(/^[[:space:]]+|[[:space:]]+$/, "")
-               print "F=" $0; exit }
-             n >= 2 { exit }' "$1")
-  if [ -z "$hit" ]; then
-    echo 3
-    return 0
-  fi
-  val=${hit#F=}
+  local val=${rawf_fields[plan_review_max_rounds]-3}
   if [[ "$val" =~ ^[1-9][0-9]*$ ]]; then
     echo "$val"
   else
@@ -195,7 +180,8 @@ if [ "${1:-}" = "__publish_round" ]; then
 fi
 if [ "${1:-}" = "__resolve_max_rounds" ]; then
   shift
-  resolve_max_rounds "$@"
+  read_plan_fields "$1" || exit 3
+  resolve_max_rounds
   exit $?
 fi
 if [ "${1:-}" = "__minors" ]; then
@@ -239,13 +225,8 @@ positive_int RAWF_REVIEW_IDLE_SECONDS "$idle_limit" || exit 3
 positive_int RAWF_REVIEW_MAX_SECONDS "$max_limit" || exit 3
 positive_int RAWF_REVIEW_POLL_SECONDS "$poll" || exit 3
 
-# 项目根:RAWF_PROJECT_DIR 优先,旧名 CLAUDE_PROJECT_DIR 作回退,都没有就取当前目录
-# 所在 git 仓库的根。进入后规范成物理绝对路径(语义与 review.sh 相同:cd -P 让 ..
-# 按文件系统解析,CDPATH= 避免调用方的 CDPATH 干扰相对路径)。
-proj="${RAWF_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}}" \
-  || { echo "无法定位项目根(RAWF_PROJECT_DIR 未设置,当前目录也不在 git 仓库内)" >&2; exit 3; }
-CDPATH= cd -P -- "$proj" 2>/dev/null || { echo "无法进入项目目录:$proj" >&2; exit 3; }
-proj=$(pwd -P)
+proj=$(rawf_project_root) || exit 3
+CDPATH= cd -P -- "$proj" || exit 3
 
 task_rel=$(cat .ai/.current-task 2>/dev/null) \
   || { echo "无进行中任务(.ai/.current-task 不存在)" >&2; exit 3; }
@@ -306,11 +287,12 @@ trap 'exit 130' INT
 # 轮次:count=已有 plan-review-round-*.md 数量;nn=count+1。
 # 机器上限:缺省 3,可被 plan.md frontmatter 的用户授权值放宽;
 # count>=上限直接拒绝,交人工。
-max_rounds=$(resolve_max_rounds "$plan") || exit 3
+read_plan_fields "$plan" || exit 3
+max_rounds=$(resolve_max_rounds) || exit 3
 # 评审方与评审模型:在生成本轮任何产物之前解析,写法不对、评审方 CLI 不在就不启动
-resolve_reviewer "$plan" plan_reviewer || exit 3
+resolve_reviewer plan_reviewer || exit 3
 require_reviewer_cli || exit 3
-resolve_model_args "$plan" plan_review_model plan_review_effort || exit 3
+resolve_model_args plan_review_model plan_review_effort || exit 3
 set_review_header
 shopt -s nullglob
 rounds=("$task_dir"/plan-review-round-*.md)

@@ -26,45 +26,40 @@
 # 调用方须已 set -euo pipefail,并在调用 run_reviewer 之前设好全局变量
 # proj、idle_limit、max_limit、poll。
 
-# frontmatter_field <plan.md> <字段名>:取 frontmatter(首个 --- 块)内行首
-# "<字段名>:" 的值,去掉首尾空白。命中输出 "F=<值>"(值可为空串),未出现则无
-# 输出——"F=" 前缀用来区分"字段出现但值为空"与"字段未出现"。
-frontmatter_field() {
-  awk -v key="$2:" '/^---[[:space:]]*$/ { n++; next }
-       n == 1 && index($0, key) == 1 {
-         v = substr($0, length(key) + 1)
-         gsub(/^[[:space:]]+|[[:space:]]+$/, "", v)
-         print "F=" v; exit }
-       n >= 2 { exit }' "$1"
+. "$(dirname -- "${BASH_SOURCE[0]}")/rawf-lib.sh" || exit 3
+
+# 只在正式评审启动前提示。实际读取预算由 CLI 配置及指令文件链共同决定。
+warn_agents_size() {
+  local size
+  [[ -f AGENTS.md ]] || return 0
+  size=$(wc -c 2>/dev/null < AGENTS.md) || return 0
+  if ((size > 32768)); then
+    echo "警告：根 AGENTS.md 为 $size 字节，超过 Codex 默认的 32768 字节合并预算，指令可能被截断。" >&2
+  fi
 }
 
-# resolve_reviewer <plan.md> <阶段评审方字段>:按文件头的规则定本轮评审方,写入
+# resolve_reviewer <阶段评审方字段>:按文件头的规则定本轮评审方,写入
 # 全局 reviewer(codex | claude)。非法 → 报错并返回 3。
 reviewer=
 resolve_reviewer() {
-  local LC_ALL=C plan=$1 rkey=$2 rhit dhit val dev=
+  local LC_ALL=C rkey=$1 val dev
   reviewer=
-  rhit=$(frontmatter_field "$plan" "$rkey") \
-    || { echo "无法读取 plan.md 的 frontmatter;评审未启动、不消耗轮次" >&2; return 3; }
-  dhit=$(frontmatter_field "$plan" developer) \
-    || { echo "无法读取 plan.md 的 frontmatter;评审未启动、不消耗轮次" >&2; return 3; }
-  # developer 先校验:字段出现就必须合法,与本阶段有没有点名评审方无关
-  if [ -n "$dhit" ]; then
-    dev=${dhit#F=}
+  if [[ -n ${rawf_fields[developer]+present} ]]; then
+    dev=${rawf_fields[developer]}
     if ! [[ "$dev" =~ ^[a-z][a-z0-9_-]*$ ]]; then
       echo "plan.md 的 developer 非法(填当前承担开发的 CLI 名,不带引号:小写字母开头,只含小写字母、数字、- 与 _,如 claude、codex;实际为:${dev:-空});评审未启动、不消耗轮次" >&2
       return 3
     fi
   fi
-  if [ -n "$rhit" ]; then
-    val=${rhit#F=}
+  if [[ -n ${rawf_fields[$rkey]+present} ]]; then
+    val=${rawf_fields[$rkey]}
     case "$val" in
       codex|claude) reviewer=$val; return 0 ;;
     esac
     echo "plan.md 的 $rkey 非法(只支持 codex 或 claude,不带引号;实际为:${val:-空});评审未启动、不消耗轮次" >&2
     return 3
   fi
-  if [ -z "$dhit" ]; then
+  if [[ -z ${rawf_fields[developer]+present} ]]; then
     reviewer=codex
     echo "plan.md 没有 developer 字段(升级前起草的任务),本轮按 codex 评审;新任务须填写当前承担开发的 CLI" >&2
     return 0
@@ -77,12 +72,12 @@ resolve_reviewer() {
 # 用它取评审方,保证与脚本的判断一致。
 print_reviewer() {
   local root rel
-  root="${RAWF_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}}" \
-    || { echo "无法定位项目根(当前目录不在 git 仓库内)" >&2; return 3; }
+  root=$(rawf_project_root) || return 3
   rel=$(cat "$root/.ai/.current-task" 2>/dev/null) \
     || { echo "无进行中任务(.ai/.current-task 不存在)" >&2; return 3; }
   [ -f "$root/$rel/plan.md" ] || { echo "plan.md 不存在:$rel/plan.md" >&2; return 3; }
-  resolve_reviewer "$root/$rel/plan.md" "$1" || return 3
+  read_plan_fields "$root/$rel/plan.md" || return 3
+  resolve_reviewer "$1" || return 3
   echo "$reviewer"
 }
 
@@ -93,7 +88,7 @@ require_reviewer_cli() {
   return 3
 }
 
-# resolve_model_args <plan.md> <模型字段> <强度字段>:把用户点名的评审模型与推理
+# resolve_model_args <模型字段> <强度字段>:把用户点名的评审模型与推理
 # 强度转成评审方 CLI 的参数,写入全局数组 model_args;原值记在 model_name /
 # model_effort(评审文件头用),生效的指定记在 model_note(启动前打印)。须在
 # resolve_reviewer 之后调用。字段未出现 → 不传对应参数,用评审方 CLI 自身配置的
@@ -103,12 +98,10 @@ require_reviewer_cli() {
 # (exit 3、不发布、不消耗轮次)。字段只在用户明确点名时写入(docs/decisions/t0016)。
 model_args=(); model_note=; model_name=; model_effort=
 resolve_model_args() {
-  local LC_ALL=C plan=$1 mkey=$2 ekey=$3 hit val
+  local LC_ALL=C mkey=$1 ekey=$2 val
   model_args=(); model_note=; model_name=; model_effort=
-  hit=$(frontmatter_field "$plan" "$mkey") \
-    || { echo "无法读取 plan.md 的 frontmatter;评审未启动、不消耗轮次" >&2; return 3; }
-  if [ -n "$hit" ]; then
-    val=${hit#F=}
+  if [[ -n ${rawf_fields[$mkey]+present} ]]; then
+    val=${rawf_fields[$mkey]}
     if ! [[ "$val" =~ ^[A-Za-z0-9][A-Za-z0-9._:/-]*$ ]]; then
       echo "plan.md 的 $mkey 非法(须为不带引号的模型名:以字母或数字开头,只含字母、数字与 . _ : / -;实际为:${val:-空});评审未启动、不消耗轮次" >&2
       return 3
@@ -119,10 +112,8 @@ resolve_model_args() {
     esac
     model_name=$val; model_note="$mkey=$val"
   fi
-  hit=$(frontmatter_field "$plan" "$ekey") \
-    || { echo "无法读取 plan.md 的 frontmatter;评审未启动、不消耗轮次" >&2; return 3; }
-  if [ -n "$hit" ]; then
-    val=${hit#F=}
+  if [[ -n ${rawf_fields[$ekey]+present} ]]; then
+    val=${rawf_fields[$ekey]}
     if ! [[ "$val" =~ ^[a-z]+$ ]]; then
       echo "plan.md 的 $ekey 非法(须为不带引号的小写字母,如 low、medium、high;实际为:${val:-空});评审未启动、不消耗轮次" >&2
       return 3
@@ -179,6 +170,7 @@ run_reviewer() {
   local schema=$1 raw=$2 events=$3 prompt=$4
   local schema_json sid_ok=0 start last_size last_change reason='' size
   reviewer_rc=0
+  warn_agents_size
   case "$reviewer" in
     codex)
       [ -z "${CODEX_HOME:-}" ] \
@@ -263,7 +255,16 @@ collect_reviewer_output() {
     echo "codex 退出 0 但未产出评审输出文件,评审未完成;请重跑评审" >&2
     return 3
   fi
-  res=$(jq -cR 'fromjson? | select(type == "object" and .type == "result")' "$events" 2>/dev/null | tail -n 1) || res=
+  # 流式处理，每次只保留最近的 result。任何损坏的事件都使整轮无效，
+  # 避免末次结果被截断后误用较早的成功。合法的尾随通知不取代 result。
+  res=$(jq -ncR '
+    reduce (inputs | select(test("\\S")) | fromjson) as $event (null;
+      if ($event | type) != "object" then error("expected event object")
+      elif $event.type == "result" then $event else . end)
+    | select(. != null)' "$events" 2>/dev/null) || {
+    echo "claude 事件流损坏，评审未完成，见 $events_rel；请重跑评审" >&2
+    return 3
+  }
   if [ -z "$res" ]; then
     echo "claude 退出 0 但事件流里没有结果事件,评审未完成;请重跑评审" >&2
     return 3

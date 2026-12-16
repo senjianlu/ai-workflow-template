@@ -1,0 +1,57 @@
+# rawf-evidence v1
+tc: TC-08
+label: 
+cmd: python3 -B .ai/2026-12-16/rawf-consumer-feedback/assets/consumer.py structure
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 6792c4396532a3d3e42e1adc4b8f3c0faeccd393 dirty
+started: 2026-12-16T19:26:27+09:00
+--- output ---
+('--project', 'other project', '--structure') 0 project: /tmp/rawf-check-fi97_vch/other project
+[OK] structure (version: 2.1.0, AGENTS.md 6006 bytes)
+
+() 2 usage: suite.py [-h] --project PROJECT
+                [--structure | --offline | --case {fields,streams,paths,size} | --live {claude,codex}]
+                [--model MODEL] [--effort EFFORT]
+suite.py: error: the following arguments are required: --project
+
+('--project', 'missing') 1 [FAIL] [Errno 2] No such file or directory: 'missing'
+
+('--project', 'other project', '--bogus') 2 usage: suite.py [-h] --project PROJECT
+                [--structure | --offline | --case {fields,streams,paths,size} | --live {claude,codex}]
+                [--model MODEL] [--effort EFFORT]
+suite.py: error: unrecognized arguments: --bogus
+
+('--project', 'other project', '--live', 'abc') 2 usage: suite.py [-h] --project PROJECT
+                [--structure | --offline | --case {fields,streams,paths,size} | --live {claude,codex}]
+                [--model MODEL] [--effort EFFORT]
+suite.py: error: argument --live: invalid choice: 'abc' (choose from 'claude', 'codex')
+
+('--project', 'other project', '--effort', 'medium') 2 usage: suite.py [-h] --project PROJECT
+                [--structure | --offline | --case {fields,streams,paths,size} | --live {claude,codex}]
+                [--model MODEL] [--effort EFFORT]
+suite.py: error: --model 和 --effort 仅接受合法的真实评审参数
+
+('--project', 'other project', '--live', 'codex', '--model', 'oops\nextra: no') 2 usage: suite.py [-h] --project PROJECT
+                [--structure | --offline | --case {fields,streams,paths,size} | --live {claude,codex}]
+                [--model MODEL] [--effort EFFORT]
+suite.py: error: --model 和 --effort 仅接受合法的真实评审参数
+
+('--project', 'other project', '--structure') 1 project: /tmp/rawf-check-fi97_vch/other project
+[FAIL] 链接不匹配 /tmp/rawf-check-fi97_vch/other project/.claude/skills/rawf-plan
+
+('--project', 'other project', '--structure') 1 project: /tmp/rawf-check-fi97_vch/other project
+[FAIL] bash exited 2
+/tmp/rawf-check-fi97_vch/other project/.ai-workflow/scripts/review.sh: line 1: syntax error near unexpected token `;'
+/tmp/rawf-check-fi97_vch/other project/.ai-workflow/scripts/review.sh: line 1: `if; then'
+
+
+('--project', 'other project', '--offline') 1 project: /tmp/rawf-check-fi97_vch/other project
+[FAIL] bash exited 0
+
+
+PASS structure
+
+--- end ---
+exit: 0
+finished: 2026-12-16T19:26:28+09:00
+bytes: 2429

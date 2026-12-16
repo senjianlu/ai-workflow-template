@@ -8,9 +8,9 @@
 受管路径归类(每个版本条目的升级指引按此标注文件所属类别):
 
 - 可整体替换:.ai-workflow/、.agents/skills/rawf-*、.claude/skills/rawf-*(指向前者的四个符号链接)、.githooks/、.gitmessage、docs/decisions/t*.md
-- 需人工合并:AGENTS.md、CLAUDE.md、README.md、docs/decisions/README.md
+- 需人工合并：AGENTS.md、CLAUDE.md、README.md、docs/README.md、docs/decisions/README.md、.gitignore
 - 项目自有,创建后即脱钩:CHANGELOG.md、logo.svg、.ai/ 下的任务目录、docs/decisions/ 纯数字系列(NNNN-*.md)、.agents/skills/、skills-lock.json
-- 不属受管路径:顶层 skills/(栈规范的源目录,各 skill 独立版本,由项目用 skills CLI 按名安装,见 README「栈规范 skills」)
+- 模板专用：scripts/rawf-tests/（跨项目回归入口）、顶层 skills/(栈规范的源目录,各 skill 独立版本,由项目用 skills CLI 按名安装,见 README「栈规范 skills」)
 
 (需人工合并的原因:AGENTS.md、CLAUDE.md、README.md consumer 已按项目裁剪;
 docs/decisions/README.md 里 consumer 维护着自己的决策索引。
@@ -24,6 +24,44 @@ docs/decisions/README.md 里 consumer 维护着自己的决策索引。
 都是项目或本机自己的,不受管。)
 
 每个版本条目必须含「升级指引」小节,逐文件标注归类与迁移动作。
+
+## [2.1.0] - 2026-12-16
+
+**不兼容提示**：涉及架构或关键决策的文档须在实现轮送审前写回，收尾只读核对。
+plan 的受管字段重复、Claude 非空事件行损坏时拒绝评审。按维护者裁量以 MINOR
+发布，旧证据、评审和项目自有内容无需迁移。先收尾在途任务，或在续做时检查
+当前 plan 的字段及文档状态。
+
+### Added
+
+- 根 AGENTS.md 预留项目工作流约定。提交和推送默认分别授权。模板不绑定任何
+  项目的发布方式。评审启动前提醒根文件超过 Codex 默认合并预算的风险。
+- 模板专用 `scripts/rawf-tests/` 从匹配版本的模板克隆验证目标项目，默认全程离线。
+- 任务中可表达评审账号别名或额度窗口偏好，不改变指定身份和重试限制。
+
+### Changed
+
+- 先处理用户裁决再决定下一轮。已明确要求的范围回退可与阻断项同轮修复。
+  收尾发现必要文档缺口则开新轮。实现记录写明触发来源，沿用原用例和证据约定。
+
+### Fixed
+
+- 四个脚本入口统一物理路径处理，覆盖带连字符的相对路径、符号链接和 CDPATH。
+  两级评审、评审方查询与证据核验拒绝重复的受管字段，保留旧任务的缺字段兼容。
+- Claude 事件流损坏时不再沿用较早结果。校正 t0016 的评审文件头说明和升级比较命令。
+
+### 升级指引
+
+1. **整体替换** `.ai-workflow/`。改动包括四个入口、reviewer-lib.sh、新增的
+   rawf-lib.sh、workflow.md、review-standards.md、两份评审提示词、implementation-round.md
+   和 TEMPLATE-VERSION。保留项目采用字段与确认过的路径清单定制。其他模板及 schema 未变。
+2. **整体替换** `.agents/skills/` 下的 rawf-plan、rawf-implement、rawf-review、rawf-report
+   四个 SKILL.md，核对原四个相对链接。更新 t0016、t0019、t0020、t0021，引入 t0022、t0023。
+3. **人工合并** AGENTS.md、README.md、docs/README.md、docs/decisions/README.md。
+   保留项目约定，将通用硬规则和项目差异置于技术栈之前。逐项核对定制 skill，
+   已由新规则覆盖的差异可撤销。CLAUDE.md、.gitignore 无变化。
+4. **模板专用** `scripts/rawf-tests/` 的 run.sh、suite.py、README.md 只在模板克隆使用。
+   按 README「跨项目回归」验证。CHANGELOG.md 和任务历史不随升级覆盖项目内容。
 
 ## [2.0.0] - 2026-12-16
 

@@ -7,7 +7,7 @@
 一个 AI 编码 CLI 做开发、另一个 CLI 做交叉评审的 AI 工作流模板(rawf)。工作流不
 绑定某个 CLI:任何 AI 编码工具进入仓库都读同一份规则、走同一套流程;默认由
 Claude Code 与 OpenAI Codex 互为开发方与评审方。方案与评审全程文件留痕,评审结论由
-脚本推导,人只在两处出现:确认方案、确认提交。
+脚本推导。常规流程由用户确认方案和提交，范围争议等例外交用户裁决。
 
 ## 依赖
 
@@ -29,15 +29,19 @@ Claude Code 与 OpenAI Codex 互为开发方与评审方。方案与评审全程
 
 ```
 方案(rawf-plan)→ plan 评审 → 【人工确认方案】→ 实现(rawf-implement)→ 实现评审(rawf-review)
-  → fail:修复轮(实现评审默认最多 3 轮,用户可明确放宽;plan 级问题直接交人工)
-  → pass:收尾(rawf-report)→ 【人工确认提交】→ 任务关闭
+  → 先处理需要用户裁决的事项，再按结论分流
+  → fail 时修复，已裁决的范围回退可同轮执行
+  → pass 后收尾(rawf-report)→ 【人工确认提交】→ 任务关闭
 ```
+
+实现评审默认最多 3 轮，用户可明确放宽。架构与关键决策文档随实现送审。
+收尾只读核对，发现必要缺口或用户裁决要求改动时开新轮。
 
 规则分三层,各写一处:
 
 | 位置 | 内容 |
 |---|---|
-| `AGENTS.md` | 不可违反的硬规则,任何 CLI 都会读;`CLAUDE.md` 只有一行 `@AGENTS.md` |
+| `AGENTS.md` | 通用硬规则和项目明确约定，`CLAUDE.md` 只有一行 `@AGENTS.md` |
 | `.ai-workflow/workflow.md` | 流程正文:何时走 rawf、发起评审、评审方与评审账号、异常处置、何时找用户 |
 | `.agents/skills/rawf-*` | 四个阶段各自的步骤;Claude Code 经 `.claude/skills/` 下的符号链接发现 |
 
@@ -54,13 +58,16 @@ review-round-NN-<pass|fail>.md、summary.md,全部随代码提交;运行时状�
 3. 清理模板带来的项目自有文件(创建后即与模板脱钩,模板升级不再触碰):
    `CHANGELOG.md` 重置为项目自己的版本历史;`logo.svg` 替换或删除,并同步
    处理本文件顶部对它的引用;删除 `.ai/` 下模板带来的任务目录(模板历史在
-   模板仓可查);删除顶层 `skills/`(栈规范的源目录,只在模板仓维护,用到的栈
+   模板仓可查)。删除模板专用的 `scripts/rawf-tests/`，保留自己的其他脚本。删除顶层 `skills/`(栈规范的源目录,只在模板仓维护,用到的栈
    按第 6 步安装)。`docs/decisions/` 里的 `t` 系列(模板决策)保留,项目决策用
    纯数字、自 0001 起编
 4. 启用提交约束(每克隆一次):`git config core.hooksPath .githooks
    && git config commit.template .gitmessage`
 5. 全局搜索 `TEMPLATE:`,按各处注释裁剪或填写(AGENTS.md 技术栈与 Skill
-   基线、docs/ 骨架)
+   基线、docs/ 骨架)。把项目约定放进根 AGENTS.md 的「本项目的工作流约定」，保留
+   该节与通用规则在技术栈之前。建议控制在 24–28 KiB 以内，细节放到 docs 并给出入口。
+   [Codex 项目指令](https://developers.openai.com/codex/guides/agents-md)默认合计 32 KiB，
+   两个评审入口只对超出该值的根文件给出警告
 6. 安装栈规范:按「栈规范 skills」一节安装本项目用到的栈(入库
    `.agents/skills/` + skills-lock.json),并在 AGENTS.md「技术栈」写指针;
    其它项目内建 skill 同样入库,每机自装的记入 AGENTS.md「Skill 基线」清单
@@ -110,7 +117,7 @@ review-round-NN-<pass|fail>.md、summary.md,全部随代码提交;运行时状�
   `developer` 写错或留空、评审方 CLI 不在本机时脚本拒绝启动,不换评审方、不让
   开发方自审;`plan-review.sh __reviewer` / `review.sh __reviewer` 只打印将使用的
   评审方
-- 两个评审方适配在 `scripts/reviewer-lib.sh`:Codex 用
+- 两个评审方适配在 `.ai-workflow/scripts/reviewer-lib.sh`:Codex 用
   `codex exec --json --sandbox read-only --output-schema`;Claude 用
   `claude -p --safe-mode --tools "Read,Grep,Glob" --json-schema`(不加载项目的
   hook、skill 与 CLAUDE.md,只有读取与检索工具)。两者的 stdin 都接 /dev/null,
@@ -131,7 +138,9 @@ review-round-NN-<pass|fail>.md、summary.md,全部随代码提交;运行时状�
   是否真的验证了用例、用例是否充分由开发侧自证(docs/decisions/t0010、t0015);
   完整性哈希(含未跟踪文件内容/类型/可执行位)保留为双保险,评审期间主工作区被
   动过即判评审无效
-- 修复轮只审修复:review.sh 每轮保存所审改动的清单与内容快照,第 2 轮起生成轮间
+- 架构与决策文档在实现轮送审，收尾只读核对。需要裁决时先交用户，明确要求的范围
+  回退可以和阻断问题同轮修复。触发来源写入实现记录，受影响的用例重新留证。
+- 修复轮核对阻断项和本轮变化。review.sh 每轮保存所审改动的清单与内容快照,第 2 轮起生成轮间
   差异并注入指令;评审者先核验上一轮的阻断问题,再审本轮变化,与本轮变化无关的
   新发现只收 blocker、其余至多 minor
 - **每个任务都跑 plan 评审**,只拦设计错误,分轮进行:第 1 轮全量评审(设计层问题
@@ -151,7 +160,7 @@ review-round-NN-<pass|fail>.md、summary.md,全部随代码提交;运行时状�
   `CLAUDE_CONFIG_DIR`),选中原生账号、只有原生账号、cordee 出错或没装就直接运行
   脚本。cordee 只用于查询与刷新;两个评审脚本不含 cordee 逻辑,原样继承环境,
   环境里有上述变量时只回显"使用了调用方指定的登录目录",不打印目录。规则全文在
-  workflow.md「选评审账号」(docs/decisions/t0021)
+  workflow.md「选评审账号」，包括本次任务的别名或额度窗口偏好（t0021、t0022）
 - 非阻断意见由开发 AI 自决:评审文件的 minor、「测试缺口」「建议」与降级条目不计入
   pass/fail、不触发修复轮、不逐条记账;需要回看全部轮次时用
   `plan-review.sh __minors` / `review.sh __minors`
@@ -222,32 +231,63 @@ GitHub Release(notes 取 CHANGELOG 对应条目)。受管文件(AGENTS.md 等)
 点名的参考仓,发版时须已推送到远端,且被引用的内容可在远端复核;不满足
 的不点名。
 
-**升级流程**(consumer 视角)。前提:consumer 经 Use this template
-创建,git 历史与模板不同源,本地没有模板的 tag——增量一律在模板
-仓库的单独克隆中读取;consumer 仓库**不添加模板 remote**、不 fetch
-模板 tag,避免 tag 冲突。旧版本号取自项目内
-`.ai-workflow/TEMPLATE-VERSION`:
+### 升级流程
+
+从项目的 `.ai-workflow/TEMPLATE-VERSION` 取旧版。版本未知时先按「存量项目迁移」
+做全量对齐。项目与模板的 Git 历史独立。请在**单独的模板克隆**运行下列命令，
+不向项目添加模板 remote 或标签。示例用已有的两个版本，实操时换成目标标签。
 
 ```bash
-OLD=1.0.0 NEW=1.1.0   # 按实际版本替换;OLD 取自项目内 TEMPLATE-VERSION
 git clone https://github.com/senjianlu/ai-workflow-template /tmp/awt
 cd /tmp/awt
-git checkout --detach "v$NEW"   # 锚定 NEW 快照,diff/CHANGELOG/拷贝同源
-git diff "v$OLD..v$NEW" -- .ai-workflow .agents/skills .claude \
-  .githooks .gitmessage \
-  'docs/decisions/t*' docs/decisions/README.md \
-  CLAUDE.md AGENTS.md README.md
+OLD=v1.8.1 NEW=v2.0.0
+git checkout --detach "$NEW"
+# 两次比较都把重命名拆成删除和新增，避免同内容的占位文件被误配。
+git diff --name-status --no-renames "$OLD" "$NEW"
+# 聚焦工作流与会影响项目的参考文件，跨 1.x 时也包含旧占位文件。
+git diff --name-status --no-renames "$OLD" "$NEW" -- .ai-workflow .agents/skills .claude \
+  .codex .githooks .gitmessage 'docs/decisions/t*' docs/decisions/README.md \
+  CLAUDE.md AGENTS.md README.md docs/README.md .gitignore
+# 清点新版全树。ls-tree 先按目录取文件，再过滤模板决策。
+git ls-tree -r --name-only "$NEW"
+git ls-tree -r --name-only "$NEW" -- docs/decisions/ | grep -E '^docs/decisions/t[0-9]{4}-.*\.md$'
 ```
 
-(模板仓的 `.agents/skills/` 只有四个 `rawf-*` 流程 skill;`.claude/` 自 2.0.0 起只有
-指向它们的四个符号链接,从 1.x 升级时这条 diff 会列出被删除的 hook、settings.json
-与旧 skill 目录。)
+1. 通读跨过的各版 CHANGELOG「升级指引」。全树逐项归类，按全量差异另核删除与可能的重命名。
+   参考文件有差异不一定要带入。检查项目工作区，把整体替换项和 `git show "$OLD:路径"`
+   对照，链接比较目标。已分叉的逐项决定跟随上游还是保留差异，记录决定。
+2. 按下表处理。有模板删除项时先核对项目所有权，不能整目录覆盖本地设置或自有 skill。
+   保留项目的 `adopted` 等采用记录，用 `version` 记模板版本，在升级决策记新标签和提交。
+3. 在模板克隆用匹配目标版本的套件验证项目，再完成项目自有测试。续做在途任务时
+   按工作流核对 `developer`。不要给归档或中止任务批量补字段。
 
-随后三步:新版 CHANGELOG 的升级指引在该克隆中读取 → **可整体替换类**
-(清单见 CHANGELOG 头部归类行)从克隆整目录拷入覆盖,
-TEMPLATE-VERSION 随之更新 → **需人工合并类**按升级指引逐文件处理,
-最后回 consumer 仓库更新 adopted。存量项目的基线认领规则见
-「存量项目迁移」第 3 步。
+| 归属 | 默认做法 |
+|---|---|
+| 整体替换 | `.ai-workflow/`、四个流程 skill 与四个相对链接、`.githooks/`、`.gitmessage`、模板决策 `tNNNN-*.md`。合并版本采用记录，重放已确认的 `review.sh` 路径清单定制 |
+| 人工合并 | AGENTS.md、CLAUDE.md、README.md、docs/README.md、docs/decisions/README.md、.gitignore。保留项目约定和决策索引 |
+| 项目自有 | 项目的历史任务、纯数字决策、架构正文、业务文档、CHANGELOG、logo、CI、应用配置、其他 skill 和锁文件。模板变动仅供参考 |
+| 模板专用 | 顶层 `skills/` 及 `scripts/rawf-tests/`。从模板克隆使用，升级不拷进项目 |
+
+### 跨项目回归
+
+自 2.1.0 起，在对应版本的模板克隆对**受信任**的本地目标执行。只运行本节时不需要
+添加任何 Git remote。Linux 上另需 Python 3.9+，使用标准库。保留模板克隆中已入库的
+历史测试资产，目标项目不用拷贝或改写它们。
+
+```bash
+bash scripts/rawf-tests/run.sh --project /path/to/project
+```
+
+默认执行结构检查和离线桩回归。可加 `--structure` 或 `--offline` 单独运行。
+套件只读检查项目，在临时目录中执行目标的工作流脚本，不提供恶意代码沙箱。
+返回非零表示检查失败。离线基线按模板缺省的路径分类和忽略规则设计，项目有意
+改过清单时，逐项核对失败原因并另做项目验收。
+
+仅在明确需要真实端到端测试时加 `--live claude` 或 `--live codex`，
+可同时传 `--model`、`--effort`。先按 workflow.md 选好评审身份。
+这会在合成任务上各调用一次真实的方案和实现评审，使用登录态并消耗额度。
+成功指评审文件发布且结论与退出状态一致，含评审结论为 fail 的情况。详见
+[套件说明](scripts/rawf-tests/README.md)。
 
 ## 已知限制
 

@@ -1,0 +1,15 @@
+# rawf-evidence v1
+tc: TC-04
+label: 
+cmd: bash scripts/rawf-tests/run.sh --project . --case size
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 6792c4396532a3d3e42e1adc4b8f3c0faeccd393 dirty
+started: 2026-12-16T19:24:31+09:00
+--- output ---
+project: /home/rabbir/Projects/ai-workflow-template
+[OK] size
+
+--- end ---
+exit: 0
+finished: 2026-12-16T19:24:35+09:00
+bytes: 62

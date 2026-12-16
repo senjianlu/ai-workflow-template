@@ -1,0 +1,20 @@
+# rawf-evidence v1
+tc: TC-10
+label: 
+cmd: python3 -B .ai/2026-12-16/rawf-consumer-feedback/assets/check.py 10
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 6792c4396532a3d3e42e1adc4b8f3c0faeccd393 dirty
+started: 2026-12-16T19:33:24+09:00
+--- output ---
+Traceback (most recent call last):
+  File "/home/rabbir/Projects/ai-workflow-template/.ai/2026-12-16/rawf-consumer-feedback/assets/check.py", line 146, in <module>
+    {'05': process, '06': preferences, '10': upgrade, '11': scope}[sys.argv[1]]()
+  File "/home/rabbir/Projects/ai-workflow-template/.ai/2026-12-16/rawf-consumer-feedback/assets/check.py", line 92, in upgrade
+    assert len(focus) == 51 and set(focus) <= set(all_diff)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+--- end ---
+exit: 1
+finished: 2026-12-16T19:33:24+09:00
+bytes: 508

@@ -24,7 +24,7 @@
 # coreutils(sha1sum)、findutils(xargs)与 diffutils(diff、cmp)。
 set -euo pipefail
 # shellcheck source=reviewer-lib.sh
-. "$(dirname "${BASH_SOURCE[0]}")/reviewer-lib.sh"
+. "$(dirname -- "${BASH_SOURCE[0]}")/reviewer-lib.sh" || exit 3
 
 # --- 完整性指纹(封装于顶层,兼作可控测试点)-----------------------------
 # 快照口径:已跟踪改动 + 未跟踪文件(符号链接记链接目标、不跟随;普通文件记
@@ -91,8 +91,8 @@ workspace_hash() {
 # 测试可控入口:脱离评审方与主流程单测指纹敏感性(RAWF_PROJECT_DIR
 # 指向测试用临时工作区),循 plan-review.sh __publish_round 先例。
 if [ "${1:-}" = "__workspace_hash" ]; then
-  proj="${RAWF_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel)}}"
-  cd "$proj"
+  proj=$(rawf_project_root) || exit 3
+  CDPATH= cd -P -- "$proj" || exit 3
   workspace_hash
   exit $?
 fi
@@ -744,16 +744,8 @@ positive_int RAWF_REVIEW_IDLE_SECONDS "$idle_limit" || exit 3
 positive_int RAWF_REVIEW_MAX_SECONDS "$max_limit" || exit 3
 positive_int RAWF_REVIEW_POLL_SECONDS "$poll" || exit 3
 
-# 项目根:RAWF_PROJECT_DIR 优先,旧名 CLAUDE_PROJECT_DIR 作回退,都没有就取当前目录
-# 所在 git 仓库的根。进入后规范成物理绝对路径(不带末尾斜杠,相对路径与符号链接
-# 都已解析):后面按 "$proj"/ 前缀归类评审方返回的绝对路径,并用 "$proj/…" 拼路径。
-# cd -P 让 .. 按文件系统解析,与不 cd 的入口(evidence.sh 等)直接访问文件时一致;
-# CDPATH= 避免调用方的 CDPATH 干扰相对路径。不设覆盖变量时,git 给出的仓库根本来
-# 就是这个形态,规范化前后是同一个串。
-proj="${RAWF_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}}" \
-  || { echo "无法定位项目根(RAWF_PROJECT_DIR 未设置,当前目录也不在 git 仓库内)" >&2; exit 3; }
-CDPATH= cd -P -- "$proj" 2>/dev/null || { echo "无法进入项目目录:$proj" >&2; exit 3; }
-proj=$(pwd -P)
+proj=$(rawf_project_root) || exit 3
+CDPATH= cd -P -- "$proj" || exit 3
 
 task_rel=$(cat .ai/.current-task 2>/dev/null) || { echo "无进行中任务(.ai/.current-task 不存在)" >&2; exit 3; }
 task_dir="$proj/$task_rel"
@@ -826,6 +818,7 @@ fi
 # 已留证。
 # stdout(报告表)与 stderr(补交清单 / 错误诊断)按产生顺序合并捕获:
 # 通过时 stderr 为空,注入 prompt 的就是纯报告;失败时整段原样转 stderr
+read_plan_fields "$task_dir/plan.md" || exit 3
 ev_rc=0
 # 项目根显式传给子进程:调用方给的覆盖值可能是相对路径,子进程不能按 cd 之后的
 # 当前目录再解析一次。
@@ -840,9 +833,9 @@ esac
 
 # 评审方与评审模型:在生成本轮任何产物之前解析,写法不对、评审方 CLI 不在就不
 # 启动(plan.md 已由上面的证据核验确认存在)
-resolve_reviewer "$task_dir/plan.md" impl_reviewer || exit 3
+resolve_reviewer impl_reviewer || exit 3
 require_reviewer_cli || exit 3
-resolve_model_args "$task_dir/plan.md" impl_review_model impl_review_effort || exit 3
+resolve_model_args impl_review_model impl_review_effort || exit 3
 set_review_header
 
 # 报告每条用例一行,用例很多时会很长:超过 inline_budget 就落盘(文件名命中

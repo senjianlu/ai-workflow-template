@@ -5,6 +5,7 @@ description: rawf 工作流的实现评审阶段:经 review.sh 让评审方 CLI 
 
 # rawf-review:实现评审与分流
 
+先读 AGENTS.md 的项目约定，适用边界见 `.ai-workflow/workflow.md`「项目约定」。
 发起评审的规则(评审方、选评审账号、怎么等、评审期间不改项目文件、结果与异常)在
 `.ai-workflow/workflow.md`「发起评审」,评审意见的处置在同文件「评审意见」;这里
 只写本阶段的步骤。
@@ -14,12 +15,7 @@ description: rawf 工作流的实现评审阶段:经 review.sh 让评审方 CLI 
    此脚本,不得以自查代替。
 3. 退出码 3(执行异常)按 workflow.md「结果与异常」照 stderr 处置;同一次评审合计
    只重跑一次。
-4. 读新发布的 `review-round-<NN>-<pass|fail>.md`,按顺序分流:
-   - 「问题清单」里有 plan-blocker → 先向用户完整转述,由用户决定退回方案还是人工
-     处理(即使结论是 pass)。
-   - fail,且未达实现评审轮次上限 → 回到 rawf-implement 开修复轮。
-   - fail,且已达上限 → 停下,向用户汇报未决的问题清单。
-   - pass → 进入 rawf-report。
-5. 「范围核对」非空 → 原样转述给用户裁决。认为「问题清单」里某条阻断问题是误报 →
-   不解释掉,原样交用户裁决。minor、测试缺口、建议与带〔降级〕标记的条目由你自决,
-   不逐条记账、不为它们单开一轮。
+4. 读本轮新发布的评审文件。先处理 plan-blocker、范围核对与阻断误报，原样转述
+   需裁决项并等用户决定，即使结论是 pass。涉及方案的先回方案阶段。
+5. 按 workflow.md「评审意见」分流。fail 回 rawf-implement 修复，已裁决的范围回退可同轮执行。
+   pass 且用户裁决要求改动则开新轮，否则进入 rawf-report。应开新轮但已达上限就停下交用户。

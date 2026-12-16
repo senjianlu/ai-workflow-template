@@ -1,0 +1,14 @@
+# rawf-evidence v1
+tc: TC-10
+label: paths
+cmd: python3 -B .ai/2026-12-16/rawf-consumer-feedback/assets/check.py 10
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 6792c4396532a3d3e42e1adc4b8f3c0faeccd393 dirty
+started: 2026-12-16T19:33:47+09:00
+--- output ---
+PASS v1.8.1 -> v2.0.0 170 total changes, 51 focused changes, 21 decisions, 860 paths {'replace': 46, 'project': 793, 'merge': 6, 'template': 15}
+
+--- end ---
+exit: 0
+finished: 2026-12-16T19:33:47+09:00
+bytes: 145

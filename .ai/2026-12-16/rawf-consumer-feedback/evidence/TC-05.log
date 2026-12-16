@@ -1,0 +1,21 @@
+# rawf-evidence v1
+tc: TC-05
+label: 
+cmd: python3 -B .ai/2026-12-16/rawf-consumer-feedback/assets/check.py 05
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 6792c4396532a3d3e42e1adc4b8f3c0faeccd393 dirty
+started: 2026-12-16T19:33:23+09:00
+--- output ---
+机器核验(evidence-check,.ai/example,第 02 轮):
+
+| 编号 | 档位 | 结果 | 证据文件 | 机器核验 | exit | cmd |
+|---|---|---|---|---|---|---|
+| TC-01 | B | pass | docs/README.md:1 | 采信 |  | 陈述已登记,由实现者自证 |
+
+结论:记录与 plan 用例清单一致,结果均为 pass。A 档:证据结构完整、归属本用例、命令退出码为 0;B、C 档:陈述已登记并采信(内容由实现者自证,未经核验)。
+PASS project rules, review order, docs-only record and classification
+
+--- end ---
+exit: 0
+finished: 2026-12-16T19:33:24+09:00
+bytes: 520

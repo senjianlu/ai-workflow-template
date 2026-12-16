@@ -1,5 +1,7 @@
 # t0019:工作流与 CLI 解耦,评审方按开发方互换
 
+> 2026-12-16 补充。[t0022](t0022-project-workflow.md) 补充项目约定的优先级与实现轮边界。2.1 起，评审拒绝重复的受管字段及损坏的 Claude 事件行。
+
 - 日期:2026-12-16
 - 背景:到 1.8.1 为止,rawf 是"Claude Code 开发、Codex 评审"的固定搭配:规则写在
   `CLAUDE.md`(只有 Claude Code 读),四个流程 skill 在 `.claude/skills/`(只有

@@ -5,6 +5,7 @@ description: rawf 工作流的实现阶段:按已确认的 plan.md 实现并自�
 
 # rawf-implement:实现阶段
 
+先读 AGENTS.md 的项目约定，适用边界见 `.ai-workflow/workflow.md`「项目约定」。
 跨阶段的规则在 `.ai-workflow/workflow.md`(偏差、留证、何时找用户),这里只写本阶段
 的步骤。
 
@@ -13,9 +14,9 @@ description: rawf 工作流的实现阶段:按已确认的 plan.md 实现并自�
 2. 轮次 NN = 任务目录里已有的 `implementation-round-*.md` 数量 + 1(两位数)。上限取
    plan.md frontmatter 的 `impl_fix_max_rounds`,没有该字段按 3;NN 超过上限 → 停下,
    向用户说明已达上限。
-3. 第 1 轮按 plan 实现。第 2 轮起只修上一轮评审「问题清单」里的 blocker 与 major,
-   逐项对应,不顺手重构无关代码——评审只审两轮之间的变化。评审 pass 之后因用户
-   裁决而开的实现轮,只做用户要求的修改(workflow.md「评审意见」)。
+3. 首轮按方案实施。后续轮按 workflow.md「评审意见」限定改动，记录触发来源。
+   修复与用户裁决回退同轮时，两种来源都要写。架构或关键决策有变化，在实现轮
+   送审前写回 docs。收尾发现的文档缺口单独开轮，只补该缺口及直接关联文件。
 4. 与 plan 的偏差按 workflow.md「实现与偏差」处理:要增减范围、改变对外行为或推翻
    已确认约定的先问用户;其余记一行;范围外的顺手项不做,记入「后续事项」。
 5. 自测:逐条执行 plan 的全部用例,按 workflow.md「留证」记录真实结果。无法按 plan

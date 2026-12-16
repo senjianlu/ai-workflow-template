@@ -1,0 +1,46 @@
+# rawf-evidence v1
+tc: TC-09
+label: isolated
+cmd: python3 -B .ai/2026-12-16/rawf-consumer-feedback/assets/consumer.py live
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 6792c4396532a3d3e42e1adc4b8f3c0faeccd393 dirty
+started: 2026-12-16T19:29:07+09:00
+--- output ---
+('--project', 'other project', '--live', 'codex', '--model', 'model1', '--effort', 'medium') 0 project: /tmp/rawf-check-r2z1nif9/other project
+[OK] live codex plan-review-round-01-fail.md（仅验证评审发布）
+[OK] live codex review-round-01-pass.md（仅验证评审发布）
+
+('--project', 'other project', '--live', 'codex', '--model', 'model1', '--effort', 'medium') 1 project: /tmp/rawf-check-r2z1nif9/other project
+[FAIL] bash exited 3
+评审模型按 plan.md frontmatter 的指定:plan_review_model=model1,plan_review_effort=medium
+codex exec 执行失败(退出码 2),评审未完成;原因见上方输出与本轮事件流 .ai/2000-01-01/example/.plan-review-raw-01.events.jsonl:确认是额度用尽或限流时换一个账号后重跑一次,其它原因报用户
+
+
+('--project', 'other project', '--live', 'codex', '--model', 'model1', '--effort', 'medium') 1 project: /tmp/rawf-check-r2z1nif9/other project
+[FAIL] bash exited 3
+评审模型按 plan.md frontmatter 的指定:plan_review_model=model1,plan_review_effort=medium
+codex 退出 0 但未产出评审输出文件,评审未完成;请重跑评审
+
+
+('--project', 'other project', '--live', 'claude', '--model', 'model1', '--effort', 'medium') 0 project: /tmp/rawf-check-r2z1nif9/other project
+[OK] live claude plan-review-round-01-fail.md（仅验证评审发布）
+[OK] live claude review-round-01-pass.md（仅验证评审发布）
+
+('--project', 'other project', '--live', 'claude', '--model', 'model1', '--effort', 'medium') 1 project: /tmp/rawf-check-r2z1nif9/other project
+[FAIL] bash exited 3
+评审模型按 plan.md frontmatter 的指定:plan_review_model=model1,plan_review_effort=medium
+claude 执行失败(退出码 2),评审未完成;原因见上方输出与本轮事件流 .ai/2000-01-01/example/.plan-review-raw-01.events.jsonl:确认是额度用尽或限流时换一个账号后重跑一次,其它原因报用户
+
+
+('--project', 'other project', '--live', 'claude', '--model', 'model1', '--effort', 'medium') 1 project: /tmp/rawf-check-r2z1nif9/other project
+[FAIL] bash exited 3
+评审模型按 plan.md frontmatter 的指定:plan_review_model=model1,plan_review_effort=medium
+claude 退出 0 但事件流里没有结果事件,评审未完成;请重跑评审
+
+
+PASS live
+
+--- end ---
+exit: 0
+finished: 2026-12-16T19:29:13+09:00
+bytes: 2259
