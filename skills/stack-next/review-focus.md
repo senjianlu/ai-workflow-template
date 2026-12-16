@@ -1,6 +1,5 @@
-# stack-next:评审关注点
+# stack-next：评审关注点
 
-代码级反模式清单,供评审者对照。只提示往哪里看;问题是否成立、严重度如何,按项目的
-评审标准判定。
+以下仅提示检查方向，按项目评审标准判定问题和严重度。
 
-- TypeScript:类型逃逸(as any / @ts-ignore)、未处理的 Promise、状态管理一致性
+- TypeScript：类型逃逸（as any / @ts-ignore）、未处理的 Promise、状态管理一致性

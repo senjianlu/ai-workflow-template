@@ -1,0 +1,49 @@
+# rawf-evidence v1
+tc: TC-01
+label: docs
+cmd: python3 .ai/2026-12-16/concise-chinese-docs/assets/check.py 01
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 789110de951a5996a8eae043c6d7939743aa60ba dirty
+started: 2026-12-16T20:59:01+09:00
+--- output ---
+混排与标点反例被检出，代码、历史用例字面量和降级标记豁免
+.agents/skills/rawf-implement/SKILL.md                  1086 ->   905 (-181)
+.agents/skills/rawf-plan/SKILL.md                       1191 ->  1013 (-178)
+.agents/skills/rawf-report/SKILL.md                      879 ->   749 (-130)
+.agents/skills/rawf-review/SKILL.md                      664 ->   553 (-111)
+.ai-workflow/prompts/plan-review.md                     2908 ->  2113 (-795)
+.ai-workflow/prompts/review.md                          2733 ->  2071 (-662)
+.ai-workflow/review-standards.md                        8447 ->  6543 (-1904)
+.ai-workflow/templates/implementation-round.md           684 ->   583 (-101)
+.ai-workflow/templates/plan.md                           928 ->   759 (-169)
+.ai-workflow/templates/summary.md                        281 ->   264 (-17)
+.ai-workflow/workflow.md                                8283 ->  6789 (-1494)
+AGENTS.md                                               2918 ->  2451 (-467)
+CHANGELOG.md                                            2270 ->  2062 (-208)
+README.md                                              10262 ->  7399 (-2863)
+docs/README.md                                           500 ->   391 (-109)
+docs/architecture/README.md                              538 ->   356 (-182)
+docs/decisions/README.md                                 936 ->   787 (-149)
+scripts/rawf-tests/README.md                            1068 ->  1022 (-46)
+skills/README.md                                        2273 ->  1915 (-358)
+skills/stack-fastapi/CHANGELOG.md                         97 ->   141 (+44)
+skills/stack-fastapi/SKILL.md                           1392 ->  1373 (-19)
+skills/stack-fastapi/review-focus.md                     115 ->    93 (-22)
+skills/stack-next/CHANGELOG.md                            94 ->   138 (+44)
+skills/stack-next/SKILL.md                              2005 ->  1981 (-24)
+skills/stack-next/review-focus.md                        119 ->    97 (-22)
+skills/stack-scrapy/CHANGELOG.md                          96 ->   140 (+44)
+skills/stack-scrapy/SKILL.md                            3980 ->  3369 (-611)
+skills/stack-scrapy/review-focus.md                      181 ->   159 (-22)
+skills/stack-worker/CHANGELOG.md                          96 ->   140 (+44)
+skills/stack-worker/SKILL.md                            3828 ->  3711 (-117)
+skills/stack-worker/references/http.md                  5728 ->  5464 (-264)
+skills/stack-worker/references/rpc.md                   3868 ->  3758 (-110)
+skills/stack-worker/review-focus.md                      784 ->   762 (-22)
+检查 33 份现行文档，14 个链接，16 个代码块
+非空白字符（含 Markdown、代码和新增条目，排除既有版本记录）71232 -> 60051，减少 15.70%
+
+--- end ---
+exit: 0
+finished: 2026-12-16T20:59:02+09:00
+bytes: 2791

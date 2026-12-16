@@ -1,0 +1,32 @@
+# rawf-evidence v1
+tc: TC-03
+label: docs
+cmd: python3 .ai/2026-12-16/concise-chinese-docs/assets/check.py 03
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 789110de951a5996a8eae043c6d7939743aa60ba dirty
+started: 2026-12-16T20:59:02+09:00
+--- output ---
+skills/stack-fastapi/CHANGELOG.md 既有版本记录逐字节一致
+skills/stack-fastapi/SKILL.md 6 项约束或关键字通过
+skills/stack-fastapi/review-focus.md 1 项约束或关键字通过
+fastapi 1.0.0 -> 1.0.1
+skills/stack-next/CHANGELOG.md 既有版本记录逐字节一致
+skills/stack-next/SKILL.md 8 项约束或关键字通过
+skills/stack-next/review-focus.md 1 项约束或关键字通过
+next 1.0.0 -> 1.0.1
+skills/stack-scrapy/CHANGELOG.md 既有版本记录逐字节一致
+skills/stack-scrapy/SKILL.md 8 项约束或关键字通过
+skills/stack-scrapy/review-focus.md 1 项约束或关键字通过
+scrapy 1.0.0 -> 1.0.1
+skills/stack-worker/CHANGELOG.md 既有版本记录逐字节一致
+skills/stack-worker/SKILL.md 7 项约束或关键字通过
+skills/stack-worker/review-focus.md 1 项约束或关键字通过
+worker 2.0.1 -> 2.0.2
+skills/stack-worker/references/http.md 6 项约束或关键字通过
+skills/stack-worker/references/rpc.md 6 项约束或关键字通过
+skills/README.md 5 项约束或关键字通过
+
+--- end ---
+exit: 0
+finished: 2026-12-16T20:59:03+09:00
+bytes: 1036

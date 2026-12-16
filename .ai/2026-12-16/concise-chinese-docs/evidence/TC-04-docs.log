@@ -1,0 +1,76 @@
+# rawf-evidence v1
+tc: TC-04
+label: docs
+cmd: bash scripts/rawf-tests/run.sh --project .
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 789110de951a5996a8eae043c6d7939743aa60ba dirty
+started: 2026-12-16T20:51:56+09:00
+--- output ---
+project: /home/rabbir/Projects/ai-workflow-template
+[OK] structure (version: 2.1.0, AGENTS.md 4969 bytes)
+[OK] fields
+[OK] streams
+[OK] paths
+[OK] size
+[OK] tc01 (32 checks)
+[OK] tc02 (13 checks)
+[OK] tc03 (57 checks)
+[OK] tc04 (10 checks)
+[OK] tc05 (32 checks)
+[OK] tc06 (37 checks)
+[OK] tc07 (32 checks)
+[OK] tc08 (9 checks)
+[OK] tc09 (34 checks)
+[OK] tc10 (9 checks)
+[OK] tc11 (25 checks)
+[OK] tc16 (12 checks)
+[OK] tc21 (7 checks)
+[OK] tc23 (37 checks)
+[FAIL] bash exited 1
+[OK] .ai/2026-11-24/review-model-override tc01(12 条断言)
+[OK] .ai/2026-11-24/review-model-override tc02(16 条断言)
+[OK] .ai/2026-11-24/review-model-override tc03(16 条断言)
+[OK] .ai/2026-11-24/review-model-override tc04(62 条断言)
+[OK] .ai/2026-11-24/review-model-override tc05(12 条断言)
+[FAIL] .ai/2026-11-24/review-model-override tc07
+    | [FAIL] 1.5.0 任务的回归用例 tc06:期望 exit 0,实际 1
+    |     | [FAIL] 第 1 轮指令写明调查按需
+    |     | [FAIL] 第 1 轮指令含触发条件一(与最佳实践有出入)
+    |     | [FAIL] 第 1 轮指令含触发条件二(明显的逻辑问题)
+    |     | [FAIL] 第 1 轮指令写明范围扩张不可阻断
+    |     | [FAIL] 第 1 轮指令写明范围扩张只进范围核对
+    | [FAIL] 1.5.0 tc06 没有失败断言
+[OK] .ai/2026-12-05/review-cordee-pick tc08(12 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc01(57 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc02(5 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc03(56 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc04(84 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc05(26 条断言)
+[FAIL] .ai/2026-11-24/review-product-gate tc06
+    | [FAIL] 第 1 轮指令写明调查按需
+    | [FAIL] 第 1 轮指令含触发条件一(与最佳实践有出入)
+    | [FAIL] 第 1 轮指令含触发条件二(明显的逻辑问题)
+    | [FAIL] 第 1 轮指令写明范围扩张不可阻断
+    | [FAIL] 第 1 轮指令写明范围扩张只进范围核对
+[OK] .ai/2026-11-24/review-product-gate tc07(128 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc10(61 条断言)
+[OK] .ai/2026-11-24/snapshot-excludes-prompt-limit tc01(25 条断言)
+[OK] .ai/2026-11-24/snapshot-excludes-prompt-limit tc02(16 条断言)
+[OK] .ai/2026-11-24/snapshot-excludes-prompt-limit tc03(16 条断言)
+[FAIL] .ai/2026-11-24/snapshot-excludes-prompt-limit tc04
+    | [FAIL] 上一个任务的回归用例 tc06:期望 exit 0,实际 1
+    |     | [FAIL] 第 1 轮指令写明调查按需
+    |     | [FAIL] 第 1 轮指令含触发条件一(与最佳实践有出入)
+    |     | [FAIL] 第 1 轮指令含触发条件二(明显的逻辑问题)
+    |     | [FAIL] 第 1 轮指令写明范围扩张不可阻断
+    |     | [FAIL] 第 1 轮指令写明范围扩张只进范围核对
+    | [FAIL] tc06 没有失败断言
+[OK] .ai/2026-11-24/snapshot-excludes-prompt-limit tc06(22 条断言)
+[OK] 清单内共 20 条用例
+FAILED:3 条断言不成立
+
+
+--- end ---
+exit: 1
+finished: 2026-12-16T20:55:30+09:00
+bytes: 2971

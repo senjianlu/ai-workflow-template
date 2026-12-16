@@ -1,7 +1,10 @@
-# Changelog:stack-fastapi
+# Changelog · stack-fastapi
 
-版本规则见模板仓 `skills/README.md`:MAJOR = 已合规的存量仓变成不合规;MINOR = 只约束
-新代码的新增条款;PATCH = 措辞。
+按模板仓 `skills/README.md` 分级。MAJOR 使合规存量项目不再合规，MINOR 只对新代码增加要求，PATCH 仅修订措辞。
+
+## 1.0.1 - 2026-12-16
+
+- 统一中文排版，精简规范与评审关注点，保留技术约束和验收要求。
 
 ## 1.0.0 - 2026-12-02
 

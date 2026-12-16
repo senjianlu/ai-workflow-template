@@ -1,67 +1,41 @@
 # Changelog
 
-本文件记录 ai-workflow-template 的版本历史,体例遵循
-[Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/),版本号遵循
-[SemVer](https://semver.org/lang/zh-CN/)(语义分级规则见 README
-「版本与升级」)。
+ai-workflow-template 采用 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 和 [SemVer](https://semver.org/lang/zh-CN/)。分级见 README「版本与升级」。每版须有「升级指引」，逐文件标注归类和迁移动作。
 
-受管路径归类(每个版本条目的升级指引按此标注文件所属类别):
+- **可整体替换**的有 `.ai-workflow/`、`.agents/skills/rawf-*`、指向它们的四个 `.claude/skills/rawf-*` 符号链接、`.githooks/`、`.gitmessage`、`docs/decisions/t*.md`。
+- **需人工合并**的有 AGENTS.md、CLAUDE.md、README.md、docs/README.md、docs/decisions/README.md 和 `.gitignore`。保留项目裁剪和决策索引。
+- **项目自有**的有 CHANGELOG.md、logo.svg、`.ai/` 任务目录、架构文档、`docs/decisions/` 纯数字决策（`NNNN-*.md`）、流程以外的 `.agents/skills/` 及 `skills-lock.json`。建仓时按 README「开新项目」第 3 步处理，之后升级不覆盖。
+- **模板专用**的有跨项目回归入口 `scripts/rawf-tests/` 和栈规范源目录 `skills/`。各栈独立版本，按名安装，见 README「栈规范 skills」。
 
-- 可整体替换:.ai-workflow/、.agents/skills/rawf-*、.claude/skills/rawf-*(指向前者的四个符号链接)、.githooks/、.gitmessage、docs/decisions/t*.md
-- 需人工合并：AGENTS.md、CLAUDE.md、README.md、docs/README.md、docs/decisions/README.md、.gitignore
-- 项目自有,创建后即脱钩:CHANGELOG.md、logo.svg、.ai/ 下的任务目录、docs/decisions/ 纯数字系列(NNNN-*.md)、.agents/skills/、skills-lock.json
-- 模板专用：scripts/rawf-tests/（跨项目回归入口）、顶层 skills/(栈规范的源目录,各 skill 独立版本,由项目用 skills CLI 按名安装,见 README「栈规范 skills」)
-
-(需人工合并的原因:AGENTS.md、CLAUDE.md、README.md consumer 已按项目裁剪;
-docs/decisions/README.md 里 consumer 维护着自己的决策索引。
-项目自有类随 Use this template 带入,新建项目按 README「开新项目」第 3 步
-重置或清理,此后模板升级不触碰;其中 .agents/skills/ 与 skills-lock.json 是项目
-内建 skill 目录及其内容哈希锁,由项目用 skills CLI 自己管理(1.7.0 起归入此类,
-此前列在"需人工合并");唯一的例外是其中的 `rawf-*`——2.0.0 起模板的四个流程 skill
-放在 `.agents/skills/rawf-*`,归"可整体替换",不入 skills-lock.json。2.0.0 起模板
-不再分发 .claude/hooks/、.claude/settings.json 与 .claude/skills/cordee-codex(1.x 的
-条目里它们列在"可整体替换");.claude/ 下的 settings.json 与 settings.local.json 现在
-都是项目或本机自己的,不受管。)
-
-每个版本条目必须含「升级指引」小节,逐文件标注归类与迁移动作。
+自 1.7.0 起，项目用 skills CLI 自管内建 skill 及内容哈希锁，无须人工合并。自 2.0.0 起，`rawf-*` 随模板整体替换且不入锁，模板也不再分发 1.x 可替换的 `.claude/hooks/`、`.claude/settings.json` 和 `.claude/skills/cordee-codex`。`.claude/` 下的 settings.json 与 settings.local.json 由项目或本机管理。
 
 ## [2.1.0] - 2026-12-16
 
-**不兼容提示**：涉及架构或关键决策的文档须在实现轮送审前写回，收尾只读核对。
-plan 的受管字段重复、Claude 非空事件行损坏时拒绝评审。按维护者裁量以 MINOR
-发布，旧证据、评审和项目自有内容无需迁移。先收尾在途任务，或在续做时检查
-当前 plan 的字段及文档状态。
+**不兼容提示**：架构或关键决策文档须在实现轮送审前回写，收尾只读核对。plan 受管字段重复或 Claude 非空事件行损坏时拒绝评审。按维护者裁量以 MINOR 发布，无须迁移旧证据、评审和项目自有内容。先收尾在途任务，或在续做时检查当前 plan 字段和文档状态。
 
 ### Added
 
-- 根 AGENTS.md 预留项目工作流约定。提交和推送默认分别授权。模板不绑定任何
-  项目的发布方式。评审启动前提醒根文件超过 Codex 默认合并预算的风险。
-- 模板专用 `scripts/rawf-tests/` 从匹配版本的模板克隆验证目标项目，默认全程离线。
-- 任务中可表达评审账号别名或额度窗口偏好，不改变指定身份和重试限制。
+- 根 AGENTS.md 预留项目工作流约定。提交和推送默认分别授权，模板不绑定项目发布方式。评审前提醒根文件超过 Codex 默认合并预算的风险。
+- 模板克隆可用 `scripts/rawf-tests/` 验证同版本项目，默认全程离线。
+- 任务可指定评审账号别名或额度窗口偏好，身份和重试限制不变。
 
 ### Changed
 
-- 先处理用户裁决再决定下一轮。已明确要求的范围回退可与阻断项同轮修复。
-  收尾发现必要文档缺口则开新轮。实现记录写明触发来源，沿用原用例和证据约定。
+- 先处理用户裁决再决定下一轮。已确认的范围回退可与阻断项同轮修复。收尾发现必要文档缺口须开新轮。实现记录注明触发来源，用例和证据约定不变。
+- 统一现行文档中文排版，精简流程和使用说明。
 
 ### Fixed
 
-- 四个脚本入口统一物理路径处理，覆盖带连字符的相对路径、符号链接和 CDPATH。
-  两级评审、评审方查询与证据核验拒绝重复的受管字段，保留旧任务的缺字段兼容。
+- 四个脚本入口统一物理路径处理，覆盖带连字符的相对路径、符号链接和 CDPATH。两级评审、评审方查询和证据核验拒绝重复的受管字段，兼容旧任务缺字段。
 - Claude 事件流损坏时不再沿用较早结果。校正 t0016 的评审文件头说明和升级比较命令。
 
 ### 升级指引
 
-1. **整体替换** `.ai-workflow/`。改动包括四个入口、reviewer-lib.sh、新增的
-   rawf-lib.sh、workflow.md、review-standards.md、两份评审提示词、implementation-round.md
-   和 TEMPLATE-VERSION。保留项目采用字段与确认过的路径清单定制。其他模板及 schema 未变。
-2. **整体替换** `.agents/skills/` 下的 rawf-plan、rawf-implement、rawf-review、rawf-report
-   四个 SKILL.md，核对原四个相对链接。更新 t0016、t0019、t0020、t0021，引入 t0022、t0023。
-3. **人工合并** AGENTS.md、README.md、docs/README.md、docs/decisions/README.md。
-   保留项目约定，将通用硬规则和项目差异置于技术栈之前。逐项核对定制 skill，
-   已由新规则覆盖的差异可撤销。CLAUDE.md、.gitignore 无变化。
-4. **模板专用** `scripts/rawf-tests/` 的 run.sh、suite.py、README.md 只在模板克隆使用。
-   按 README「跨项目回归」验证。CHANGELOG.md 和任务历史不随升级覆盖项目内容。
+1. **整体替换** `.ai-workflow/`。改动含四个入口、reviewer-lib.sh、新增的 rawf-lib.sh、workflow.md、review-standards.md、两份提示词、三个模板（plan.md、implementation-round.md、summary.md）和 TEMPLATE-VERSION。保留项目采用字段和已确认的路径清单定制。schema 未变。
+2. **整体替换** `.agents/skills/` 下 rawf-plan、rawf-implement、rawf-review、rawf-report 的 SKILL.md，核对四个相对链接。更新 t0016、t0019、t0020、t0021，引入 t0022、t0023。
+3. **人工合并** AGENTS.md、README.md、docs/README.md 和 docs/decisions/README.md。保留项目约定和索引，按需采用排版和精简。将通用硬规则及项目差异放在技术栈前。核对定制 skill，可撤销已被新规则覆盖的差异。CLAUDE.md 和 `.gitignore` 未变。
+4. **项目自有**的 docs/architecture/README.md 仅参考排版。保留项目 CHANGELOG.md 和任务历史。
+5. **模板专用**的 `scripts/rawf-tests/`（run.sh、suite.py、README.md）和 `skills/README.md` 留在模板仓。按 README「跨项目回归」验证。
 
 ## [2.0.0] - 2026-12-16
 

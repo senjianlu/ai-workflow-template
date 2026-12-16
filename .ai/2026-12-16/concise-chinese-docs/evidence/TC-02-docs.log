@@ -1,0 +1,31 @@
+# rawf-evidence v1
+tc: TC-02
+label: docs
+cmd: python3 .ai/2026-12-16/concise-chinese-docs/assets/check.py 02
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 789110de951a5996a8eae043c6d7939743aa60ba dirty
+started: 2026-12-16T20:59:02+09:00
+--- output ---
+AGENTS.md 11 项约束或关键字通过
+.ai-workflow/workflow.md 44 项约束或关键字通过
+.ai-workflow/review-standards.md 43 项约束或关键字通过
+.ai-workflow/templates/plan.md 字段、二级标题和表头逐字一致
+.ai-workflow/templates/implementation-round.md 字段、二级标题和表头逐字一致
+.ai-workflow/templates/summary.md 字段、二级标题和表头逐字一致
+.agents/skills/rawf-plan/SKILL.md 7 项约束或关键字通过
+.agents/skills/rawf-implement/SKILL.md 7 项约束或关键字通过
+.agents/skills/rawf-review/SKILL.md 7 项约束或关键字通过
+.agents/skills/rawf-report/SKILL.md 7 项约束或关键字通过
+.ai-workflow/prompts/plan-review.md 30 项约束或关键字通过
+plan-review 占位符顺序与数量保持 ['{{TASK_DIR}}', '{{ROUND_CONTEXT}}'] ，删除反例被检出
+.ai-workflow/prompts/review.md 26 项约束或关键字通过
+review 占位符顺序与数量保持 ['{{TASK_DIR}}', '{{TASK_DIR}}', '{{ROUND}}', '{{ROUND_CONTEXT}}', '{{EVIDENCE_REPORT}}'] ，删除反例被检出
+.ai-workflow/prompts/plan-review.md 8 项约束或关键字通过
+.ai-workflow/prompts/review.md 8 项约束或关键字通过
+CHANGELOG.md 8 项约束或关键字通过
+scripts/rawf-tests/README.md 5 项约束或关键字通过
+
+--- end ---
+exit: 0
+finished: 2026-12-16T20:59:02+09:00
+bytes: 1284

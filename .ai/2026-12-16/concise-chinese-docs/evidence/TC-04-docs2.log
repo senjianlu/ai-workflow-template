@@ -1,0 +1,35 @@
+# rawf-evidence v1
+tc: TC-04
+label: docs2
+cmd: bash scripts/rawf-tests/run.sh --project .
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 789110de951a5996a8eae043c6d7939743aa60ba dirty
+started: 2026-12-16T20:55:52+09:00
+--- output ---
+project: /home/rabbir/Projects/ai-workflow-template
+[OK] structure (version: 2.1.0, AGENTS.md 4969 bytes)
+[OK] fields
+[OK] streams
+[OK] paths
+[OK] size
+[OK] tc01 (32 checks)
+[OK] tc02 (13 checks)
+[OK] tc03 (57 checks)
+[OK] tc04 (10 checks)
+[OK] tc05 (32 checks)
+[OK] tc06 (37 checks)
+[OK] tc07 (32 checks)
+[OK] tc08 (9 checks)
+[OK] tc09 (34 checks)
+[OK] tc10 (9 checks)
+[OK] tc11 (25 checks)
+[OK] tc16 (12 checks)
+[OK] tc21 (7 checks)
+[OK] tc23 (37 checks)
+[OK] tc12 (21 checks)
+[OK] legacy 14 + 20
+
+--- end ---
+exit: 0
+finished: 2026-12-16T20:59:30+09:00
+bytes: 499
