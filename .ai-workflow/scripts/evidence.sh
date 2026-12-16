@@ -21,8 +21,8 @@
 # POSIX 被忽略且无法 trap,只能用 TERM 中断;前台运行(含终端 Ctrl-C)不受影响。
 # 未被中断时不清理子进程组:被包命令须自终止(A 档要求),留下持有输出的
 # 后台进程会让本脚本一直等待。
-# 不启动 codex,命令行不含 "codex exec",与评审脚本的会话/进程组查杀及
-# pgrep 模式无交集。评审进行中不得运行(evidence/ 计入 review.sh 指纹)。
+# 不启动评审方 CLI,与评审脚本按会话/进程组做的查杀无交集。评审进行中不得运行
+# (evidence/ 计入 review.sh 指纹)。
 set -uo pipefail
 
 usage() {
@@ -47,8 +47,10 @@ if [ -n "$label" ]; then
 fi
 command -v setsid >/dev/null || { echo "需要 util-linux(setsid)" >&2; exit 3; }
 
-proj="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}"
-[ -n "$proj" ] && [ -d "$proj" ] || { echo "无法定位项目根(CLAUDE_PROJECT_DIR 或 git 仓库)" >&2; exit 3; }
+# 项目根:RAWF_PROJECT_DIR 优先,旧名 CLAUDE_PROJECT_DIR 作回退,都没有就取当前目录
+# 所在 git 仓库的根。
+proj="${RAWF_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}}"
+[ -n "$proj" ] && [ -d "$proj" ] || { echo "无法定位项目根(RAWF_PROJECT_DIR 或 git 仓库)" >&2; exit 3; }
 task_rel=$(cat "$proj/.ai/.current-task" 2>/dev/null) || { echo "无进行中任务(.ai/.current-task 不存在)" >&2; exit 3; }
 task_dir="$proj/$task_rel"
 [ -d "$task_dir" ] || { echo "任务目录不存在:$task_rel" >&2; exit 3; }

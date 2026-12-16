@@ -1,5 +1,10 @@
 # t0017:栈规范迁出模板正文,改为顶层 skills/ 下独立版本的 Agent Skills
 
+> **已被 t0020 部分取代**(2026-12-16,见
+> [t0020](t0020-drop-hooks-trim-rules.md)):第 7 项里顶层 `skills/` 的 Markdown"纯文档可不走
+> rawf"的例外收紧为全仓统一的一条——只修正文字、拼写且不改变规范含义的才可跳过。流程
+> skill 的正文迁到 `.agents/skills/rawf-*`,见 [t0019](t0019-cli-neutral-workflow.md)。
+
 - 日期:2026-12-02
 - 背景:模板本该只规范 AI 之间怎么协作,却把前端、后端、爬虫、Cloudflare Worker
   四套技术栈的选型、目录与测试约定也收了进来。代价在 1.6.0 时已经很具体:

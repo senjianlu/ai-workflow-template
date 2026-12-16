@@ -1,5 +1,9 @@
 # t0018:评审账号由主会话按 cordee-codex skill 选,经 CODEX_HOME 传给评审脚本
 
+> **已被 t0021 取代**(2026-12-16,见
+> [t0021](t0021-cordee-query-refresh-only.md)):不再入库 `cordee-codex` skill 副本,cordee
+> 只用于查询与刷新,评审账号由开发 AI 按额度选;"脚本不含 cordee 逻辑"延续。
+
 - 日期:2026-12-05
 - 背景:两个评审脚本一律用调用方环境里的默认 Codex 登录(`~/.codex`),这个账号额度
   用尽时评审以"codex exec 执行失败"结束。cordee 是管理本机多个 Codex 账号的命令行

@@ -1,0 +1,48 @@
+# rawf-evidence v1
+tc: TC-13
+label: r02
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc13
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T17:01:22+09:00
+--- output ---
+[OK] .claude/hooks 不存在
+[OK] .claude/settings.json 不存在
+[OK] .claude/skills/cordee-codex 不存在
+[OK] .codex 不存在
+[OK] .ai-workflow/scripts/.gitkeep 不存在
+[OK] base 不存在
+[OK] .claude/worktrees 不存在
+[OK] git worktree list 只有主工作区
+[OK] 没有 worktree-* 本地分支
+[OK] .agents/skills/rawf-plan/SKILL.md 是普通文件
+[OK] .claude/skills/rawf-plan 是符号链接
+[OK] .claude/skills/rawf-plan 是相对链接,指向 ../../.agents/skills/rawf-plan
+[OK] 经链接读到的 SKILL.md 与正文是同一文件
+[OK] rawf-plan 的 frontmatter name 与目录名一致
+[OK] .agents/skills/rawf-implement/SKILL.md 是普通文件
+[OK] .claude/skills/rawf-implement 是符号链接
+[OK] .claude/skills/rawf-implement 是相对链接,指向 ../../.agents/skills/rawf-implement
+[OK] 经链接读到的 SKILL.md 与正文是同一文件
+[OK] rawf-implement 的 frontmatter name 与目录名一致
+[OK] .agents/skills/rawf-review/SKILL.md 是普通文件
+[OK] .claude/skills/rawf-review 是符号链接
+[OK] .claude/skills/rawf-review 是相对链接,指向 ../../.agents/skills/rawf-review
+[OK] 经链接读到的 SKILL.md 与正文是同一文件
+[OK] rawf-review 的 frontmatter name 与目录名一致
+[OK] .agents/skills/rawf-report/SKILL.md 是普通文件
+[OK] .claude/skills/rawf-report 是符号链接
+[OK] .claude/skills/rawf-report 是相对链接,指向 ../../.agents/skills/rawf-report
+[OK] 经链接读到的 SKILL.md 与正文是同一文件
+[OK] rawf-report 的 frontmatter name 与目录名一致
+[OK] .claude/skills 下只有这四个链接
+[OK] 公共库存在且语法正确
+[OK] review.sh 语法正确
+[OK] plan-review.sh 语法正确
+[OK] 两个评审脚本不含旧版锁目录检测
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T17:01:22+09:00
+bytes: 1742

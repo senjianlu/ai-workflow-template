@@ -6,7 +6,7 @@
 # 对应且档位一致;每条用例结果为 pass;A 档证据结构完整、归属本用例、退出码
 # 为 0;B / C 档证据栏非空。被包住的命令是否真的验证了用例、用例是否充分、
 # B / C 档陈述是否属实,由实现者自证。
-# 只读,不改任何文件。review.sh 在评审启动前调用;实现者写完记录后也应自跑。
+# 只读,不改任何文件。review.sh 在评审启动前调用;实现者想提前自查时也可以直接运行。
 #
 # 用法:evidence-check.sh [NN]   (缺省 = 最新实现轮)
 # 退出码:0 = 全部通过;1 = 存在不通过项(报告表在 stdout,补交清单在 stderr);
@@ -37,7 +37,9 @@
 set -uo pipefail
 export LC_ALL=C
 
-proj="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}"
+# 项目根:RAWF_PROJECT_DIR 优先,旧名 CLAUDE_PROJECT_DIR 作回退,都没有就取当前目录
+# 所在 git 仓库的根。
+proj="${RAWF_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}}"
 [ -n "$proj" ] && [ -d "$proj" ] || { echo "无法定位项目根" >&2; exit 3; }
 task_rel=$(cat "$proj/.ai/.current-task" 2>/dev/null) || { echo "无进行中任务(.ai/.current-task 不存在)" >&2; exit 3; }
 task_dir="$proj/$task_rel"

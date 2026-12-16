@@ -1,0 +1,22 @@
+# rawf-evidence v1
+tc: TC-19
+label: r04
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc19
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T17:34:50+09:00
+--- output ---
+[OK] codex debug prompt-input(exit 0)
+[OK] 输出含 AGENTS.md 的默认评审方规则
+[OK] 输出含指向 workflow.md 的指针
+    本仓库 .agents/skills 的根别名:r6
+[OK] 输出列出 skill rawf-plan,文件在本仓库的 .agents/skills/ 下
+[OK] 输出列出 skill rawf-implement,文件在本仓库的 .agents/skills/ 下
+[OK] 输出列出 skill rawf-review,文件在本仓库的 .agents/skills/ 下
+[OK] 输出列出 skill rawf-report,文件在本仓库的 .agents/skills/ 下
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T17:34:56+09:00
+bytes: 494

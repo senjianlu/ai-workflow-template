@@ -1,0 +1,21 @@
+# rawf-evidence v1
+tc: TC-21
+label: r02
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc21
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T17:02:04+09:00
+--- output ---
+[OK] (plan) 锁路径是目录(exit 3)
+[OK] (plan) stderr 含「无法打开锁文件」
+[OK] (plan) 评审方桩未被调用
+[OK] (plan) 没有评审文件
+[OK] (impl) 锁路径是目录(exit 3)
+[OK] (impl) stderr 含「无法打开锁文件」
+[OK] (impl) 评审方桩未被调用
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T17:02:05+09:00
+bytes: 288

@@ -1,0 +1,46 @@
+# rawf-evidence v1
+tc: TC-07
+label: r04
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc07
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T17:31:37+09:00
+--- output ---
+[OK] (plan/codex) 带模型字段的评审(exit 0)
+[OK] (plan/codex) 收到 -m <模型>
+[OK] (plan/codex) 收到 -c model_reasoning_effort="high"
+[OK] (plan/codex) 新参数紧跟在 exec 之后
+[OK] (plan/codex) stderr 打印了模型指定
+[OK] (plan/claude) 带模型字段的评审(exit 0)
+[OK] (plan/claude) 收到 --model <模型>
+[OK] (plan/claude) 收到 --effort high
+[OK] (plan/claude) stderr 打印了模型指定
+[OK] (plan/codex) 不写模型字段的评审(exit 0)
+[OK] (plan/codex) 不带任何模型参数
+[OK] (plan/codex) stderr 没有模型说明行
+[OK] (plan/claude) 不写模型字段的评审(exit 0)
+[OK] (plan/claude) 不带任何模型参数
+[OK] (plan/claude) stderr 没有模型说明行
+[OK] (impl/codex) 带模型字段的评审(exit 0)
+[OK] (impl/codex) 收到 -m <模型>
+[OK] (impl/codex) 收到 -c model_reasoning_effort="high"
+[OK] (impl/codex) 新参数紧跟在 exec 之后
+[OK] (impl/codex) stderr 打印了模型指定
+[OK] (impl/claude) 带模型字段的评审(exit 0)
+[OK] (impl/claude) 收到 --model <模型>
+[OK] (impl/claude) 收到 --effort high
+[OK] (impl/claude) stderr 打印了模型指定
+[OK] (impl/codex) 不写模型字段的评审(exit 0)
+[OK] (impl/codex) 不带任何模型参数
+[OK] (impl/codex) stderr 没有模型说明行
+[OK] (impl/claude) 不写模型字段的评审(exit 0)
+[OK] (impl/claude) 不带任何模型参数
+[OK] (impl/claude) stderr 没有模型说明行
+[OK] 只写了 impl_review_model 的 plan 评审(exit 0)
+[OK] plan 评审不读 impl_review_model
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T17:31:41+09:00
+bytes: 1535

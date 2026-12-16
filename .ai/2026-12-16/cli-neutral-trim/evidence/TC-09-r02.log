@@ -1,0 +1,48 @@
+# rawf-evidence v1
+tc: TC-09
+label: r02
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc09
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T16:58:38+09:00
+--- output ---
+[OK] (codex) 设了 CODEX_HOME 的评审(exit 0)
+[OK] (codex) 桩看到的 CODEX_HOME 与调用方相同
+[OK] (codex) stderr 有一行回显
+[OK] (codex) 全部输出里不出现该目录
+[OK] (codex) 没设 CODEX_HOME 的评审(exit 0)
+[OK] (codex) 桩看到的 CODEX_HOME 是未设置
+[OK] (codex) 没有回显行
+[OK] (claude) 设了 CLAUDE_CONFIG_DIR 的评审(exit 0)
+[OK] (claude) 桩看到的 CLAUDE_CONFIG_DIR 与调用方相同
+[OK] (claude) stderr 有一行回显
+[OK] (claude) 全部输出里不出现该目录
+[OK] (claude) 没设 CLAUDE_CONFIG_DIR 的评审(exit 0)
+[OK] (claude) 桩看到的 CLAUDE_CONFIG_DIR 是未设置
+[OK] (claude) 没有回显行
+[OK] (impl) 设了 CODEX_HOME 的评审(exit 0)
+[OK] (impl) 桩看到的 CODEX_HOME 与调用方相同
+[OK] (impl) 全部输出里不出现该目录
+[OK] codex 评审时设了 CLAUDE_CONFIG_DIR(exit 0)
+[OK] 不回显与本轮评审方无关的变量
+[OK] review.sh 没有给 CODEX_HOME 赋值的语句
+[OK] review.sh 没有取消设置 CODEX_HOME 的语句
+[OK] review.sh 没有给 CLAUDE_CONFIG_DIR 赋值的语句
+[OK] review.sh 没有取消设置 CLAUDE_CONFIG_DIR 的语句
+[OK] review.sh 不含 cordee(不区分大小写)
+[OK] plan-review.sh 没有给 CODEX_HOME 赋值的语句
+[OK] plan-review.sh 没有取消设置 CODEX_HOME 的语句
+[OK] plan-review.sh 没有给 CLAUDE_CONFIG_DIR 赋值的语句
+[OK] plan-review.sh 没有取消设置 CLAUDE_CONFIG_DIR 的语句
+[OK] plan-review.sh 不含 cordee(不区分大小写)
+[OK] reviewer-lib.sh 没有给 CODEX_HOME 赋值的语句
+[OK] reviewer-lib.sh 没有取消设置 CODEX_HOME 的语句
+[OK] reviewer-lib.sh 没有给 CLAUDE_CONFIG_DIR 赋值的语句
+[OK] reviewer-lib.sh 没有取消设置 CLAUDE_CONFIG_DIR 的语句
+[OK] reviewer-lib.sh 不含 cordee(不区分大小写)
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T16:58:40+09:00
+bytes: 1808

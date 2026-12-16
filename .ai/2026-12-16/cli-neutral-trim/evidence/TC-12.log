@@ -1,0 +1,35 @@
+# rawf-evidence v1
+tc: TC-12
+label: 
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc12
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T16:45:53+09:00
+--- output ---
+[OK] .ai/2026-11-24/review-model-override tc01(12 条断言)
+[OK] .ai/2026-11-24/review-model-override tc02(16 条断言)
+[OK] .ai/2026-11-24/review-model-override tc03(16 条断言)
+[OK] .ai/2026-11-24/review-model-override tc04(62 条断言)
+[OK] .ai/2026-11-24/review-model-override tc05(12 条断言)
+[OK] .ai/2026-11-24/review-model-override tc07(16 条断言)
+[OK] .ai/2026-12-05/review-cordee-pick tc08(12 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc01(57 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc02(5 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc03(56 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc04(84 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc05(26 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc06(29 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc07(128 条断言)
+[OK] .ai/2026-11-24/review-product-gate tc10(61 条断言)
+[OK] .ai/2026-11-24/snapshot-excludes-prompt-limit tc01(25 条断言)
+[OK] .ai/2026-11-24/snapshot-excludes-prompt-limit tc02(16 条断言)
+[OK] .ai/2026-11-24/snapshot-excludes-prompt-limit tc03(16 条断言)
+[OK] .ai/2026-11-24/snapshot-excludes-prompt-limit tc04(8 条断言)
+[OK] .ai/2026-11-24/snapshot-excludes-prompt-limit tc06(22 条断言)
+[OK] 清单内共 20 条用例
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T16:48:27+09:00
+bytes: 1281

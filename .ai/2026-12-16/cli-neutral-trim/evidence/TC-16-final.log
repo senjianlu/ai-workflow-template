@@ -1,0 +1,26 @@
+# rawf-evidence v1
+tc: TC-16
+label: final
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc16
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T16:52:50+09:00
+--- output ---
+[OK] 模板里有「测试结果」表(已补入一行)
+[OK] 按新模板写的记录过 evidence-check(exit 0)
+[OK] 结果改为 fail 后被拒(exit 1)
+[OK] 报 NOT-PASS
+[OK] 模板有「## 本轮改动」
+[OK] 模板有「## 修复对照」
+[OK] 模板有「## 测试结果」
+[OK] 模板有「## 与方案的偏差」
+[OK] 模板有「## 后续事项」
+[OK] 模板没有「plan 评审 minor 与建议交接」
+[OK] 模板没有「评审建议处置」
+[OK] 模板没有「停车场」
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T16:52:50+09:00
+bytes: 494

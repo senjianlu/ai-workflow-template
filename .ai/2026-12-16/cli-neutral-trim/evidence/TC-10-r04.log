@@ -1,0 +1,23 @@
+# rawf-evidence v1
+tc: TC-10
+label: r04
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc10
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T17:31:45+09:00
+--- output ---
+[OK] claude 桩不输出也不退出(exit 3)
+[OK] stderr 以「请重跑评审」结尾
+[OK] stderr 说明是无新事件被终止
+[OK] 记到了桩进程的 pid
+[OK] 桩进程已被清理
+[OK] 桩的会话里没有残留进程
+[OK] 没有评审文件
+[OK] 恢复后重跑(exit 0)
+[OK] 发布的是第 01 轮
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T17:31:49+09:00
+bytes: 314

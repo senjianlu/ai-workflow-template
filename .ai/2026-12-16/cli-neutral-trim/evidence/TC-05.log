@@ -1,0 +1,48 @@
+# rawf-evidence v1
+tc: TC-05
+label: 
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc05
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T16:45:34+09:00
+--- output ---
+[OK] (plan) claude 评审(exit 0)
+[OK] (plan) claude 桩被调用一次
+[OK] (plan) 第 1 个参数是 -p
+[OK] (plan) 第 2 个参数是指令(含任务目录)
+[OK] (plan) --output-format stream-json
+[OK] (plan) 带 --verbose
+[OK] (plan) 带 --safe-mode
+[OK] (plan) --tools 为 Read,Grep,Glob
+[OK] (plan) --permission-mode dontAsk
+[OK] (plan) 带 --no-session-persistence
+[OK] (plan) --json-schema 的值等于 schema 文件内容
+[OK] (plan) 没有带模型参数
+[OK] (plan) stdin 为空
+[OK] (plan) 工作目录是项目根
+[OK] (plan) 按 structured_output 发布评审文件
+true
+[OK] (plan) 原始输出文件就是 structured_output
+[OK] (impl) claude 评审(exit 0)
+[OK] (impl) claude 桩被调用一次
+[OK] (impl) 第 1 个参数是 -p
+[OK] (impl) 第 2 个参数是指令(含任务目录)
+[OK] (impl) --output-format stream-json
+[OK] (impl) 带 --verbose
+[OK] (impl) 带 --safe-mode
+[OK] (impl) --tools 为 Read,Grep,Glob
+[OK] (impl) --permission-mode dontAsk
+[OK] (impl) 带 --no-session-persistence
+[OK] (impl) --json-schema 的值等于 schema 文件内容
+[OK] (impl) 没有带模型参数
+[OK] (impl) stdin 为空
+[OK] (impl) 工作目录是项目根
+[OK] (impl) 按 structured_output 发布评审文件
+true
+[OK] (impl) 原始输出文件就是 structured_output
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T16:45:36+09:00
+bytes: 1285

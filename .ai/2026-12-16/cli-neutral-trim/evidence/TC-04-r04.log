@@ -1,0 +1,24 @@
+# rawf-evidence v1
+tc: TC-04
+label: r04
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc04
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T17:31:31+09:00
+--- output ---
+[OK] (只有 codex)developer=codex 的 plan 评审(exit 3)
+[OK] stderr 说明评审方 claude 不可用
+[OK] stderr 说明不换评审方、不自审
+[OK] codex 桩未被调用
+[OK] 没有评审文件
+[OK] 没有生成本轮 plan 快照
+[OK] (只有 claude)developer=claude 的实现评审(exit 3)
+[OK] (impl) stderr 说明评审方 codex 不可用
+[OK] (impl) claude 桩未被调用
+[OK] (impl) 没有评审文件
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T17:31:32+09:00
+bytes: 420

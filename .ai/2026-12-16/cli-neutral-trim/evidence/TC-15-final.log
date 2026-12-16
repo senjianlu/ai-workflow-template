@@ -1,0 +1,70 @@
+# rawf-evidence v1
+tc: TC-15
+label: final
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc15
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T16:52:49+09:00
+--- output ---
+[OK] CLAUDE.md 去掉空行后只有 @AGENTS.md
+[OK] AGENTS.md 指向 workflow.md
+[OK] AGENTS.md 写了默认评审方规则
+[OK] AGENTS.md 写了 codex 开发由 claude 评审
+[OK] AGENTS.md 写了不得以自查代替评审
+[OK] AGENTS.md 写了评审会话不走开发流程
+[OK] AGENTS.md 写了流程 skill 不入 skills-lock.json
+[OK] workflow.md 存在
+[OK] workflow.md 含「拿不准就走」
+[OK] workflow.md 含「选评审账号」
+[OK] workflow.md 含「请重跑评审」
+[OK] workflow.md 含「同一次评审合计只重跑一次」
+[OK] workflow.md 含「范围外的顺手项不做」
+[OK] workflow.md 含「以退出码 0 为通过」
+[OK] workflow.md 含「评审 pass 之后」
+[OK] workflow.md 含「只在这些情况找用户」
+[OK] workflow.md 含「改回 draft」
+[OK] workflow.md 含「65 分钟」
+[OK] workflow.md 含「实现评审运行时不改项目内任何文件」
+[OK] workflow.md 含「不覆盖已有轮次」
+[OK] workflow.md 含「用户指定的身份」
+[OK] workflow.md 含「原生账号」
+[OK] workflow.md 含「托管账号」
+[OK] workflow.md 含「排除名单」
+[OK] workflow.md 含「场景对照」
+[OK] workflow.md 含「__reviewer」
+[OK] workflow.md 含「developer」
+[OK] workflow.md 含「plan_reviewer」
+[OK] workflow.md 含「impl_reviewer」
+[OK] workflow.md 含「不打印」
+[OK] 场景对照表有 7 种情形
+[OK] 模板 plan.md 的 frontmatter 带 developer 字段
+[OK] TEMPLATE-VERSION 为 2.0.0
+[OK] CHANGELOG 有 2.0.0 条目
+[OK] 2.0.0 条目有不兼容提示
+[OK] 2.0.0 条目有升级指引
+[OK] 升级指引保留旧版锁目录的人工处理说明
+[OK] CHANGELOG 头部把 .agents/skills/rawf-* 归为可整体替换
+[OK] 决策 t0019 存在
+[OK] 决策索引或 README 之外,t0019 被受管文件引用
+[OK] 决策 t0020 存在
+[OK] 决策索引或 README 之外,t0020 被受管文件引用
+[OK] 决策 t0021 存在
+[OK] 决策索引或 README 之外,t0021 被受管文件引用
+[OK] t0001 顶部有指向新决策的标注
+[OK] t0002 顶部有指向新决策的标注
+[OK] t0005 顶部有指向新决策的标注
+[OK] t0006 顶部有指向新决策的标注
+[OK] t0008 顶部有指向新决策的标注
+[OK] t0009 顶部有指向新决策的标注
+[OK] t0011 顶部有指向新决策的标注
+[OK] t0012 顶部有指向新决策的标注
+[OK] t0015 顶部有指向新决策的标注
+[OK] t0016 顶部有指向新决策的标注
+[OK] t0017 顶部有指向新决策的标注
+[OK] t0018 顶部有指向新决策的标注
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T16:52:50+09:00
+bytes: 2508

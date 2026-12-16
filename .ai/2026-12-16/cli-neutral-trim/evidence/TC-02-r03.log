@@ -1,0 +1,27 @@
+# rawf-evidence v1
+tc: TC-02
+label: r03
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc02
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T17:14:41+09:00
+--- output ---
+[OK] (impl_reviewer: claude) __reviewer 打印 claude
+[OK] (developer=claude,impl_reviewer=claude) 实现评审(exit 0)
+[OK] 启动的是 claude 桩
+[OK] codex 桩未被调用
+[OK] 只点名 impl_reviewer 时,plan 评审仍按 developer(codex)
+[OK] (plan_reviewer: codex) __reviewer 打印 codex
+[OK] (developer=codex,plan_reviewer=codex) plan 评审(exit 0)
+[OK] 启动的是 codex 桩
+[OK] claude 桩未被调用
+[OK] (没有 developer,plan_reviewer: claude) __reviewer 打印 claude
+[OK] (没有 developer,plan_reviewer: claude) plan 评审(exit 0)
+[OK] (没有 developer) 启动的是 claude 桩
+[OK] (没有 developer) codex 桩未被调用
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T17:14:44+09:00
+bytes: 651

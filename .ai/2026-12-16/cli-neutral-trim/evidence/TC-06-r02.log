@@ -1,0 +1,43 @@
+# rawf-evidence v1
+tc: TC-06
+label: r02
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc06
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T16:58:29+09:00
+--- output ---
+[OK] (iserror) plan 评审(exit 3)
+[OK] (iserror) 没有评审文件
+[OK] (iserror) 按执行失败报错并指向事件流
+[OK] (iserror) 提示额度问题时换账号
+[OK] (nostruct) plan 评审(exit 3)
+[OK] (nostruct) 没有评审文件
+[OK] (nostruct) stderr 以「请重跑评审」结尾
+[OK] (noresult) plan 评审(exit 3)
+[OK] (noresult) 没有评审文件
+[OK] (noresult) stderr 以「请重跑评审」结尾
+[OK] (exit1) plan 评审(exit 3)
+[OK] (exit1) 没有评审文件
+[OK] (exit1) 按执行失败报错,带退出码
+[OK] (exit1) 指向本轮事件流文件
+[OK] (ok-then-error) plan 评审(exit 3)
+[OK] (ok-then-error) 没有评审文件
+[OK] (ok-then-error) 没有写出原始输出文件
+[OK] (ok-then-nostruct) plan 评审(exit 3)
+[OK] (ok-then-nostruct) 没有评审文件
+[OK] (ok-then-nostruct) 没有写出原始输出文件
+[OK] (ok-then-error) 按执行失败报错
+[OK] 七次失败,claude 桩各被调用一次
+[OK] 换回正常桩后重跑(exit 0)
+[OK] 发布的仍是第 01 轮
+[OK] 没有第 02 轮文件
+[OK] (impl,nostruct) 实现评审(exit 3)
+[OK] (impl) 没有评审文件
+[OK] (impl) 换回正常桩后重跑(exit 0)
+[OK] (impl) 发布的是第 01 轮
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T16:58:32+09:00
+bytes: 1194

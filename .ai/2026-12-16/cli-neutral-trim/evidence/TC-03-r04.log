@@ -1,0 +1,71 @@
+# rawf-evidence v1
+tc: TC-03
+label: r04
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc03
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T17:31:30+09:00
+--- output ---
+[OK] (developer:) plan 评审拒绝启动(exit 3)
+[OK] (developer:) stderr 指出该字段非法
+[OK] (developer:) 两个桩都未被调用
+[OK] (developer:) 没有评审文件
+[OK] (developer:) __reviewer 同样以 3 退出
+[OK] (developer: Claude) plan 评审拒绝启动(exit 3)
+[OK] (developer: Claude) stderr 指出该字段非法
+[OK] (developer: Claude) 两个桩都未被调用
+[OK] (developer: Claude) 没有评审文件
+[OK] (developer: Claude) __reviewer 同样以 3 退出
+[OK] (developer: my cli) plan 评审拒绝启动(exit 3)
+[OK] (developer: my cli) stderr 指出该字段非法
+[OK] (developer: my cli) 两个桩都未被调用
+[OK] (developer: my cli) 没有评审文件
+[OK] (developer: my cli) __reviewer 同样以 3 退出
+[OK] (developer: "claude") plan 评审拒绝启动(exit 3)
+[OK] (developer: "claude") stderr 指出该字段非法
+[OK] (developer: "claude") 两个桩都未被调用
+[OK] (developer: "claude") 没有评审文件
+[OK] (developer: "claude") __reviewer 同样以 3 退出
+[OK] (plan_reviewer: gemini) plan 评审拒绝启动(exit 3)
+[OK] (plan_reviewer: gemini) stderr 指出该字段非法
+[OK] (plan_reviewer: gemini) 两个桩都未被调用
+[OK] (plan_reviewer: gemini) 没有评审文件
+[OK] (plan_reviewer: gemini) __reviewer 同样以 3 退出
+[OK] (plan_reviewer:) plan 评审拒绝启动(exit 3)
+[OK] (plan_reviewer:) stderr 指出该字段非法
+[OK] (plan_reviewer:) 两个桩都未被调用
+[OK] (plan_reviewer:) 没有评审文件
+[OK] (plan_reviewer:) __reviewer 同样以 3 退出
+[OK] (developer:,plan_reviewer: codex) plan 评审拒绝启动(exit 3)
+[OK] (developer:,plan_reviewer: codex) stderr 指出 developer 非法
+[OK] (developer:,plan_reviewer: codex) 两个桩都未被调用
+[OK] (developer:,plan_reviewer: codex) 没有评审文件
+[OK] (developer:,plan_reviewer: codex) 没有生成本轮 plan 快照
+[OK] (developer:,plan_reviewer: codex) __reviewer 同样以 3 退出,不打印评审方
+[OK] (developer: Claude,plan_reviewer: codex) plan 评审拒绝启动(exit 3)
+[OK] (developer: Claude,plan_reviewer: codex) stderr 指出 developer 非法
+[OK] (developer: Claude,plan_reviewer: codex) 两个桩都未被调用
+[OK] (developer: Claude,plan_reviewer: codex) 没有评审文件
+[OK] (developer: Claude,plan_reviewer: codex) 没有生成本轮 plan 快照
+[OK] (developer: Claude,plan_reviewer: codex) __reviewer 同样以 3 退出,不打印评审方
+[OK] (developer: my cli,plan_reviewer: codex) plan 评审拒绝启动(exit 3)
+[OK] (developer: my cli,plan_reviewer: codex) stderr 指出 developer 非法
+[OK] (developer: my cli,plan_reviewer: codex) 两个桩都未被调用
+[OK] (developer: my cli,plan_reviewer: codex) 没有评审文件
+[OK] (developer: my cli,plan_reviewer: codex) 没有生成本轮 plan 快照
+[OK] (developer: my cli,plan_reviewer: codex) __reviewer 同样以 3 退出,不打印评审方
+[OK] (developer 留空,impl_reviewer: claude) 实现评审拒绝启动(exit 3)
+[OK] (impl,developer 留空) stderr 指出 developer 非法
+[OK] (impl,developer 留空) 两个桩都未被调用
+[OK] (impl,developer 留空) 没有评审文件
+[OK] (impl,developer 留空) __reviewer 同样以 3 退出
+[OK] (impl_reviewer: gemini) 实现评审拒绝启动(exit 3)
+[OK] (impl) 两个桩都未被调用
+[OK] (impl) 没有评审文件
+[OK] (impl) 没有生成本轮清单
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T17:31:31+09:00
+bytes: 3359

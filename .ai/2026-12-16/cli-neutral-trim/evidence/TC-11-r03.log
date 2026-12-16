@@ -1,0 +1,39 @@
+# rawf-evidence v1
+tc: TC-11
+label: r03
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc11
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T17:15:02+09:00
+--- output ---
+[OK] 实现评审(exit 0)
+[OK] 生成了 .review-raw-01.head.diff
+[OK] 内容等于清单口径内 git diff HEAD 的输出
+[OK] diff 里有已跟踪文件的改动
+[OK] 未跟踪的新文件不在 diff 里
+[OK] 未跟踪的新文件在清单里
+[OK] 指令里给出了该文件的路径
+[OK] 该文件不进 git status(命中忽略规则)
+[OK] 评审文件第 1 行是标题
+[OK] 评审文件第 3 行记录评审方与模型
+[OK] __minors 不受文件头影响
+[OK] (claude,点名模型) 实现评审(exit 0)
+[OK] (claude) 评审文件头记录点名的模型
+[OK] (claude) 同样生成 HEAD diff 文件
+[OK] (plan) 评审(exit 0)
+[OK] (plan) 评审文件第 1 行是标题
+[OK] (plan) 评审文件第 3 行记录评审方与模型
+[OK] (路径被占用) 实现评审(exit 3)
+[OK] (路径被占用) stderr 说明 HEAD diff 写不出
+[OK] (路径被占用) 评审方未被调用
+[OK] (路径被占用) 没有评审文件
+[OK] (恢复后) 重跑实现评审(exit 0)
+[OK] (恢复后) 发布的仍是第 01 轮
+[OK] (恢复后) 没有第 02 轮文件
+[OK] (恢复后) 生成了 HEAD diff 文件
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T17:15:05+09:00
+bytes: 1097

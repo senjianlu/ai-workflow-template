@@ -1,0 +1,47 @@
+# TC-12 的回归基线:改动前(HEAD 8837114,模板 1.8.1)四套既有套件的运行结果
+# 运行时间 2026-12-16;命令:bash <套件>/assets/tests/run.sh <用例>
+# 第一段是 TC-12 要重跑的清单(改动后必须仍全部通过);第二段是不计入的用例及理由。
+
+## 计入回归(基线通过、只用桩、只断言本方案不改变的脚本行为)
+
+.ai/2026-11-24/review-model-override tc01
+.ai/2026-11-24/review-model-override tc02
+.ai/2026-11-24/review-model-override tc03
+.ai/2026-11-24/review-model-override tc04
+.ai/2026-11-24/review-model-override tc05
+.ai/2026-11-24/review-model-override tc07
+.ai/2026-12-05/review-cordee-pick tc08
+.ai/2026-11-24/review-product-gate tc01
+.ai/2026-11-24/review-product-gate tc02
+.ai/2026-11-24/review-product-gate tc03
+.ai/2026-11-24/review-product-gate tc04
+.ai/2026-11-24/review-product-gate tc05
+.ai/2026-11-24/review-product-gate tc06
+.ai/2026-11-24/review-product-gate tc07
+.ai/2026-11-24/review-product-gate tc10
+.ai/2026-11-24/snapshot-excludes-prompt-limit tc01
+.ai/2026-11-24/snapshot-excludes-prompt-limit tc02
+.ai/2026-11-24/snapshot-excludes-prompt-limit tc03
+.ai/2026-11-24/snapshot-excludes-prompt-limit tc04
+.ai/2026-11-24/snapshot-excludes-prompt-limit tc06
+
+## 不计入
+
+# 基线即失败(断言本仓库文档、skill 或版本号在各自任务当时的文字,后续版本已改写)
+.ai/2026-11-24/review-model-override tc08            基线 exit 1:文档与版本断言
+.ai/2026-12-05/review-cordee-pick tc06               基线 exit 1:比对已不存在的 /usr/share/cordee/skills/cordee-codex/SKILL.md
+.ai/2026-12-05/review-cordee-pick tc07               基线 exit 1:调用已不存在的 `cordee codex pick`
+.ai/2026-12-05/review-cordee-pick tc09               基线 exit 1:断言 TEMPLATE-VERSION 为 1.8.0 等
+.ai/2026-11-24/review-product-gate tc09              基线 exit 1:文档与 skill 文字断言
+.ai/2026-11-24/snapshot-excludes-prompt-limit tc05   基线 exit 1:文档与版本断言
+
+# 基线通过但不计入
+.ai/2026-11-24/review-model-override tc06            调用真实 codex(消耗额度);真实 CLI 由本任务 TC-17 ~ TC-20 覆盖
+.ai/2026-11-24/review-product-gate tc08              调用真实 codex 做两轮评审(消耗额度),理由同上
+.ai/2026-12-05/review-cordee-pick tc01 ~ tc04        断言 stderr 的回显行带账号目录本身;本方案有意改为只回显"使用了调用方指定的
+                                                     登录目录"、不打印目录(cordee 0.7.1 的说明要求不把登录目录写进日志)。环境
+                                                     原样传给评审方、不设时不回显等其余断言由本任务 TC-09 重新覆盖
+.ai/2026-12-05/review-cordee-pick tc05               断言 CODEX_HOME 回显语句写在 review.sh 与 plan-review.sh 两个文件内;本方案把
+                                                     它移入公共库 reviewer-lib.sh。它的其余断言(脚本不含 cordee、不含
+                                                     CODEX_API_KEY / CODEX_ACCESS_TOKEN、不给 CODEX_HOME 赋值或取消设置)由本任务
+                                                     的用例对两个脚本与公共库重新断言

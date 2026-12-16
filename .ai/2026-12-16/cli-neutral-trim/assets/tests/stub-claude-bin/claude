@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# claude 桩:输出 stream-json 形态的事件流。STUB_MODE:ok(默认,result 事件带
+# structured_output = $STUB_OUT 的内容)、iserror(result.is_error 为 true)、nostruct
+# (result 没有 structured_output)、noresult(没有 result 事件)、exit1(非零退出)、
+# hang(不输出也不退出)、ok-then-error / ok-then-nostruct(先输出一个成功的 result,
+# 再输出一个 is_error 为 true / 没有 structured_output 的 result:最后一个才算数)、
+# noiserror(result 带 structured_output 但没有 is_error 字段)、iserror-str(is_error 是
+# 字符串 "false" 而不是布尔值)。
+. "$(dirname "$0")/../stub-common.sh" claude "$@"
+init='{"type":"system","subtype":"init","tools":["Glob","Grep","Read","StructuredOutput"]}'
+case "${STUB_MODE:-ok}" in
+  hang)     sleep 600; exit 0 ;;
+  exit1)    echo "$init"; echo 'stub: not logged in' >&2; exit 1 ;;
+  noresult) echo "$init"; exit 0 ;;
+  iserror)  echo "$init"
+            echo '{"type":"result","subtype":"error_during_execution","is_error":true,"result":"stub: usage limit reached"}'
+            exit 0 ;;
+  nostruct) echo "$init"
+            echo '{"type":"result","subtype":"success","is_error":false,"result":"plain text, no structured output"}'
+            exit 0 ;;
+  noiserror|iserror-str)
+            echo "$init"
+            if [ "$STUB_MODE" = noiserror ]; then
+              jq -c --slurpfile o "${STUB_OUT:?STUB_OUT 未设置}" -n \
+                '{type: "result", subtype: "success", result: "done", structured_output: $o[0]}'
+            else
+              jq -c --slurpfile o "${STUB_OUT:?STUB_OUT 未设置}" -n \
+                '{type: "result", subtype: "success", is_error: "false", result: "done", structured_output: $o[0]}'
+            fi
+            exit 0 ;;
+  ok-then-error|ok-then-nostruct)
+            echo "$init"
+            jq -c --slurpfile o "${STUB_OUT:?STUB_OUT 未设置}" -n \
+              '{type: "result", subtype: "success", is_error: false, result: "done", structured_output: $o[0]}'
+            if [ "$STUB_MODE" = ok-then-error ]; then
+              echo '{"type":"result","subtype":"error_during_execution","is_error":true,"result":"stub: usage limit reached"}'
+            else
+              echo '{"type":"result","subtype":"success","is_error":false,"result":"plain text, no structured output"}'
+            fi
+            exit 0 ;;
+esac
+echo "$init"
+echo '{"type":"system","subtype":"thinking_tokens"}'
+jq -c --slurpfile o "${STUB_OUT:?STUB_OUT 未设置}" -n \
+  '{type: "result", subtype: "success", is_error: false, result: "done", structured_output: $o[0]}'

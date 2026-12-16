@@ -1,5 +1,10 @@
 # t0009:评审 codex 加事件流看门狗与 flock 锁,评审异步化(后台启动、完成通知唤回)
 
+> **已被 t0020 部分取代**(2026-12-16,见
+> [t0020](t0020-drop-hooks-trim-rules.md)):"后台启动、完成通知唤回"不再是唯一做法(没有
+> 可靠后台通知的 CLI 前台运行),Stop hook 与旧版锁目录检测已取消;看门狗与 flock 锁不变,
+> 并同样作用于 Claude 评审方([t0019](t0019-cli-neutral-workflow.md))。
+
 - 日期:2026-10-04
 - 背景:Codex 评审反复"卡死":① codex 在 stdin 非终端时必读 stdin 到 EOF
   (`codex exec --help` 明示),而 Claude Code 后台 Bash 给的 stdin 形态不

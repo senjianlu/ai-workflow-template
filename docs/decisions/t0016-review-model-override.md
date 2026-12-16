@@ -1,5 +1,9 @@
 # t0016:评审模型缺省用 Codex 默认配置,用户点名时经 plan.md frontmatter 指定
 
+> **补充**(2026-12-16,见 [t0019](t0019-cli-neutral-workflow.md)):四个字段按评审方
+> 翻译成参数——Codex 是 `-m` 与 `-c model_reasoning_effort`,Claude 是 `--model` 与
+> `--effort`;缺省用评审方 CLI 自身的默认配置。
+
 - 日期:2026-11-24
 - 背景:两个评审脚本启动 Codex 时不传模型参数,用的是 `~/.codex/config.toml` 的
   默认模型。1.5.0 的 plan 评审中用户点名换一个模型,当时只能在任务之外放一个临时

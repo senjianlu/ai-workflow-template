@@ -33,7 +33,7 @@ docs/architecture/README.md。 -->
 | `apps/<name>/` | 可部署单元(web、api、agent……) |
 | `packages/<name>/` | 跨应用共享库;没有则不建 |
 | `tests/` | 仅跨应用共享 fixtures;测试本体随各应用 |
-| `docs/`、`.ai/` | 持久真相 / 过程痕迹(分工见 docs/README.md;`.ai/` 每个任务目录含 `evidence/` 证据与 `assets/` 资源子目录) |
+| `docs/`、`.ai/` | 持久真相 / 过程痕迹(分工见 docs/README.md;`.ai/` 任务目录下的 `evidence/` 证据与 `assets/` 资源子目录用到时再建) |
 | `deploy/` | Dockerfile 之外的编排(compose、反代配置) |
 | `scripts/` | 仓库级辅助脚本 |
 | `.github/workflows/`、`.agents/skills/` | CI / 项目内建 skill |
@@ -49,18 +49,31 @@ docs/architecture/README.md。 -->
   (打包最佳实践)
 - 新顶级目录先记 docs/decisions/ 再开
 
-## 通用硬规则(对任何 AI 工具生效)
+## rawf 工作流(对任何 AI 工具生效)
 
-- 永不主动 git commit / git push,必须用户明确确认
-- `.ai/` 下是开发过程产物(方案/实现记录/评审记录),历史轮次文件只增不改
-- `docs/` 下是持久设计真相(架构/决策),任务改变二者时须在收尾前回写,
-  与代码同一提交(分工详见 docs/README.md)
-- 开发必须走 rawf 工作流(由 Claude Code 驱动,细则见 CLAUDE.md),
-  不得绕过其闸门与产物约定;预计触及文件 > 10 的改动,须在方案确认闸之前
-  先经 plan 阶段 Codex 评审(plan-review,默认最多 3 轮,用户明确指定
-  轮数时以其为准);≤ 10 不强制。
-  细则见 CLAUDE.md
-- 代码评审的角色约束、标准与严重度定义见 .ai-workflow/review-standards.md
+本仓库的开发走 rawf 工作流,与用哪个 AI 编码工具(CLI)无关。流程正文在
+`.ai-workflow/workflow.md`,开工前先读;四个阶段的 skill 在 `.agents/skills/rawf-*`。
+以下是不可违反的硬规则:
+
+- **非琐碎改动一律走 rawf**:方案 → plan 评审 → 用户确认方案 → 实现 → 实现评审 →
+  收尾。仅修正文字、拼写且不改变行为、规则或验收要求的,先向用户声明后可跳过;
+  用户明确要求跳过的除外。
+- **用户确认方案之前,不改实现范围内的任何文件。**
+- **评审只能经 `.ai-workflow/scripts/plan-review.sh` 与 `review.sh` 发起**:
+  不得以自查代替,不得绕过脚本另行评审;每个任务都跑 plan 评审。
+- **默认评审方**:开发方与评审方不是同一个 CLI——开发方是 codex 时由 claude 评审,
+  其它情况(含 claude)由 codex 评审;用户点名时以用户为准。开发方在 plan.md 的
+  `developer` 字段如实填写自己所在的 CLI,评审方由脚本据此决定。
+- **不虚构、不推测测试结果**;能用命令判定的用例经 `.ai-workflow/scripts/evidence.sh`
+  留证。
+- **最后一轮实现没有通过评审,不得汇报完成。**
+- `.ai/` 下是开发过程产物(方案、实现记录、评审记录),历史轮次文件只增不改;
+  `docs/` 下是持久设计真相(架构、决策),任务改变二者时在收尾前回写,与代码同一
+  提交(分工见 docs/README.md)。
+- **永不主动 git commit / git push**:commit 须用户明确确认,push 另需明确授权。
+- 与用户沟通用简体中文;代码、标识符、注释与既有产物的语言不受此限。
+- **被评审脚本拉起的评审会话不走上述开发流程**:只按
+  `.ai-workflow/review-standards.md` 评审,不改任何文件。
 
 ## Git 提交规范
 
@@ -92,5 +105,8 @@ Agent skills 分两类管理:
   按内容哈希锁定(skills.sh CLI 安装/更新),对进入本仓库的任何 AI
   工具生效。栈规范 skill(`stack-*`)属于这一类,从模板仓的 `skills/`
   安装,做法见模板 README「栈规范 skills」。当前:(无)
+  **例外**:`.agents/skills/rawf-*` 是 rawf 工作流自己的四个流程 skill,由模板管理、
+  随模板升级整体替换,不入 `skills-lock.json`;
+  `.claude/skills/rawf-*` 是指向它们的符号链接(Claude Code 只发现 `.claude/skills/`)。
 - **每机自装**:装在本机全局(如 `~/.claude/skills/`),不入库;新
   机器先按清单安装再开工。当前:(无)

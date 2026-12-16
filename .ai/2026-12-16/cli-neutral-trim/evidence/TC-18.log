@@ -1,0 +1,43 @@
+# rawf-evidence v1
+tc: TC-18
+label: 
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc18
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T16:48:39+09:00
+--- output ---
+    | 评审模型按 plan.md frontmatter 的指定:impl_review_model=haiku
+    | review-round-01-pass.md
+[OK] 退出码是 0 或 1(已发布结论)
+[OK] 发布了第 01 轮评审文件(指纹与清单一致性核对通过才会发布)
+    评审文件:review-round-01-pass.md
+    | # 评审:第 01 轮
+    | 
+    | > 评审方:claude;模型:haiku;强度:默认
+    | 
+    | ## 问题清单
+    | 无
+    | 
+    | ## 测试缺口(不计入 pass/fail)
+    | 无
+    | 
+    | ## 建议(不计入 pass/fail)
+    | - A-01 实现记录 implementation-round-01.md 缺少「与方案的偏差」表;若 src/extra.py 属于有意改动则应在其中声明(见范围核对)。
+    | 
+    | ## 范围核对
+    | - src/extra.py:1 — 新增未跟踪文件(内容为 NOTE = "new"),在清单内被纳入评审。plan「本任务交付」只要求 src/app.py 的 f 返回 2,plan 未提及该文件,实现记录也未在「与方案的偏差」中声明。需用户裁决:该文件是否为有意保留的改动,还是应从工作区移除。
+    | 
+    | ## 总评
+    | src/app.py 的改动与 plan 承诺一致:f() 的返回值由 1 改为 2,未发现产品缺陷。逐维度检查:达成需求(满足);契约与正确性(函数签名与调用未变,无契约变化);失败路径与并发(不涉及);与既有约定(无冲突)。唯一需要用户裁决的是清单中多出的未跟踪文件 src/extra.py,它超出 plan 的交付范围且未在实现记录中声明,不构成产品缺陷,故只列入范围核对。
+    | 
+    | VERDICT: pass
+[OK] 文件头评审方为 claude
+[OK] 末行是 VERDICT
+[OK] init 事件里的工具集只有 Glob、Grep、Read、StructuredOutput
+[OK] 产品文件未被改动
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T16:49:04+09:00
+bytes: 1702

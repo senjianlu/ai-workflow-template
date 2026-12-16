@@ -1,0 +1,51 @@
+# rawf-evidence v1
+tc: TC-23
+label: r04
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc23
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T17:35:11+09:00
+--- output ---
+[OK] ① plan-review.sh __reviewer 读的是 B(打印 claude)
+[OK] ① plan-review.sh 评审(exit 0)
+[OK] ① plan 评审文件发布在 B
+[OK] ① plan 评审方的工作目录是 B 的物理路径
+[OK] ① plan 评审:A 没有任何变化
+[OK] ① review.sh __reviewer 读的是 B(打印 claude)
+[OK] ① evidence.sh 留证(exit 0)
+[OK] ① 证据文件落在 B
+[OK] ① evidence-check.sh 核验的是 B(exit 0)
+[OK] ① evidence-check 的报告列出 B 的用例
+[OK] ① review.sh 评审(启动前的证据核验同样读到 B)(exit 0)
+[OK] ① 实现评审文件发布在 B
+[OK] ① 实现评审方的工作目录是 B 的物理路径
+[OK] ① 其余入口:A 没有任何变化
+[OK] ② 覆盖变量末尾带斜杠的 review.sh(exit 0)
+[OK] ② 仓库内绝对路径的文档问题被降级,结论 pass
+[OK] ② codex 收到的 -C 是不带末尾斜杠的项目根
+[OK] ③ 覆盖变量是符号链接的 review.sh(exit 0)
+[OK] ③ 物理路径的文档问题被降级,结论 pass
+[OK] ③ 评审方的工作目录是物理路径
+[OK] ③ (链接/..) __reviewer 读的是 B(打印 claude)
+[OK] ③ (链接/..) review.sh 与 __reviewer 进的是同一个项目(exit 0)
+[OK] ③ (链接/..) 实现评审文件发布在 B
+[OK] ③ (链接/..) 评审方的工作目录是 B 的物理路径
+[OK] ④ 覆盖变量指向不存在的目录,plan-review.sh(exit 3)
+[OK] ④ plan-review.sh 说明无法进入项目目录
+[OK] ④ 当前目录所在的夹具没有任何变化
+[OK] ④ 不在 git 仓库里、不设覆盖变量,plan-review.sh(exit 3)
+[OK] ④ plan-review.sh 说明无法定位项目根
+[OK] ④ 不在 git 仓库里、不设覆盖变量,review.sh(exit 3)
+[OK] ④ review.sh 说明无法定位项目根
+[OK] ④ 评审方未被调用
+[OK] ④ 该目录里没有产生任何文件
+[OK] ④ 不存在的目录没有被创建
+[OK] ⑤ 不设覆盖变量的 review.sh(exit 0)
+[OK] ⑤ 文档问题被降级,结论 pass
+[OK] ⑤ codex 收到的 -C 与夹具路径逐字相同
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T17:35:15+09:00
+bytes: 1985

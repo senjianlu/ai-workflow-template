@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# codex 桩。STUB_MODE:ok(默认,把 $STUB_OUT 写到 --output-last-message 指的文件)、
+# exit1(非零退出)、noout(退出 0 但不写输出)、hang(不输出也不退出)。
+. "$(dirname "$0")/../stub-common.sh" codex "$@"
+out=
+while [ $# -gt 0 ]; do
+  case "$1" in --output-last-message) out=$2; shift 2 ;; *) shift ;; esac
+done
+case "${STUB_MODE:-ok}" in
+  exit1) echo '{"type":"error","message":"stub: refused"}'; exit 1 ;;
+  hang)  sleep 600; exit 0 ;;
+  noout) echo '{"type":"turn.completed"}'; exit 0 ;;
+esac
+echo '{"type":"thread.started"}'
+[ -n "$out" ] && cp "${STUB_OUT:?STUB_OUT 未设置}" "$out"
+echo '{"type":"turn.completed"}'

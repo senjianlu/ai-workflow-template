@@ -1,0 +1,46 @@
+# rawf-evidence v1
+tc: TC-01
+label: 
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc01
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T16:45:30+09:00
+--- output ---
+[OK] (developer=claude) __reviewer 打印 codex
+[OK] (developer=claude) __reviewer 不产生任何文件
+[OK] (developer=claude) plan 评审(exit 0)
+[OK] (developer=claude) 启动的是 codex 桩
+[OK] (developer=claude) claude 桩未被调用
+[OK] (developer=claude) 发布了第 01 轮评审文件
+[OK] (developer=claude) stderr 没有缺字段提示
+[OK] (developer=grok) __reviewer 打印 codex
+[OK] (developer=grok) __reviewer 不产生任何文件
+[OK] (developer=grok) plan 评审(exit 0)
+[OK] (developer=grok) 启动的是 codex 桩
+[OK] (developer=grok) claude 桩未被调用
+[OK] (developer=grok) 发布了第 01 轮评审文件
+[OK] (developer=grok) stderr 没有缺字段提示
+[OK] (developer=codex) __reviewer 打印 claude
+[OK] (developer=codex) __reviewer 不产生任何文件
+[OK] (developer=codex) plan 评审(exit 0)
+[OK] (developer=codex) 启动的是 claude 桩
+[OK] (developer=codex) codex 桩未被调用
+[OK] (developer=codex) 发布了第 01 轮评审文件
+[OK] (developer=codex) stderr 没有缺字段提示
+[OK] (developer=未写) __reviewer 打印 codex
+[OK] (developer=未写) __reviewer 不产生任何文件
+[OK] (developer=未写) plan 评审(exit 0)
+[OK] (developer=未写) 启动的是 codex 桩
+[OK] (developer=未写) claude 桩未被调用
+[OK] (developer=未写) 发布了第 01 轮评审文件
+[OK] (未写 developer) stderr 有提示
+[OK] (impl,developer=codex) __reviewer 打印 claude
+[OK] (impl,developer=codex) 实现评审(exit 0)
+[OK] (impl,developer=codex) 启动的是 claude 桩
+[OK] (impl,developer=codex) codex 桩未被调用
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T16:45:32+09:00
+bytes: 1585

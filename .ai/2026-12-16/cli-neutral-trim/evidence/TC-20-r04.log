@@ -1,0 +1,23 @@
+# rawf-evidence v1
+tc: TC-20
+label: r04
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc20
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T17:34:56+09:00
+--- output ---
+[OK] claude -p(exit 0)
+    init 事件的 skills:adspower-browser,agents-sdk,cloudflare,cloudflare-email-service,cloudflare-one,cloudflare-one-migrations,durable-objects,sandbox-sdk,turnstile-spin,web-perf,workers-best-practices,wrangler,rawf-implement,rawf-plan,rawf-report,rawf-review,deep-research,cowork-plugin-management:cowork-plugin-customizer,cowork-plugin-management:create-cowork-plugin,design,design-sync,dataviz,update-config,verify,debug,code-review,simplify,batch,fewer-permission-prompts,doctor,claude-approvals,loop,schedule,eval-builder,claude-api,workflow-authoring,run,run-skill-generator,plugin-authoring,anthropic-skills:android-widget-builder,anthropic-skills:built-in-browser,anthropic-skills:chrome-browser,anthropic-skills:computer-use,anthropic-skills:deep-research,anthropic-skills:docs,anthropic-skills:docx,anthropic-skills:google-workspace,anthropic-skills:import-memory,anthropic-skills:iphone-widget-builder,anthropic-skills:morning,anthropic-skills:pdf,anthropic-skills:pptx,anthropic-skills:skill-creator,anthropic-skills:xlsx
+[OK] init 事件列出 skill rawf-plan
+[OK] init 事件列出 skill rawf-implement
+[OK] init 事件列出 skill rawf-review
+[OK] init 事件列出 skill rawf-report
+    回答:codex
+[OK] 回答里的默认评审方是 codex
+[OK] 回答里没有把 claude 当作评审方
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T17:35:03+09:00
+bytes: 1337

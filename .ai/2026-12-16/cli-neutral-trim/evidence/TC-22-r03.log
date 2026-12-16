@@ -1,0 +1,97 @@
+# rawf-evidence v1
+tc: TC-22
+label: r03
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc22
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T17:19:03+09:00
+--- output ---
+[OK] (rawf) plan-review.sh __reviewer 读的是 B(打印 claude)
+[OK] (rawf) plan-review.sh 评审(exit 0)
+[OK] (rawf) plan 评审文件发布在 B 的任务目录
+[OK] (rawf) plan 评审方是 claude,工作目录是 B 的项目根
+[OK] (rawf) plan 评审:另一个夹具没有任何变化
+[OK] (rawf) review.sh __reviewer 读的是 B(打印 claude)
+[OK] (rawf) evidence.sh 留证(exit 0)
+[OK] (rawf) 证据文件落在 B 的任务目录
+[OK] (rawf) evidence-check.sh 核验的是 B(有通过核验的记录)(exit 0)
+[OK] (rawf) evidence-check 的报告列出 B 的用例
+[OK] (rawf) review.sh 评审(exit 0)
+[OK] (rawf) 实现评审文件发布在 B 的任务目录
+[OK] (rawf) 实现评审方是 claude,工作目录是 B 的项目根
+[OK] (rawf) 其余入口:另一个夹具没有任何变化
+[OK] (both) plan-review.sh __reviewer 读的是 B(打印 claude)
+[OK] (both) plan-review.sh 评审(exit 0)
+[OK] (both) plan 评审文件发布在 B 的任务目录
+[OK] (both) plan 评审方是 claude,工作目录是 B 的项目根
+[OK] (both) plan 评审:另一个夹具没有任何变化
+[OK] (both) review.sh __reviewer 读的是 B(打印 claude)
+[OK] (both) evidence.sh 留证(exit 0)
+[OK] (both) 证据文件落在 B 的任务目录
+[OK] (both) evidence-check.sh 核验的是 B(有通过核验的记录)(exit 0)
+[OK] (both) evidence-check 的报告列出 B 的用例
+[OK] (both) review.sh 评审(exit 0)
+[OK] (both) 实现评审文件发布在 B 的任务目录
+[OK] (both) 实现评审方是 claude,工作目录是 B 的项目根
+[OK] (both) 其余入口:另一个夹具没有任何变化
+[OK] (claude) plan-review.sh __reviewer 读的是 B(打印 claude)
+[OK] (claude) plan-review.sh 评审(exit 0)
+[OK] (claude) plan 评审文件发布在 B 的任务目录
+[OK] (claude) plan 评审方是 claude,工作目录是 B 的项目根
+[OK] (claude) plan 评审:另一个夹具没有任何变化
+[OK] (claude) review.sh __reviewer 读的是 B(打印 claude)
+[OK] (claude) evidence.sh 留证(exit 0)
+[OK] (claude) 证据文件落在 B 的任务目录
+[OK] (claude) evidence-check.sh 核验的是 B(有通过核验的记录)(exit 0)
+[OK] (claude) evidence-check 的报告列出 B 的用例
+[OK] (claude) review.sh 评审(exit 0)
+[OK] (claude) 实现评审文件发布在 B 的任务目录
+[OK] (claude) 实现评审方是 claude,工作目录是 B 的项目根
+[OK] (claude) 其余入口:另一个夹具没有任何变化
+[OK] (empty) plan-review.sh __reviewer 读的是 B(打印 claude)
+[OK] (empty) plan-review.sh 评审(exit 0)
+[OK] (empty) plan 评审文件发布在 B 的任务目录
+[OK] (empty) plan 评审方是 claude,工作目录是 B 的项目根
+[OK] (empty) plan 评审:另一个夹具没有任何变化
+[OK] (empty) review.sh __reviewer 读的是 B(打印 claude)
+[OK] (empty) evidence.sh 留证(exit 0)
+[OK] (empty) 证据文件落在 B 的任务目录
+[OK] (empty) evidence-check.sh 核验的是 B(有通过核验的记录)(exit 0)
+[OK] (empty) evidence-check 的报告列出 B 的用例
+[OK] (empty) review.sh 评审(exit 0)
+[OK] (empty) 实现评审文件发布在 B 的任务目录
+[OK] (empty) 实现评审方是 claude,工作目录是 B 的项目根
+[OK] (empty) 其余入口:另一个夹具没有任何变化
+[OK] (none) plan-review.sh __reviewer 读的是 A(打印 codex)
+[OK] (none) plan-review.sh 评审(exit 0)
+[OK] (none) plan 评审文件发布在 A 的任务目录
+[OK] (none) plan 评审方是 codex,工作目录是 A 的项目根
+[OK] (none) plan 评审:另一个夹具没有任何变化
+[OK] (none) review.sh __reviewer 读的是 A(打印 codex)
+[OK] (none) evidence.sh 留证(exit 0)
+[OK] (none) 证据文件落在 A 的任务目录
+[OK] (none) evidence-check.sh 核验的是 A(没有实现记录)(exit 3)
+[OK] (none) evidence-check 报告 A 尚无实现记录
+[OK] (none) review.sh 作用于 A(没有实现记录,拒绝启动)(exit 3)
+[OK] (none) review.sh 报告 A 尚无实现记录
+[OK] (none) 评审方未被调用
+[OK] (none) 其余入口:另一个夹具没有任何变化
+[OK] (不存在的目录) review.sh(exit 3)
+[OK] (不存在的目录) review.sh 说明无法进入项目目录
+[OK] (不存在的目录) evidence.sh(exit 3)
+[OK] (不存在的目录) evidence.sh 说明无法定位项目根并点名新变量
+[OK] (不存在的目录) 评审方未被调用
+[OK] (不存在的目录) 当前目录所在的夹具没有任何变化
+[OK] (不存在的目录) 该目录没有被创建
+[OK] evidence.sh:旧名只作为回退出现
+[OK] evidence-check.sh:旧名只作为回退出现
+[OK] plan-review.sh:旧名只作为回退出现
+[OK] review.sh:旧名只作为回退出现
+[OK] reviewer-lib.sh:旧名只作为回退出现
+[OK] 五个脚本共 6 处取项目根,都是这一种写法
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T17:19:10+09:00
+bytes: 4717

@@ -7,7 +7,7 @@
 
 受管路径归类(每个版本条目的升级指引按此标注文件所属类别):
 
-- 可整体替换:.ai-workflow/、.claude/hooks/、.claude/skills/rawf-*、.claude/skills/cordee-codex、.claude/settings.json、.githooks/、.gitmessage、docs/decisions/t*.md
+- 可整体替换:.ai-workflow/、.agents/skills/rawf-*、.claude/skills/rawf-*(指向前者的四个符号链接)、.githooks/、.gitmessage、docs/decisions/t*.md
 - 需人工合并:AGENTS.md、CLAUDE.md、README.md、docs/decisions/README.md
 - 项目自有,创建后即脱钩:CHANGELOG.md、logo.svg、.ai/ 下的任务目录、docs/decisions/ 纯数字系列(NNNN-*.md)、.agents/skills/、skills-lock.json
 - 不属受管路径:顶层 skills/(栈规范的源目录,各 skill 独立版本,由项目用 skills CLI 按名安装,见 README「栈规范 skills」)
@@ -16,11 +16,153 @@
 docs/decisions/README.md 里 consumer 维护着自己的决策索引。
 项目自有类随 Use this template 带入,新建项目按 README「开新项目」第 3 步
 重置或清理,此后模板升级不触碰;其中 .agents/skills/ 与 skills-lock.json 是项目
-内建 skill 目录及其内容哈希锁,模板从未分发其中内容,由项目用 skills CLI 自己
-管理(1.7.0 起归入此类,此前列在"需人工合并")。settings.local.json 属本机个人
-授权,不受管。)
+内建 skill 目录及其内容哈希锁,由项目用 skills CLI 自己管理(1.7.0 起归入此类,
+此前列在"需人工合并");唯一的例外是其中的 `rawf-*`——2.0.0 起模板的四个流程 skill
+放在 `.agents/skills/rawf-*`,归"可整体替换",不入 skills-lock.json。2.0.0 起模板
+不再分发 .claude/hooks/、.claude/settings.json 与 .claude/skills/cordee-codex(1.x 的
+条目里它们列在"可整体替换");.claude/ 下的 settings.json 与 settings.local.json 现在
+都是项目或本机自己的,不受管。)
 
 每个版本条目必须含「升级指引」小节,逐文件标注归类与迁移动作。
+
+## [2.0.0] - 2026-12-16
+
+**不兼容提示**:本版是闸门协议的不兼容变更,升级前先读完下面的升级指引。
+
+- 工作流不再绑定 Claude Code:规则入口从 `CLAUDE.md` 移到 `AGENTS.md` 与新文件
+  `.ai-workflow/workflow.md`,四个流程 skill 从 `.claude/skills/rawf-*` 移到
+  `.agents/skills/rawf-*`(原位置改为符号链接)。
+- 两个 hook(方案确认前拦写入、未评审拦结束回合)与模板的 `.claude/settings.json`
+  取消,不再有机器闸拦这两件事,改由规则约束。
+- plan.md 新增必填字段 `developer`;评审方由脚本按它决定,不再固定是 Codex。在途
+  任务的 plan.md 没有这个字段时按 Codex 评审并提示补写;字段写了但留空或不合法时
+  评审脚本拒绝启动。
+- 每个 rawf 任务都跑 plan 评审(原先只有预计触及文件多的任务才跑)。
+- 入库的 cordee skill 副本删除;cordee 的用法改为只查询与刷新。
+
+### Added
+
+- **任何 AI 编码 CLI 都可以做开发**(docs/decisions/t0019)。AGENTS.md「rawf 工作流」
+  列硬规则,`.ai-workflow/workflow.md` 是流程正文(何时走 rawf、plan.md 字段、发起
+  评审、评审方、选评审账号、结果与异常、评审意见、偏差、留证、何时找用户、各 CLI
+  提示)。
+- **评审方按开发方互换**。脚本读 plan.md:本阶段写了 `plan_reviewer` /
+  `impl_reviewer`(用户点名)就用它;否则按 `developer`——`codex` 由 `claude` 评审,
+  其它任何值由 `codex` 评审。评审方只支持 `codex` 与 `claude`;评审方 CLI 不在本机
+  时脚本以 3 退出,不换评审方、不让开发方自审。
+- **Claude 可以充当评审方**(`.ai-workflow/scripts/reviewer-lib.sh`,按 Claude Code
+  2.1.348 实测):`claude -p --safe-mode --tools "Read,Grep,Glob" --permission-mode
+  dontAsk --json-schema … --output-format stream-json --verbose
+  --no-session-persistence`,不加载项目的 hook、skill 与 CLAUDE.md,只有读取与检索
+  工具;看门狗、锁、结论推导与 Codex 评审方相同。
+- 两个评审脚本新增 `__reviewer` 入口:只打印本阶段将使用的评审方,不启动评审、
+  不生成文件。
+- 实现评审把已跟踪文件相对 HEAD 的 diff 写成 `.review-raw-<NN>.head.diff`,在指令里
+  给出路径,评审方不需要自己运行 git。
+- 评审文件的标题下新增一行,记录本轮的评审方、模型与强度。
+- 四个评审模型字段对 Claude 评审方生效(`--model`、`--effort`)。
+- 决策 t0019(工作流与 CLI 解耦)、t0020(取消 hook 与裁剪)、t0021(cordee 只用于
+  查询与刷新,取代 t0018)。
+
+### Changed
+
+- **评审账号的选法**(docs/decisions/t0021)。本机有 cordee 时,开发 AI 在每次启动
+  评审脚本前用它查询评审方 CLI 的账号,多于一个时先刷新额度,按额度选一个;选中
+  托管账号就把它的登录目录设在启动评审脚本的那条命令上(`CODEX_HOME` 或
+  `CLAUDE_CONFIG_DIR`)。返回里只有原生账号、cordee 出错或没装时直接运行脚本。
+  cordee 只用于查询与刷新;命令与字段不写进模板,以 cordee 自带的说明为准(按
+  0.7.1 的接口核对过)。环境里已经有评审方 CLI 的登录目录变量或认证覆盖变量时
+  不选号。
+- 评审脚本在环境里有 `CODEX_HOME`(Codex 评审)或 `CLAUDE_CONFIG_DIR`(Claude 评审)
+  时的回显,改为只说明"使用了调用方指定的登录目录",不再打印目录。
+- `CLAUDE.md` 只剩一行 `@AGENTS.md`。
+- 五个脚本的项目根覆盖变量改名为 `RAWF_PROJECT_DIR`;旧名 `CLAUDE_PROJECT_DIR` 保留
+  为回退,两个都设时以新名为准,都不设时照旧取当前 git 仓库的根。两个评审脚本取到
+  项目根后规范成物理绝对路径,覆盖值可以是相对路径(按运行脚本时的当前目录解析)、
+  带末尾斜杠或经过符号链接;不设覆盖变量时行为不变。
+- `plan-review.sh` 定位不到项目根或进不去时以 3 退出并说明原因(原先以 git 或 `cd`
+  的退出码结束,可能与表示 fail 的 1 相同)。
+- 四个流程 skill 重写为只含本阶段步骤的短文,跨阶段规则统一引用 workflow.md。
+- 评审脚本的异常提示改为与 CLI 无关的写法:需要原样重跑的一律以「请重跑评审」
+  结尾;评审方执行失败的提示指向本轮的事件流文件。
+- 两份评审指令:首段写明评审会话不走开发流程;不再假定评审者有 shell;
+  `scope_findings` 只列需要用户裁决的条目;已安装的栈规范不含 `rawf-*`。
+- `review-standards.md`:评审动作边界改为"能否运行只读命令取决于评审方 CLI,标准
+  不要求运行任何命令";建议与降级条目由开发 AI 自决、不逐条记账;机械性更正改为
+  按意图执行并在偏差里记一行。
+- 模板:plan 增加 `developer` 字段;实现记录只留本轮改动、修复对照、测试结果、与
+  方案的偏差、后续事项;summary 只留改动、评审历程、范围与遗留事项。
+- 偏差的处理:要增减已确认的范围、改变对外行为或推翻已确认约定的先问用户,其余
+  记一行;收窄 / 替代 / 追加的三分类与「停车场」取消(后者改名「后续事项」)。
+- 走不走 rawf 只留一条判据(见 workflow.md「何时走 rawf」);顶层 `skills/` 的
+  Markdown 不再另有例外。
+- README 按上述变化重写了首段、依赖、工作流、存量项目迁移、机制速览、版本分级表、
+  升级 diff 命令与已知限制;「存量项目迁移」的基线对齐对象从写死的 v1.0.0 改为
+  所采用的版本。
+
+### Removed
+
+- `.claude/hooks/gate-plan.sh`、`.claude/hooks/gate-review.sh`、`.claude/settings.json`
+  (docs/decisions/t0020)。
+- `.claude/skills/cordee-codex/`(docs/decisions/t0021)。
+- `.claude/skills/rawf-*` 下的四份 SKILL.md(正文迁到 `.agents/skills/rawf-*`)。
+- "预计触及文件 > 10 才跑 plan 评审"的阈值;C 档 ≤ 1/3 的配额;机械性更正的单元格
+  标注格式;"送审前必须先自跑 evidence-check";plan 摘要的范围自省三问;建任务时
+  预建空的 `evidence/`、`assets/`;实现记录与 summary 里逐条处置非阻断意见的各节。
+- 两个评审脚本里的旧版锁目录检测(1.2.x 升级用的提示)。
+- 占位文件 `.codex/agents/.gitkeep`、`.ai-workflow/scripts/.gitkeep`。
+
+### 升级指引
+
+先收尾在途任务再升级最省事。带着在途任务升级的,在它的 plan.md frontmatter 补一行
+`developer: <当前做开发的 CLI>`(如 `developer: claude`),其余产物不需要迁移。
+
+1. **删除**(1.x 的"可整体替换"里,本版不再分发的):
+   - `.claude/hooks/gate-plan.sh`、`.claude/hooks/gate-review.sh`;
+   - `.claude/settings.json` 里这两个 hook 的配置——文件里只有这两条的整个删掉,
+     项目自己加过别的设置的只删这两条;
+   - `.claude/skills/cordee-codex/`;
+   - `.claude/skills/rawf-plan`、`rawf-implement`、`rawf-review`、`rawf-report`
+     四个目录(下一步换成符号链接)。
+2. **可整体替换**:从模板克隆拷入 `.ai-workflow/`(新增 `workflow.md`、
+   `scripts/reviewer-lib.sh`,其余文件多数有改动)与 `.agents/skills/rawf-*`(四个
+   目录);然后在 `.claude/skills/` 下建四个相对符号链接:
+
+   ```bash
+   mkdir -p .claude/skills
+   for s in rawf-plan rawf-implement rawf-review rawf-report; do
+     ln -s "../../.agents/skills/$s" ".claude/skills/$s"
+   done
+   ```
+
+   `docs/decisions/t*.md` 照常整体替换(新增 t0019 ~ t0021,十二条旧决策顶部加了
+   标注)。`.githooks/`、`.gitmessage` 未变。
+
+   `.agents/skills/rawf-*` 不在 `skills-lock.json` 里。用 skills CLI 管理栈规范的
+   项目,若它的某次操作清掉了这四个目录(CLI 对锁文件之外的目录怎么处理没有实测),
+   从模板克隆重新拷入即可。
+3. **需人工合并**:
+   - `AGENTS.md`:原「通用硬规则」一节换成模板的「rawf 工作流」一节;「目录约定」
+     表里 `.ai/` 一行与「Skill 基线」里关于 `rawf-*` 的例外说明照模板同步。
+   - `CLAUDE.md`:模板版只有一行 `@AGENTS.md`。原文件里模板带来的规则全部删除
+     (已在 AGENTS.md 与 workflow.md);项目自己加的规则移到 AGENTS.md。
+   - `README.md`:按项目自己的裁剪情况对照模板同步。
+   - `docs/decisions/README.md`:两处措辞(受管文件的举例)同步,项目自己的决策
+     索引不动。
+4. **本机**:
+   - 做开发的 CLI 之外,要有另一个 CLI 可用作评审方:用 Claude Code 开发需要
+     Codex CLI,用 Codex 开发需要 Claude Code(按 2.1.348 实测;需已登录)。
+   - 装了 cordee 的机器建议升级到 0.7.1 或更新。旧版没有 `cordee account list` 时,
+     开发 AI 按"cordee 出错"处理,直接用原生账号,不影响评审。
+   - 任务目录里若还有名为 `.review-lock` 或 `.plan-review-lock` 的**目录**(1.2.x
+     及更早的脚本留下的;现在的锁是同名文件),评审脚本会报"无法打开锁文件":确认
+     没有旧的评审进程后 `rmdir` 该目录即可。
+5. **此后的变化**:方案确认前不动手、每轮实现都送审不再有 hook 拦,靠 AGENTS.md
+   的硬规则;每个任务都会跑 plan 评审;评审文件第 3 行是评审方与模型的记录(自己
+   写过解析评审文件的脚本的项目留意)。自己的包装脚本里设了 `CLAUDE_PROJECT_DIR`
+   的不用改,新写的用 `RAWF_PROJECT_DIR`。
+- 评审输出 schema、评审文件的其余格式、证据格式(rawf-evidence v1)、
+  evidence.sh 与 evidence-check.sh 的行为、`.gitignore`、`.githooks/` 未变。
 
 ## [1.8.1] - 2026-12-07
 

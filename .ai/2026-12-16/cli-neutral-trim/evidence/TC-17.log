@@ -1,0 +1,42 @@
+# rawf-evidence v1
+tc: TC-17
+label: 
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc17
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T16:48:28+09:00
+--- output ---
+    | 评审模型按 plan.md frontmatter 的指定:plan_review_model=haiku,plan_review_effort=low
+    | plan-review-round-01-pass.md
+[OK] 退出码是 0 或 1(已发布结论)
+[OK] 发布了第 01 轮评审文件
+    评审文件:plan-review-round-01-pass.md
+    | # Plan 评审:第 01 轮
+    | 
+    | > 评审方:claude;模型:haiku;强度:low
+    | 
+    | ## 问题清单
+    | 无
+    | 
+    | ## 建议(不计入 pass/fail)
+    | - A-01 plan 的测试表 TC-01 的「步骤」为「运行断言脚本」，未写明具体命令；建议写明可复跑的命令（如 python -c 'from src.app import f; assert f()==2'），便于 evidence.sh 包裹。
+    | 
+    | ## 范围核对
+    | 无
+    | 
+    | ## 总评
+    | 全量评审（第 1 轮）。逐维度检查：1) 达成需求：需求原文为把 f 返回值改成 2，方案「src/app.py 的 f 返回 2」直接对应，无缺失。2) 契约与正确性：单一函数返回值变更，无接口/数据模型/失败路径设计，无问题。3) 前提：src/app.py:2 现为 `return 1`，与方案「由 1 改为 2」前提一致。4) 与既有约定冲突：plan 含需求原文与非目标节（非目标为「无」），frontmatter 声明 evidence_format: v1，TC-01 为 A 档，符合 review-standards 约定；未发现 AGENTS.md 等约定冲突（AGENTS.md 在仓库根不存在，已跳过）。5) 可实施性：方案自洽、可直接实施。6) 范围自省：方案仅修改 f 返回值，无超范围条目，无需用户裁决项。结论：未发现可阻断的设计错误。
+    | 
+    | VERDICT: pass
+[OK] 文件头评审方为 claude,带点名的模型
+[OK] 末行是 VERDICT
+[OK] init 事件里的工具集只有 Glob、Grep、Read、StructuredOutput
+[OK] 项目 CLAUDE.md 的指令没有生效
+[OK] 项目的 hook 没有执行
+[OK] 夹具里除任务目录外没有任何变化
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T16:48:39+09:00
+bytes: 1867

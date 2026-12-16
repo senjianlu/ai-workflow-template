@@ -1,0 +1,25 @@
+# rawf-evidence v1
+tc: TC-14
+label: r02
+cmd: bash .ai/2026-12-16/cli-neutral-trim/assets/tests/run.sh tc14
+cwd: /home/rabbir/Projects/ai-workflow-template
+git_head: 88371147f2fbce18b17640ff1967e58ac881eb79 dirty
+started: 2026-12-16T17:01:22+09:00
+--- output ---
+[OK] 没有「gate-plan」
+[OK] 没有「gate-review」
+[OK] 没有「cordee-codex」
+[OK] 没有「cordee codex pick」
+[OK] 没有「旧版锁目录」
+[OK] 没有「settings.json 里的 hook」
+[OK] 没有 >10 文件门槛的说法
+[OK] .claude/skills/rawf-* 只在说明符号链接时出现
+[OK] README 有「存量项目迁移」一节
+[OK] 该节不再出现 v1.0.0
+[OK] README 不再出现 hook 字样的闸门说明
+PASS
+
+--- end ---
+exit: 0
+finished: 2026-12-16T17:01:22+09:00
+bytes: 430

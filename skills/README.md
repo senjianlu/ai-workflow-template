@@ -71,14 +71,17 @@ CLI 不可用时的退路:把 `skills/<名>/` 整个目录拷进项目的 `.agen
 | `CHANGELOG.md` | 是 | 该 skill 的版本记录 |
 | `references/`、`scripts/` | 否 | 正文过长时的分篇、可机检的检查脚本 |
 
-命名用 `stack-` 前缀,不用 `rawf-`:模板升级时 `.claude/skills/rawf-*` 是整体替换的范围。
+命名用 `stack-` 前缀,不用 `rawf-`:模板升级时 `.agents/skills/rawf-*`(rawf 自己的流程
+skill)是整体替换的范围。
 
 一份规范要能单独安装、单独读懂:不依赖另一份规范里的内容,也不引用只存在于模板仓的
 文件而不说明出处。
 
 ## 修改流程(本仓)
 
-- **Markdown 内容**(规范正文、评审关注点、CHANGELOG):适用 CLAUDE.md 的"纯文档"例外,
-  先向用户声明,可不走 rawf 流程;改动同时升该 skill 的版本并记它的 CHANGELOG。
+- **Markdown 内容**(规范正文、评审关注点、CHANGELOG):与仓库其它文件同一条规则
+  (`.ai-workflow/workflow.md`「何时走 rawf」)——只修正文字、拼写且不改变规范含义的,先向
+  用户声明后可不走 rawf;新增、删除或改变规范条款的走 rawf。改动同时升该 skill 的版本并记
+  它的 CHANGELOG。
 - **脚本**(`scripts/` 下的检查脚本等):属于代码,走 rawf 流程。
 - 新增一个栈:新建 `stack-<名>/` 并补齐上表三个必需文件,在本文件顶部的表里登记。

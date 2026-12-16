@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# plan 阶段 Codex 评审:>10 文件改动在实现前先审方案(plan.md)。
-# 只读运行 codex(--sandbox read-only),与 review.sh 同构;plan 阶段不设
+# plan 阶段评审:实现前先审方案(plan.md),每个 rawf 任务都跑(docs/decisions/t0020)。
+# 评审方只读运行(启动方式见 reviewer-lib.sh),与 review.sh 同构;plan 阶段不设
 # review.sh 那道全工作区完整性哈希,只保护评审对象本身:每轮先把 plan.md
 # 快照,评审结束后核对 plan.md 与快照一致,不一致则本轮作废、不发布、不消耗
 # 轮次(docs/decisions/t0012)。工作区其它文件无禁改约束。
@@ -12,24 +12,25 @@
 # 有 plan-blocker 或 major → fail,否则 pass。
 # 轮次上限默认 3;用户明确要求放宽时在 plan.md frontmatter 记
 # plan_review_max_rounds(正整数),以该值为准(见 docs/decisions/t0003、t0015)。
-# 评审模型缺省用 Codex 自身配置的默认值;用户明确点名时在 plan.md frontmatter 记
-# plan_review_model / plan_review_effort,脚本据此给 codex exec 加 -m 与
-# -c model_reasoning_effort(见 docs/decisions/t0016)。
-# 评审账号:codex 原样继承本脚本的环境,调用方可用环境变量 CODEX_HOME 指定本轮
-# 所用的 Codex 账号目录,不指定即默认登录;脚本只在它非空时回显一行,不设置、不
-# 清除、不校验(见 docs/decisions/t0018)。
+# 评审方按 plan.md frontmatter 的 developer 决定,用户点名时以 plan_reviewer 为准
+# (规则见 reviewer-lib.sh,docs/decisions/t0019)。评审模型缺省用评审方 CLI 自身
+# 配置的默认值;用户明确点名时在 frontmatter 记 plan_review_model /
+# plan_review_effort(见 docs/decisions/t0016)。评审账号由调用方经环境变量指定,
+# 脚本只继承(见 reviewer-lib.sh,docs/decisions/t0021)。
 #
 # 分轮模式(docs/decisions/t0015):第 1 轮全量评审(调查按需);第 2 轮起核验
 # 评审(只核上一轮阻断问题与本轮修订部分,未修订部分只有 plan-blocker 可阻断)。
 # 脚本据此生成 prompt 的 {{ROUND_CONTEXT}}:模式行 + 上一轮评审文件 + 两轮快照
 # 间的修订 diff(快照机制见 docs/decisions/t0012)。
 #
-# 卡死治理(docs/decisions/t0009,与 review.sh 同构):codex 的 stdin 接
-# /dev/null;--json 事件流落盘作进度信号,静默超过 RAWF_REVIEW_IDLE_SECONDS
-# 或总时长超过 RAWF_REVIEW_MAX_SECONDS 即按会话 + 进程组终止 codex 并 exit 3;
+# 卡死治理(docs/decisions/t0009,与 review.sh 同构):评审方的 stdin 接
+# /dev/null;事件流落盘作进度信号,静默超过 RAWF_REVIEW_IDLE_SECONDS
+# 或总时长超过 RAWF_REVIEW_MAX_SECONDS 即按会话 + 进程组终止评审方并 exit 3;
 # 锁为 flock 文件 .plan-review-lock,随持有进程退出自动释放。
 # 运行环境要求 Linux:util-linux(flock、setsid)与 procps(pgrep)。
 set -euo pipefail
+# shellcheck source=reviewer-lib.sh
+. "$(dirname "${BASH_SOURCE[0]}")/reviewer-lib.sh"
 
 # --- 渲染与原子发布(封装为函数,兼作可控测试点)-------------------------
 # validate_review_json <raw_json>:最低输入校验。评审者不再自报 verdict,结论完全
@@ -84,15 +85,16 @@ derive_verdict() {
   jq -r "$jq_derive | .verdict" "$1"
 }
 
-# render_review <raw_json> <nn>:把结构化输出渲染为与实现层评审同构的 md。问题
+# render_review <raw_json> <nn>:把结构化输出渲染为与实现层评审同构的 md。标题下
+# 一行记录评审方与模型(review_header,见 reviewer-lib.sh;为空则不出)。问题
 # 清单按严重度排序;评审者自拟建议取前 5 条(编号 A-NN),超出部分只注明条数;
 # 脚本降级的条目保留原编号并带标记,不受条数限制;范围核对单列一节。
 render_review() {
   # shellcheck disable=SC2016
-  jq -r --arg nn "$2" "$jq_derive"'
+  jq -r --arg nn "$2" --arg hdr "$review_header" "$jq_derive"'
     | def csq: (if (.consequence | blank) then "" else "\n  - 后果:\(.consequence | oneline)" end);
       def item: "\(.summary | oneline)\n  - 类别:\(.category)\(csq)\n  - 详情:\(.detail | oneline)";
-    "# Plan 评审:第 \($nn) 轮\n\n## 问题清单",
+    "# Plan 评审:第 \($nn) 轮\(if $hdr == "" then "" else "\n\n" + $hdr end)\n\n## 问题清单",
     (if (.kept | length) == 0 then "无"
      else (.kept | sort_by(sev_rank[.severity]) | .[] | "- [\(.severity)] \(.id) \(item)") end),
     "\n## 建议(不计入 pass/fail)",
@@ -151,58 +153,10 @@ resolve_max_rounds() {
   fi
 }
 
-# frontmatter_field <plan.md> <字段名>:取 frontmatter(首个 --- 块)内行首
-# "<字段名>:" 的值,去掉首尾空白。命中输出 "F=<值>"(值可为空串),未出现则无
-# 输出——"F=" 前缀用来区分"字段出现但值为空"与"字段未出现"。
-frontmatter_field() {
-  awk -v key="$2:" '/^---[[:space:]]*$/ { n++; next }
-       n == 1 && index($0, key) == 1 {
-         v = substr($0, length(key) + 1)
-         gsub(/^[[:space:]]+|[[:space:]]+$/, "", v)
-         print "F=" v; exit }
-       n >= 2 { exit }' "$1"
-}
-
-# resolve_model_args <plan.md> <模型字段> <强度字段>:把用户点名的评审模型与推理
-# 强度转成 codex exec 的参数,写入全局数组 model_args;生效的指定记在 model_note,
-# 启动 codex 前打印。字段未出现 → 不传对应参数,用 Codex 自身配置的默认值;两个
-# 字段互相独立。
-# 只校验形态(首字符限定同时避免值被 codex 当成命令行选项),不维护模型名与强度
-# 的枚举:取值是否受支持由 Codex 判定,不支持时 codex exec 以非零退出,按下方
-# "codex exec 执行失败"处理(exit 3、不发布、不消耗轮次)。字段只在用户明确点名
-# 时写入(docs/decisions/t0016)。
-model_args=(); model_note=
-resolve_model_args() {
-  local LC_ALL=C plan=$1 mkey=$2 ekey=$3 hit val
-  model_args=(); model_note=
-  hit=$(frontmatter_field "$plan" "$mkey") \
-    || { echo "无法读取 plan.md 的 frontmatter;评审未启动、不消耗轮次" >&2; return 3; }
-  if [ -n "$hit" ]; then
-    val=${hit#F=}
-    if ! [[ "$val" =~ ^[A-Za-z0-9][A-Za-z0-9._:/-]*$ ]]; then
-      echo "plan.md 的 $mkey 非法(须为不带引号的模型名:以字母或数字开头,只含字母、数字与 . _ : / -;实际为:${val:-空});评审未启动、不消耗轮次" >&2
-      return 3
-    fi
-    model_args+=(-m "$val"); model_note="$mkey=$val"
-  fi
-  hit=$(frontmatter_field "$plan" "$ekey") \
-    || { echo "无法读取 plan.md 的 frontmatter;评审未启动、不消耗轮次" >&2; return 3; }
-  if [ -n "$hit" ]; then
-    val=${hit#F=}
-    if ! [[ "$val" =~ ^[a-z]+$ ]]; then
-      echo "plan.md 的 $ekey 非法(须为不带引号的小写字母,如 low、medium、high;实际为:${val:-空});评审未启动、不消耗轮次" >&2
-      return 3
-    fi
-    model_args+=(-c "model_reasoning_effort=\"$val\""); model_note="${model_note:+$model_note,}$ekey=$val"
-  fi
-  return 0
-}
-
 # list_minors <task_dir>:按轮次顺序汇总全部 plan-review-round-*.md 中的非阻断
 # 条目(minor、评审者自拟建议、脚本降级的条目),每条一行
-# "| plan/NN/<编号> | <类别>:<概要> |";无则输出"无"。供 rawf-implement 在第 1 轮
-# 实现前做跨轮交接(不只看最后一轮)。1.5.0 之前的旧格式评审文件没有建议节,
-# 只提取出 minor。只读。
+# "| plan/NN/<编号> | <类别>:<概要> |";无则输出"无"。供开发 AI 按需查看全部轮次
+# 的非阻断意见(不只最后一轮)。只读。
 list_minors() {
   local td=${1:-} f nn out all=
   [ -d "$td" ] || { echo "任务目录不存在:$td" >&2; return 3; }
@@ -228,7 +182,12 @@ list_minors() {
 
 # 测试可控入口:直接调用发布函数(绕过轮次计数),验证 mv -n 不覆盖行为;
 # __resolve_max_rounds 同理,验证上限解析的缺省/合法/非法分支;
-# __minors 为跨轮 minor 与建议汇总的工具入口(rawf-implement 使用)。
+# __minors 为跨轮 minor 与建议汇总的工具入口;__reviewer 打印当前任务 plan 评审
+# 将使用的评审方(只读,不取锁、不生成文件),供开发 AI 选评审账号时使用。
+if [ "${1:-}" = "__reviewer" ]; then
+  print_reviewer plan_reviewer
+  exit $?
+fi
 if [ "${1:-}" = "__publish_round" ]; then
   shift
   publish_round "$@"
@@ -245,25 +204,6 @@ if [ "${1:-}" = "__minors" ]; then
   exit $?
 fi
 
-# --- 受管进程集合与终止(与 review.sh 同构)--------------------------------
-managed_pids() {
-  { pgrep -s "$1" || true; pgrep -g "$1" || true; echo "$1"; } 2>/dev/null \
-    | sort -un | while read -r p; do kill -0 "$p" 2>/dev/null && echo "$p" || true; done
-}
-kill_codex_tree() {
-  local sid=$1 p alive
-  kill -TERM -- "-$sid" 2>/dev/null || true
-  for p in $(managed_pids "$sid"); do kill -TERM "$p" 2>/dev/null || true; done
-  for _ in $(seq 1 20); do
-    alive=$(managed_pids "$sid"); [ -z "$alive" ] && return 0; sleep 0.5
-  done
-  kill -KILL -- "-$sid" 2>/dev/null || true
-  for p in $(managed_pids "$sid"); do kill -KILL "$p" 2>/dev/null || true; done
-  for _ in $(seq 1 6); do
-    alive=$(managed_pids "$sid"); [ -z "$alive" ] && return 0; sleep 0.5
-  done
-  echo "警告:以下受管进程仍存活:$(echo "$alive" | tr '\n' ' ')" >&2
-}
 # lock_holders:只列真正持有 flock 的进程(判据与 review.sh 相同:fdinfo 的
 # lock: 行 + 锁文件 inode);调用前须先关闭本实例自己的锁 fd。
 lock_holders() {
@@ -291,7 +231,6 @@ for tool in flock setsid pgrep; do
   command -v "$tool" >/dev/null \
     || { echo "需要 util-linux(flock、setsid)与 procps(pgrep):缺少 $tool" >&2; exit 3; }
 done
-command -v codex >/dev/null || { echo "codex CLI 未安装或不在 PATH" >&2; exit 3; }
 
 idle_limit=${RAWF_REVIEW_IDLE_SECONDS:-900}
 max_limit=${RAWF_REVIEW_MAX_SECONDS:-3600}
@@ -300,23 +239,24 @@ positive_int RAWF_REVIEW_IDLE_SECONDS "$idle_limit" || exit 3
 positive_int RAWF_REVIEW_MAX_SECONDS "$max_limit" || exit 3
 positive_int RAWF_REVIEW_POLL_SECONDS "$poll" || exit 3
 
-proj="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel)}"
-cd "$proj"
+# 项目根:RAWF_PROJECT_DIR 优先,旧名 CLAUDE_PROJECT_DIR 作回退,都没有就取当前目录
+# 所在 git 仓库的根。进入后规范成物理绝对路径(语义与 review.sh 相同:cd -P 让 ..
+# 按文件系统解析,CDPATH= 避免调用方的 CDPATH 干扰相对路径)。
+proj="${RAWF_PROJECT_DIR:-${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null)}}" \
+  || { echo "无法定位项目根(RAWF_PROJECT_DIR 未设置,当前目录也不在 git 仓库内)" >&2; exit 3; }
+CDPATH= cd -P -- "$proj" 2>/dev/null || { echo "无法进入项目目录:$proj" >&2; exit 3; }
+proj=$(pwd -P)
 
 task_rel=$(cat .ai/.current-task 2>/dev/null) \
   || { echo "无进行中任务(.ai/.current-task 不存在)" >&2; exit 3; }
 task_dir="$proj/$task_rel"
 [ -d "$task_dir" ] || { echo "任务目录不存在:$task_rel" >&2; exit 3; }
 plan="$task_dir/plan.md"
-[ -f "$plan" ] || { echo "plan.md 不存在,先完成 /rawf-plan 起草" >&2; exit 3; }
+[ -f "$plan" ] || { echo "plan.md 不存在,先完成方案起草(rawf-plan)" >&2; exit 3; }
 
 # 互斥由 flock 保证(语义同 review.sh):fd 9 全程持有,持有进程全部退出即
 # 自动释放;锁文件常驻、永不删除。
 lock="$task_dir/.plan-review-lock"
-if [ -d "$lock" ]; then
-  echo "检测到旧版锁目录 $task_rel/.plan-review-lock(升级前残留);确认 pgrep -f 'codex exec' 无旧评审进程后执行 rmdir 该目录再重跑" >&2
-  exit 3
-fi
 if ! { true 9>>"$lock"; } 2>/dev/null; then
   echo "无法打开锁文件 $task_rel/.plan-review-lock" >&2; exit 3
 fi
@@ -339,18 +279,18 @@ case "$flock_rc" in
     recheck=0
     flock -n -E 75 "$lock" true 2>/dev/null || recheck=$?
     if [ "$recheck" -eq 0 ]; then
-      echo "plan 评审刚结束,锁 $task_rel/.plan-review-lock 已释放;请重跑" >&2
+      echo "plan 评审刚结束,锁 $task_rel/.plan-review-lock 已释放;先看任务目录里本轮评审文件是否已发布:已发布就读结果,没有再重跑" >&2
       exit 3
     fi
     alive=$(echo "$holders" | while read -r hp hc; do
       [ -n "$hp" ] && kill -0 "$hp" 2>/dev/null && echo "$hp $hc" || true; done)
     {
       echo "已有 plan 评审在进行中,锁 $task_rel/.plan-review-lock 被以下进程持有:"
-      echo "${alive:-(未定位到持有进程,可能刚结束;请重跑)}"
+      echo "${alive:-(未定位到持有进程,可能刚结束;先看本轮评审文件是否已发布,没有再重跑)}"
       if [ -n "$alive" ] && [ "$script_alive" = 0 ]; then
-        echo "持有者中已无评审脚本进程(记录的脚本 pid ${recorded:-未知}),上述为脚本被强杀后遗留的评审进程;确认后执行 kill -TERM $(echo "$alive" | awk '{print $1}' | tr '\n' ' ')再重跑"
+        echo "持有者中已无评审脚本进程(记录的脚本 pid ${recorded:-未知}),上述为脚本被强杀后遗留的评审进程;开发 AI 不自行终止,原样报用户,由用户确认后执行 kill -TERM $(echo "$alive" | awk '{print $1}' | tr '\n' ' ')再重跑"
       elif [ -n "$alive" ]; then
-        echo "待其结束后重跑"
+        echo "待其结束后先看本轮评审文件是否已发布:已发布就读结果,没有再重跑"
       fi
     } >&2
     exit 3 ;;
@@ -358,8 +298,7 @@ case "$flock_rc" in
 esac
 printf 'script=%s\n' "$$" > "$lock"
 
-codex_pid=
-cleanup() { [ -n "$codex_pid" ] && kill_codex_tree "$codex_pid"; return 0; }
+cleanup() { [ -n "$reviewer_pid" ] && kill_reviewer_tree "$reviewer_pid"; return 0; }
 trap cleanup EXIT
 trap 'exit 143' TERM
 trap 'exit 130' INT
@@ -368,8 +307,11 @@ trap 'exit 130' INT
 # 机器上限:缺省 3,可被 plan.md frontmatter 的用户授权值放宽;
 # count>=上限直接拒绝,交人工。
 max_rounds=$(resolve_max_rounds "$plan") || exit 3
-# 评审模型:在生成本轮任何产物之前解析,写法不对就不启动
+# 评审方与评审模型:在生成本轮任何产物之前解析,写法不对、评审方 CLI 不在就不启动
+resolve_reviewer "$plan" plan_reviewer || exit 3
+require_reviewer_cli || exit 3
 resolve_model_args "$plan" plan_review_model plan_review_effort || exit 3
+set_review_header
 shopt -s nullglob
 rounds=("$task_dir"/plan-review-round-*.md)
 shopt -u nullglob
@@ -432,7 +374,7 @@ build_round_context() {
     printf 'plan.md 自第 %s 轮评审以来未修订。' "$prev"
     return 0
   fi
-  # 指令经单个命令行参数传给 codex(Linux 上单个参数约 128 KiB):修订 diff 超过
+  # 指令经单个命令行参数传给评审方(Linux 上单个参数约 128 KiB):修订 diff 超过
   # inline_budget 字节就落盘(文件名命中 .plan-review-raw-* 忽略规则),上下文里只
   # 给路径与字节数。落盘路径只在需要落盘时才要求可用:清不掉(被目录占用、无
   # 权限)或写不进去 → 评审未启动、不消耗轮次。
@@ -466,7 +408,7 @@ prompt="${prompt//\{\{TASK_DIR\}\}/$task_rel}"
 prompt="${prompt//\{\{ROUND\}\}/$nn}"
 prompt="${prompt//\{\{ROUND_CONTEXT\}\}/$round_context}"
 # 总量兜底:修订 diff 已限长,正常情况下指令远低于上限;指令模板被大幅改写等
-# 情况下给出明确报错,而不是让 codex 启动时以 Argument list too long 失败
+# 情况下给出明确报错,而不是让评审方启动时以 Argument list too long 失败
 prompt_bytes=$(printf '%s' "$prompt" | wc -c)
 if [ "$prompt_bytes" -gt "$prompt_limit" ]; then
   echo "plan 评审指令长 $prompt_bytes 字节,超过上限 $prompt_limit(指令经单个命令行参数传入,系统上限约 128 KiB);评审未启动、不消耗轮次。请精简 .ai-workflow/prompts/plan-review.md" >&2
@@ -478,67 +420,17 @@ raw="$task_dir/.plan-review-raw-$nn.json"
 events="$task_dir/.plan-review-raw-$nn.events.jsonl"
 rm -f "$raw" "$events"
 
-# 调用方指定了账号目录时回显,让本轮用的是哪个目录在输出里看得见
-[ -z "${CODEX_HOME:-}" ] || echo "本轮 codex 使用环境变量 CODEX_HOME 指定的账号目录:$CODEX_HOME" >&2
-# model_args 为空(四个字段都没写)时,下面的参数序列与 1.5.x 逐项相同
-[ -z "$model_note" ] || echo "评审模型按 plan.md frontmatter 的指定:$model_note" >&2
-setsid codex exec "${model_args[@]}" --json --sandbox read-only -C "$proj" \
-  --output-schema "$proj/.ai-workflow/schemas/plan-review.schema.json" \
-  --output-last-message "$raw" "$prompt" </dev/null >"$events" &
-codex_pid=$!
-# 子进程要先执行到 setsid(2) 才成为会话首进程,最多等 2 s;已退出(极快完成)
-# 则无需受管,直接放过。
-sid_ok=0
-for _ in $(seq 1 20); do
-  if ! kill -0 "$codex_pid" 2>/dev/null; then sid_ok=1; break; fi
-  if [ "$(ps -o sid= -p "$codex_pid" 2>/dev/null | tr -d ' ')" = "$codex_pid" ]; then sid_ok=1; break; fi
-  sleep 0.1
-done
-if [ "$sid_ok" != 1 ]; then
-  echo "setsid 未按预期生效(codex pid $codex_pid 不是会话首进程),无法受管终止" >&2
+run_reviewer "$proj/.ai-workflow/schemas/plan-review.schema.json" "$raw" "$events" "$prompt"
+if [ "$reviewer_rc" -ne 0 ]; then
+  reviewer_failed "$task_rel/${events##*/}"
   exit 3
 fi
-
-# 看门狗:以事件文件字节数为进度信号;醒来先查存活,已结束则不做超时判定
-start=$SECONDS; last_size=0; last_change=$SECONDS; reason=
-while kill -0 "$codex_pid" 2>/dev/null; do
-  sleep "$poll" 9>&-   # 不让 sleep 继承锁 fd:脚本被强杀时它不应再持锁
-  kill -0 "$codex_pid" 2>/dev/null || break
-  size=$(wc -c < "$events" 2>/dev/null || echo 0)
-  if [ "$size" != "$last_size" ]; then last_size=$size; last_change=$SECONDS; fi
-  if [ $((SECONDS - last_change)) -ge "$idle_limit" ]; then reason=idle; break; fi
-  if [ $((SECONDS - start)) -ge "$max_limit" ]; then reason=max; break; fi
-done
-
-codex_rc=0
-if [ -n "$reason" ]; then
-  kill_codex_tree "$codex_pid"
-  wait "$codex_pid" 2>/dev/null || true
-  codex_pid=
-  case "$reason" in
-    idle) echo "评审 ${idle_limit} 秒无新事件,判定卡死,已终止;请重跑评审" >&2 ;;
-    max)  echo "评审超过墙钟上限 ${max_limit} 秒,已终止;请重跑评审" >&2 ;;
-  esac
-  exit 3
-fi
-wait "$codex_pid" || codex_rc=$?
-# codex 主进程已退出但受管后代仍存活(继承锁 fd 会一直持锁)→ 一并清理
-if [ -n "$(managed_pids "$codex_pid")" ]; then
-  echo "警告:codex 已退出但受管后代仍存活,清理中" >&2
-  kill_codex_tree "$codex_pid"
-fi
-codex_pid=
-
-if [ "$codex_rc" -ne 0 ]; then
-  echo "codex exec 执行失败(退出码 $codex_rc),评审未完成;检查 codex login/额度/网络后重跑" >&2
-  exit 3
-fi
-[ -f "$raw" ] || { echo "codex 退出 0 但未产出评审输出文件,评审未完成;请重跑评审" >&2; exit 3; }
+collect_reviewer_output "$raw" "$events" "$task_rel/${events##*/}" || exit 3
 
 # 结构化解析:输入校验 → 按判定规则推导结论。结论是评审输出的纯函数,评审者
 # 不自报;结构不合法的输出一律不发布。
 if ! jq -e . "$raw" >/dev/null 2>&1; then
-  echo "评审输出不是合法 JSON,原始输出保留在 $task_rel/.plan-review-raw-$nn.json" >&2
+  echo "评审输出不是合法 JSON,原始输出保留在 $task_rel/.plan-review-raw-$nn.json;请重跑评审" >&2
   exit 3
 fi
 if ! validate_review_json "$raw"; then
